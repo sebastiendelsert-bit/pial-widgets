@@ -72,14 +72,17 @@ button.puce:hover{border-color:var(--encre);color:var(--encre)}
 #impression{display:none}
 html.apercu body>*:not(#impression){display:none}
 html.apercu #impression{display:block;width:186mm;background:#fff}
-@page{size:A4;margin:12mm}
+html.apercu #impression.livret{width:auto}
 @media print{
   html,body{background:#fff}
   body>*:not(#impression){display:none!important}
   #impression{display:block}
+  #impression.livret{column-count:2;column-gap:12mm;column-fill:auto}
+  #impression.livret .exo{zoom:.7071}
   #impression .exo.original img{page-break-after:always;margin:0;max-height:272mm;width:auto;max-width:100%}
 }
 </style>
+<style id="format-page">@page{size:A4;margin:12mm}</style>
 </head>
 <body>
 <header class="site">
@@ -152,21 +155,30 @@ function rendreOriginal(e){const d=el('div',{class:'exo original'});e.pages.forE
 
 // Fiche réponses : tenir sur deux pages A4 (recto verso) au plus
 function ajusterFiche(d){
-  const mm=d.ownerDocument.defaultView.innerWidth?96/25.4:3.78, max=2*273*mm-8;
-  let hl=8.5,fs=12,hi=95;
-  const appl=()=>{d.style.setProperty('--hl',hl+'mm');d.style.fontSize=fs+'pt';d.style.setProperty('--hi',hi+'mm');};
-  appl();
-  let garde=0;
-  while(d.scrollHeight>max&&garde++<200){
-    if(hl>6.5)hl-=.5;
-    else{const Ls=[...d.querySelectorAll('.lignes')].filter(L=>L.children.length>1);
-      if(Ls.length){Ls.sort((a,b)=>b.children.length-a.children.length)[0].lastChild.remove();}
-      else if(fs>10)fs-=.5;else if(hi>45)hi-=5;else if(fs>8.5)fs-=.5;else break;}
-    appl();
-  }
+  const mm=96/25.4, H=273*mm-12;
+  const Ls=[...d.querySelectorAll('.lignes')];
+  const appl=(hl,fs,hi,k)=>{d.style.setProperty('--hl',hl+'mm');d.style.fontSize=fs+'pt';d.style.setProperty('--hi',hi+'mm');
+    Ls.forEach(L=>{const n=Math.max(1,Math.ceil(+L.dataset.l*k));
+      while(L.children.length>n)L.lastChild.remove();
+      while(L.children.length<n)L.append(document.createElement('i'));});};
+  const pages=()=>{const t0=d.getBoundingClientRect().top;let dec=0,fin=0;
+    for(const c of d.children){const r=c.getBoundingClientRect();if(!r.height)continue;
+      let a=r.top-t0+dec,b=r.bottom-t0+dec;
+      if(c.matches('.doc,table,figure,.q')&&r.height<H&&Math.floor(a/H)!==Math.floor((b-1)/H)){const n=Math.ceil(a/H)*H-a;dec+=n;b+=n;}
+      fin=b;}
+    return Math.ceil(fin/H);};
+  for(const [fs,hi] of [[12,95],[11.5,85],[11,75],[10.5,65],[10,55]])
+    for(const [hl,k] of [[8.5,1],[7.5,1],[6.5,1],[6.5,.8],[6.5,.65],[6.5,.5]]){
+      appl(hl,fs,hi,k);if(pages()<=2)return;}
+  for(const [fs,hi] of [[9.5,50],[9,45]])
+    for(const k of [.5,.35,0]){appl(6.5,fs,hi,k);if(pages()<=2)return;}
+  for(const [hl,fs,hi,k] of [[7.5,11,80,1],[6.5,10.5,70,.8],[6.5,10,60,.65]]){
+    appl(hl,fs,hi,k);if(pages()<=4)return;}
 }
 function preparer(e,mode){
-  const z=$('#impression');z.replaceChildren();
+  const livret=mode==='livret';if(livret)mode='fiche';
+  const z=$('#impression');z.replaceChildren();z.classList.toggle('livret',livret);
+  $('#format-page').textContent=livret?'@page{size:A4 landscape;margin:8mm}':'@page{size:A4;margin:12mm}';
   const d=mode==='original'?rendreOriginal(e):rendre(e,mode);
   z.append(d);
   const imgs=[...z.querySelectorAll('img')];
@@ -189,6 +201,7 @@ function vueExo(id,depuis){
     e.pages&&e.pages.length?b('Sujet original (pages du brevet)',()=>{montrer('original');imprimer(e,'original');}):null,
     b('Imprimer tel quel',()=>{montrer('brevet');imprimer(e,'brevet');}),
     b('Fiche A4 avec emplacements de réponse',()=>{montrer('fiche');imprimer(e,'fiche');}),
+    b('Fiche en A5 (2 pages par face d\'A4 paysage)',()=>{montrer('fiche');imprimer(e,'livret');}),
     b('Texte agrandi Arial 16',()=>{montrer('agrandi');imprimer(e,'agrandi');}),
     el('span',{class:'sep'}),
     b('ODT tel quel',()=>odt(e,'brevet')),b('ODT fiche réponses',()=>odt(e,'fiche')),b('ODT Arial 16',()=>odt(e,'agrandi'))));
@@ -241,13 +254,13 @@ async function odt(e,mode){
   let c=P('Entete',X(`Brevet ${e.annee}${estPro(e)?' · '+libSerie(e):''} · ${e.centre}${e.session?' · '+e.session:''} · Physique-chimie${e.points?' · '+e.points+' points':''}`));
   if(mode==='fiche')c+=P('Std','Nom : ............................................   Prénom : ..............................   Classe : ...........');
   c+=P('Titre',X(e.titre));
-  let nt=0;
+  let nt=0;const cols=new Set();
   for(const b of e.blocs){
     if(b.t==='p')c+=P('Std',spans(b.h));
     else if(b.t==='doc'){if(b.titre)c+=P('DocT',spans(b.titre));if(b.h)c+=P('Doc',spans(b.h));if(b.img)c+=await image(b.img);}
     else if(b.t==='img'){c+=await image(b.src);if(b.legende)c+=P('Legende',spans(b.legende));}
-    else if(b.t==='table'){nt++;const nc=Math.max(...b.rows.map(r=>r.length));
-      c+=`<table:table table:name="T${nt}" table:style-name="Tab"><table:table-column table:number-columns-repeated="${nc}"/>`+b.rows.map(r=>'<table:table-row>'+r.map(x=>`<table:table-cell table:style-name="Cel" office:value-type="string">${P('Centre',spans(x))}</table:table-cell>`).join('')+'</table:table-row>').join('')+'</table:table>'+P('Std','');}
+    else if(b.t==='table'){nt++;const nc=Math.max(...b.rows.map(r=>r.length));cols.add(nc);
+      c+=`<table:table table:name="T${nt}" table:style-name="Tab"><table:table-column table:style-name="Col${nc}" table:number-columns-repeated="${nc}"/>`+b.rows.map(r=>'<table:table-row>'+r.map(x=>`<table:table-cell table:style-name="Cel" office:value-type="string">${P('Centre',spans(x))}</table:table-cell>`).join('')+'</table:table-row>').join('')+'</table:table>'+P('Std','');}
     else if(b.t==='q'){c+=P('Std',`<text:span text:style-name="G">${X(b.n)}.</text:span> `+spans(b.h));
       if(mode==='fiche'&&(b.l||0)>0){for(let i=0;i<b.l;i++)c+=P('Ligne','');c+=P('Std','');}}
   }
@@ -265,6 +278,7 @@ async function odt(e,mode){
     +ts('G','fo:font-weight="bold"')+ts('I','fo:font-style="italic"')+ts('U','style:text-underline-style="solid" style:text-underline-width="auto"')
     +ts('Ind','style:text-position="sub 58%"')+ts('Exp','style:text-position="super 58%"')
     +'<style:style style:name="Tab" style:family="table"><style:table-properties table:align="center" style:width="16cm"/></style:style>'
+    +[...cols].map(n=>`<style:style style:name="Col${n}" style:family="table-column"><style:table-column-properties style:column-width="${(16/n).toFixed(3)}cm"/></style:style>`).join('')
     +'<style:style style:name="Cel" style:family="table-cell"><style:table-cell-properties fo:border="0.5pt solid #000000" fo:padding="0.1cm"/></style:style>';
   const fonts='<office:font-face-decls><style:font-face style:name="Arial" svg:font-family="Arial" style:font-family-generic="swiss"/></office:font-face-decls>';
   const content=`<?xml version="1.0" encoding="UTF-8"?><office:document-content ${ns} office:version="1.2">${fonts}<office:automatic-styles>${auto}</office:automatic-styles><office:body><office:text>${c}</office:text></office:body></office:document-content>`;
