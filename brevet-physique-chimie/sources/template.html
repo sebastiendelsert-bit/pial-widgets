@@ -32,6 +32,10 @@ button.vignette{display:flex;flex-direction:column;gap:6px}
 .vignette .ce{font-size:.82rem;color:var(--doux);text-transform:uppercase;letter-spacing:.04em}
 .vignette .ti{font-weight:700}
 .puces{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pro{align-self:flex-start;font-size:.72rem;font-weight:700;background:#7a2e4d;color:#fff;border-radius:4px;padding:1px 7px}
+.filtre{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.filtre button{font:inherit;font-size:.88rem;cursor:pointer;border:1px solid var(--trait);background:var(--carte);border-radius:20px;padding:5px 12px;color:inherit}
+.filtre button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
 .puce{font-size:.72rem;border:1px solid var(--trait);border-radius:20px;padding:1px 8px;background:#fff;color:var(--doux)}
 button.puce{cursor:pointer;font-family:inherit}
 button.puce:hover{border-color:var(--encre);color:var(--encre)}
@@ -90,6 +94,9 @@ const THEMES=/*THEMES*/[];
 const EXOS=/*EXOS*/[];
 const NOTION={};THEMES.forEach(t=>t.notions.forEach(n=>NOTION[n[0]]={id:n[0],nom:n[1],theme:t}));
 const parNotion=id=>EXOS.filter(e=>e.notions.includes(id)).sort((a,b)=>b.annee-a.annee||a.centre.localeCompare(b.centre));
+const estPro=e=>!!e.serie&&e.serie!=='generale';
+const libSerie=e=>e.serie==='pro-agricole'?'Série professionnelle agricole':'Série professionnelle';
+let FILTRE='toutes';
 const $=(s,r=document)=>r.querySelector(s);
 const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const k in attrs){if(k==='html')e.innerHTML=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}kids.flat().forEach(c=>c!=null&&e.append(c));return e;};
 const aller=h=>{location.hash=h;};
@@ -97,7 +104,7 @@ const aller=h=>{location.hash=h;};
 function accueil(){
   const v=$('#vue');v.replaceChildren();$('#fil').textContent='';
   v.append(el('h2',{},'Choisir une notion'),
-    el('p',{class:'intro'},`${EXOS.length} exercice${EXOS.length>1?'s':''} de physique-chimie tombés au brevet depuis 2017, classés par notion du programme de 4e et de 3e. Un exercice qui mobilise plusieurs notions figure sous chacune d'elles.`));
+    el('p',{class:'intro'},`${EXOS.length} exercice${EXOS.length>1?'s':''} de physique-chimie tombés au brevet depuis 2017 (série générale${EXOS.some(estPro)?' et série professionnelle':''}), classés par notion du programme de 4e et de 3e. Un exercice qui mobilise plusieurs notions figure sous chacune d'elles.`));
   THEMES.forEach(t=>{
     const g=el('div',{class:'grille'});
     t.notions.forEach(([id,nom])=>{const n=parNotion(id).length;
@@ -111,9 +118,14 @@ function vueNotion(id){
   const liste=parNotion(id);
   v.append(el('h2',{},n.nom),el('p',{class:'intro'},n.theme.titre+' · '+liste.length+' exercice'+(liste.length>1?'s':'')));
   if(!liste.length){v.append(el('p',{class:'vide-msg'},'Aucun exercice recensé pour cette notion.'));return;}
+  if(EXOS.some(estPro)){
+    const nb={toutes:liste.length,generale:liste.filter(e=>!estPro(e)).length,pro:liste.filter(estPro).length};
+    v.append(el('div',{class:'filtre'},[['toutes','Toutes les séries'],['generale','Série générale'],['pro','Série professionnelle']].map(([k,t])=>
+      el('button',{'aria-pressed':String(FILTRE===k),onclick:()=>{FILTRE=k;vueNotion(id);}},`${t} (${nb[k]})`))));
+  }
   const g=el('div',{class:'grille'});
-  liste.forEach(e=>g.append(el('button',{class:'vignette',onclick:()=>aller('#/exo/'+e.id+'/'+id)},
-    el('span',{class:'an'},String(e.annee)),el('span',{class:'ce'},e.centre+(e.session?' · '+e.session:'')),el('span',{class:'ti'},e.titre),
+  liste.filter(e=>FILTRE==='toutes'||(FILTRE==='pro')===estPro(e)).forEach(e=>g.append(el('button',{class:'vignette',onclick:()=>aller('#/exo/'+e.id+'/'+id)},
+    el('span',{class:'an'},String(e.annee)),estPro(e)?el('span',{class:'pro'},libSerie(e)):null,el('span',{class:'ce'},e.centre+(e.session?' · '+e.session:'')),el('span',{class:'ti'},e.titre),
     el('span',{class:'puces'},e.notions.filter(x=>NOTION[x]).map(x=>el('span',{class:'puce'},NOTION[x].nom))))));
   v.append(g);
 }
@@ -122,7 +134,7 @@ function vueNotion(id){
 // mode : 'brevet' (tel quel), 'fiche' (emplacements de réponse), 'agrandi' (Arial 16)
 function rendre(e,mode){
   const d=el('div',{class:'exo '+(mode==='brevet'?'':mode)});
-  d.append(el('div',{class:'entete'},el('span',{},`Brevet ${e.annee} · ${e.centre}${e.session?' · '+e.session:''} · Physique-chimie`),el('span',{},[e.duree,e.points?e.points+' points':''].filter(Boolean).join(' · '))));
+  d.append(el('div',{class:'entete'},el('span',{},`Brevet ${e.annee}${estPro(e)?' · '+libSerie(e):''} · ${e.centre}${e.session?' · '+e.session:''} · Physique-chimie`),el('span',{},[e.duree,e.points?e.points+' points':''].filter(Boolean).join(' · '))));
   d.append(el('div',{class:'nom'},'Nom : ............................................   Prénom : ..............................   Classe : ...........'));
   d.append(el('h1',{class:'tx'},e.titre));
   e.blocs.forEach(b=>{
@@ -167,7 +179,7 @@ function vueExo(id,depuis){
   const e=EXOS.find(x=>x.id===id);if(!e)return accueil();
   const v=$('#vue');v.replaceChildren();
   $('#fil').replaceChildren(...(NOTION[depuis]?[el('a',{href:'#/notion/'+depuis},'› '+NOTION[depuis].nom),' › ']:['› ']),e.titre);
-  v.append(el('h2',{},`${e.titre} · ${e.centre} ${e.annee}`));
+  v.append(el('h2',{},`${e.titre} · ${e.centre} ${e.annee}`+(estPro(e)?' · '+libSerie(e):'')));
   v.append(el('div',{class:'puces'},e.notions.filter(x=>NOTION[x]).map(x=>el('button',{class:'puce',onclick:()=>aller('#/notion/'+x)},NOTION[x].nom))));
   const b=(t,f)=>el('button',{onclick:f},t);
   const feuille=el('div',{class:'feuille'});
@@ -226,7 +238,7 @@ async function odt(e,mode){
     const [w,h]=await tailleImage(src);let W=16,H=16*h/w;const maxH=mode==='original'?26:(mode==='agrandi'?13:9.5);if(H>maxH){H=maxH;W=H*w/h;}
     return P('Centre',`<draw:frame draw:name="img${images.length}" text:anchor-type="as-char" svg:width="${W.toFixed(2)}cm" svg:height="${H.toFixed(2)}cm"><draw:image xlink:href="${nom}" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>`);
   };
-  let c=P('Entete',X(`Brevet ${e.annee} · ${e.centre}${e.session?' · '+e.session:''} · Physique-chimie${e.points?' · '+e.points+' points':''}`));
+  let c=P('Entete',X(`Brevet ${e.annee}${estPro(e)?' · '+libSerie(e):''} · ${e.centre}${e.session?' · '+e.session:''} · Physique-chimie${e.points?' · '+e.points+' points':''}`));
   if(mode==='fiche')c+=P('Std','Nom : ............................................   Prénom : ..............................   Classe : ...........');
   c+=P('Titre',X(e.titre));
   let nt=0;
@@ -259,8 +271,9 @@ async function odt(e,mode){
   const styles=`<?xml version="1.0" encoding="UTF-8"?><office:document-styles ${ns} office:version="1.2">${fonts}<office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="1.2cm" fo:margin-bottom="1.2cm" fo:margin-left="1.5cm" fo:margin-right="1.5cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>`;
   const manifest=`<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>${images.map(i=>`<manifest:file-entry manifest:full-path="${i.nom}" manifest:media-type="${i.type}"/>`).join('')}</manifest:manifest>`;
   const blob=zip([{nom:'mimetype',data:'application/vnd.oasis.opendocument.text'},{nom:'content.xml',data:content},{nom:'styles.xml',data:styles},{nom:'META-INF/manifest.xml',data:manifest},...images]);
+  const pro=estPro(e)?'_pro':'';
   const suff={brevet:'tel-quel',fiche:'fiche-reponses',agrandi:'Arial-16'}[mode];
-  const a=el('a',{href:URL.createObjectURL(blob),download:`Brevet-PC_${e.annee}_${e.centre}_${e.titre}_${suff}`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'-')+'.odt'});
+  const a=el('a',{href:URL.createObjectURL(blob),download:`Brevet-PC${pro}_${e.annee}_${e.centre}_${e.titre}_${suff}`.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9_-]+/g,'-')+'.odt'});
   document.body.append(a);a.click();a.remove();
   return blob;
 }
