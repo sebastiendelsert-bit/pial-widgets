@@ -1,0 +1,9 @@
+{"id":"exemple","annee":2000,"centre":"Exemple de mise en forme","session":"essai","titre":"Exemple : le vinaigre et la craie","points":25,"duree":"30 min","notions":["ph","acide-metal","masse-volumique"],
+ "blocs":[
+  {"t":"p","h":"Le vinaigre est une solution aqueuse contenant de l'acide éthanoïque de formule C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>. On étudie son action sur la craie."},
+  {"t":"doc","titre":"Document 1 : mesures","h":"Volume de vinaigre : 50 mL. Masse de vinaigre : 50,5 g. pH mesuré : 2,8."},
+  {"t":"table","rows":[["Solution","eau","vinaigre","soude"],["pH","7,0","2,8","12,5"]]},
+  {"t":"q","n":"1","h":"Indiquer si le vinaigre est une solution acide, neutre ou basique. Justifier.","l":3},
+  {"t":"q","n":"2","h":"Calculer la masse volumique du vinaigre en g/mL.","l":4},
+  {"t":"q","n":"3","h":"Nommer l'ion responsable de l'acidité et donner sa formule (H<sup>+</sup> est attendu).","l":2}
+ ]}
