@@ -54,7 +54,7 @@ button.puce:hover{border-color:var(--encre);color:var(--encre)}
 .exo td{border:1pt solid #000;padding:3pt 7pt;text-align:center}
 .exo tr:first-child td,.exo td:first-child{font-weight:700}
 .exo figure{margin:0 0 9pt;text-align:center;break-inside:avoid}
-.exo figure img{max-width:100%;max-height:95mm}
+.exo figure img{max-width:100%;max-height:var(--hi,95mm)}
 .exo figcaption{font-size:.85em;font-style:italic}
 .exo .q{margin:0 0 7pt;break-inside:avoid}
 .exo .q .n{font-weight:700;margin-right:.35em}
@@ -66,6 +66,8 @@ button.puce:hover{border-color:var(--encre);color:var(--encre)}
 .exo.fiche .nom{display:block;margin-bottom:6pt}
 .exo.original img{width:100%;display:block;margin-bottom:6pt}
 #impression{display:none}
+html.apercu body>*:not(#impression){display:none}
+html.apercu #impression{display:block;width:186mm;background:#fff}
 @page{size:A4;margin:12mm}
 @media print{
   html,body{background:#fff}
@@ -125,8 +127,8 @@ function rendre(e,mode){
   d.append(el('h1',{class:'tx'},e.titre));
   e.blocs.forEach(b=>{
     if(b.t==='p')d.append(el('p',{html:b.h}));
-    else if(b.t==='doc')d.append(el('div',{class:'doc'},b.titre?el('div',{class:'dt'},b.titre):null,el('div',{html:b.h||''}),b.img?el('figure',{},el('img',{src:b.img,alt:b.titre||''})):null));
-    else if(b.t==='img')d.append(el('figure',{},el('img',{src:b.src,alt:b.legende||''}),b.legende?el('figcaption',{},b.legende):null));
+    else if(b.t==='doc')d.append(el('div',{class:'doc'},b.titre?el('div',{class:'dt',html:b.titre}):null,el('div',{html:b.h||''}),b.img?el('figure',{},el('img',{src:b.img,alt:''})):null));
+    else if(b.t==='img')d.append(el('figure',{},el('img',{src:b.src,alt:''}),b.legende?el('figcaption',{html:b.legende}):null));
     else if(b.t==='table'){const tb=el('table');b.rows.forEach(r=>tb.append(el('tr',{},r.map(c=>el('td',{html:c})))));d.append(tb);}
     else if(b.t==='q'){const q=el('div',{class:'q'},el('span',{class:'n'},b.n+'.'),el('span',{html:b.h}));
       if(mode==='fiche'&&(b.l||0)>0){const L=el('div',{class:'lignes','data-l':b.l});for(let i=0;i<b.l;i++)L.append(el('i'));q.append(L);}
@@ -139,27 +141,28 @@ function rendreOriginal(e){const d=el('div',{class:'exo original'});e.pages.forE
 // Fiche réponses : tenir sur deux pages A4 (recto verso) au plus
 function ajusterFiche(d){
   const mm=d.ownerDocument.defaultView.innerWidth?96/25.4:3.78, max=2*273*mm-8;
-  let hl=8.5,fs=12;
-  const appl=()=>{d.style.setProperty('--hl',hl+'mm');d.style.fontSize=fs+'pt';};
+  let hl=8.5,fs=12,hi=95;
+  const appl=()=>{d.style.setProperty('--hl',hl+'mm');d.style.fontSize=fs+'pt';d.style.setProperty('--hi',hi+'mm');};
   appl();
   let garde=0;
-  while(d.scrollHeight>max&&garde++<60){
+  while(d.scrollHeight>max&&garde++<200){
     if(hl>6.5)hl-=.5;
     else{const Ls=[...d.querySelectorAll('.lignes')].filter(L=>L.children.length>1);
       if(Ls.length){Ls.sort((a,b)=>b.children.length-a.children.length)[0].lastChild.remove();}
-      else if(fs>9.5)fs-=.5;else break;}
+      else if(fs>10)fs-=.5;else if(hi>45)hi-=5;else if(fs>8.5)fs-=.5;else break;}
     appl();
   }
 }
-function imprimer(e,mode){
+function preparer(e,mode){
   const z=$('#impression');z.replaceChildren();
   const d=mode==='original'?rendreOriginal(e):rendre(e,mode);
   z.append(d);
-  if(mode==='fiche'){z.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:186mm';ajusterFiche(d);z.style.cssText='';}
   const imgs=[...z.querySelectorAll('img')];
-  Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))).then(()=>window.print());
+  return Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))).then(()=>{
+    if(mode==='fiche'){z.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:186mm';ajusterFiche(d);z.style.cssText='';}
+    return d;});
 }
-
+function imprimer(e,mode){return preparer(e,mode).then(()=>window.print());}
 function vueExo(id,depuis){
   const e=EXOS.find(x=>x.id===id);if(!e)return accueil();
   const v=$('#vue');v.replaceChildren();
@@ -181,6 +184,8 @@ function vueExo(id,depuis){
   window.scrollTo(0,0);
 }
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
+  document.documentElement.classList.toggle('apercu',h[0]==='apercu');
+  if(h[0]==='apercu'){const e=EXOS.find(x=>x.id===h[2]);if(e)preparer(e,h[1]).then(()=>{document.title='pret';});return;}
   if(h[0]==='notion')vueNotion(h[1]);else if(h[0]==='exo')vueExo(h[1],h[2]);else accueil();}
 addEventListener('hashchange',route);
 
@@ -227,12 +232,12 @@ async function odt(e,mode){
   let nt=0;
   for(const b of e.blocs){
     if(b.t==='p')c+=P('Std',spans(b.h));
-    else if(b.t==='doc'){if(b.titre)c+=P('DocT',X(b.titre));if(b.h)c+=P('Doc',spans(b.h));if(b.img)c+=await image(b.img);}
-    else if(b.t==='img'){c+=await image(b.src);if(b.legende)c+=P('Legende',X(b.legende));}
+    else if(b.t==='doc'){if(b.titre)c+=P('DocT',spans(b.titre));if(b.h)c+=P('Doc',spans(b.h));if(b.img)c+=await image(b.img);}
+    else if(b.t==='img'){c+=await image(b.src);if(b.legende)c+=P('Legende',spans(b.legende));}
     else if(b.t==='table'){nt++;const nc=Math.max(...b.rows.map(r=>r.length));
       c+=`<table:table table:name="T${nt}" table:style-name="Tab"><table:table-column table:number-columns-repeated="${nc}"/>`+b.rows.map(r=>'<table:table-row>'+r.map(x=>`<table:table-cell table:style-name="Cel" office:value-type="string">${P('Centre',spans(x))}</table:table-cell>`).join('')+'</table:table-row>').join('')+'</table:table>'+P('Std','');}
     else if(b.t==='q'){c+=P('Std',`<text:span text:style-name="G">${X(b.n)}.</text:span> `+spans(b.h));
-      if(mode==='fiche')for(let i=0;i<(b.l||0);i++)c+=P('Ligne','');}
+      if(mode==='fiche'&&(b.l||0)>0){for(let i=0;i<b.l;i++)c+=P('Ligne','');c+=P('Std','');}}
   }
   const ns='xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"';
   const ps=(nom,para,txt='')=>`<style:style style:name="${nom}" style:family="paragraph"><style:paragraph-properties ${para}/><style:text-properties fo:font-size="${pt}pt" style:font-name="Arial" fo:font-family="Arial" ${txt}/></style:style>`;
