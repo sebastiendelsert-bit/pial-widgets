@@ -1,0 +1,35 @@
+[
+ {"id":"matiere","titre":"Organisation et transformations de la matière","couleur":"#1f6f8b","notions":[
+  ["etats","États de la matière et changements d'état"],
+  ["masse-volumique","Masse, volume et masse volumique"],
+  ["melanges","Mélanges, solubilité, miscibilité"],
+  ["atomes-molecules","Atomes, molécules et formules chimiques"],
+  ["ions","Ions et tests d'identification"],
+  ["transfo-chimique","Transformations chimiques, équations de réaction, conservation de la masse"],
+  ["combustions","Combustions"],
+  ["ph","pH, solutions acides et basiques"],
+  ["acide-metal","Réactions entre acides, bases et métaux"],
+  ["univers","Univers, système solaire, année-lumière"]]},
+ {"id":"mouvement","titre":"Mouvement et interactions","couleur":"#8a4f1d","notions":[
+  ["mouvement","Mouvements et trajectoires"],
+  ["vitesse","Vitesse"],
+  ["forces","Interactions et forces"],
+  ["poids-masse","Poids et masse"],
+  ["gravitation","Gravitation universelle"]]},
+ {"id":"energie","titre":"L'énergie et ses conversions","couleur":"#7a2e4d","notions":[
+  ["formes-energie","Formes et sources d'énergie"],
+  ["conversions","Conversions d'énergie, chaînes d'énergie, rendement"],
+  ["energie-cinetique","Énergie cinétique et énergie potentielle"],
+  ["circuits","Circuits électriques, lois de l'intensité et de la tension"],
+  ["ohm","Résistance et loi d'Ohm"],
+  ["puissance","Puissance et énergie électriques"]]},
+ {"id":"signaux","titre":"Des signaux pour observer et communiquer","couleur":"#3d6b35","notions":[
+  ["lumiere","Lumière : sources, propagation, vitesse"],
+  ["son","Sons : fréquence, propagation, vitesse"],
+  ["signaux","Signaux et transmission de l'information"]]},
+ {"id":"transversal","titre":"Compétences transversales","couleur":"#4a4a6a","notions":[
+  ["protocole","Démarche expérimentale et protocole"],
+  ["graphique","Lecture de graphiques et de tableaux"],
+  ["unites","Conversions d'unités et puissances de dix"],
+  ["tache-complexe","Question ouverte, démarche à construire"]]}
+]
