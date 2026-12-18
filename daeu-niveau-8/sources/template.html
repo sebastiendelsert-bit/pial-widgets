@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathématiques DAEU — niveau 8</title>
+<style>
+:root{--bleu:#1f4e8c;--bleu2:#e8f0fa;--rouge:#c0392b;--vert:#1e8449;--gris:#5d6770;--fond:#f6f7f9;--bord:#cfd6de;--c:#1f4e8c;--t:#8a5a00;--s:#1e6e5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#1c2126;background:var(--fond)}
+header{background:var(--bleu);color:#fff;padding:.7rem 1rem;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.8rem}
+header a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+header .fil{font-size:.95rem;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:920px;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.55rem;color:var(--bleu);margin:.6rem 0 .3rem}
+h2{font-size:1.15rem;margin:1.7rem 0 .6rem;border-bottom:2px solid currentColor;padding-bottom:.15rem}
+h2.C{color:var(--c)}h2.T{color:var(--t)}h2.S{color:var(--s)}
+h2 small{font-weight:400;color:var(--gris);font-size:.85rem}
+h3{font-size:1.12rem;margin:.1rem 0 .5rem;color:var(--bleu)}
+p{margin:.45rem 0}
+.intro{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0 1rem}
+.intro ol{margin:.3rem 0;padding-left:1.3rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.75rem}
+.vig{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bord);border-top:6px solid var(--k);border-radius:10px;padding:.65rem .8rem .7rem;text-decoration:none;color:inherit;min-height:9.2rem;transition:box-shadow .15s,transform .15s}
+.vig:hover,.vig:focus{box-shadow:0 3px 12px rgba(0,0,0,.16);transform:translateY(-2px)}
+.vig .num{font-size:.8rem;font-weight:700;color:var(--k)}
+.vig .ti{font-weight:700;line-height:1.25;font-size:1.04rem;margin:.1rem 0 .3rem}
+.vig .de{font-size:.84rem;color:var(--gris);line-height:1.35;flex:1}
+.vig .pr{font-size:.78rem;color:var(--gris);margin-top:.45rem}
+.vig .ba{height:5px;background:#e6eaee;border-radius:3px;margin-top:.2rem;overflow:hidden}.vig .ba i{display:block;height:100%;background:var(--vert)}
+.pas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 .9rem}
+.pas a{flex:none;min-width:2.2rem;height:2.2rem;padding:0 .5rem;border-radius:1.1rem;border:1.5px solid var(--bleu);background:#fff;color:var(--bleu);font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pas a.vu{background:#eaf6ee;border-color:var(--vert);color:var(--vert)}
+.pas a.cur{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.past{background:#fff;border:1.5px solid var(--bleu);border-radius:12px;padding:1.15rem 1rem .7rem;margin:1.2rem 0 .9rem;position:relative}
+.past>.et{position:absolute;top:-.8rem;left:.8rem;background:var(--bleu);color:#fff;font-size:.85rem;font-weight:600;padding:.1rem .7rem;border-radius:1rem}
+.past .sq{font-size:.82rem;color:var(--gris)}
+.cadre{border-left:4px solid var(--bleu);border-radius:0 6px 6px 0;padding:.45rem .8rem;margin:.6rem 0;background:#f3f7fc}
+.cadre .et{display:block;color:var(--bleu);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.ext{border-left:4px solid #b9c2cc;padding:.3rem .8rem;margin:.6rem 0;background:#fafbfc;border-radius:0 6px 6px 0}
+.ext>b:first-child{display:block;font-size:.82rem;color:var(--gris);text-transform:uppercase;letter-spacing:.03em}
+.m{white-space:nowrap;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.08em}
+.m i{font-style:italic;padding:0 .03em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15;font-size:.95em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em .05em}
+.fr>span:last-child{padding:.05em .25em 0}
+.rc{white-space:nowrap}.rc>span{border-top:1.5px solid currentColor;padding:0 .12em}
+.ov{text-decoration:overline}
+.vec{display:inline-block;position:relative;padding-top:.42em;line-height:1.1}.vec::before{content:"";position:absolute;top:.2em;left:0;right:.05em;border-top:1.5px solid currentColor}.vec::after{content:"";position:absolute;top:.03em;right:0;width:.36em;height:.36em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
+b.v{color:var(--vert)}u.g{text-decoration:none;border-bottom:2.5px solid var(--vert);padding-bottom:1px}
+sup{font-size:.72em;line-height:0}
+table.calc{border-collapse:collapse;margin:.4rem 0 .5rem .6rem}
+table.calc td{padding:.22rem .22rem;vertical-align:middle}
+table.calc tr.fin td:last-child,.lg .fin{color:var(--rouge);font-weight:700}
+.lg{margin:.4rem 0 .5rem .6rem}.lg>div{padding:.16rem 0}
+.tw{overflow-x:auto;margin:.5rem 0}
+table.tb{border-collapse:collapse;background:#fff}
+table.tb th,table.tb td{border:1px solid #8b96a1;padding:.3rem .55rem;text-align:center}
+table.tb th{background:var(--bleu2);font-weight:600}
+.btn{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--bleu);background:#fff;color:var(--bleu);padding:.42rem .9rem;margin:.25rem .4rem .25rem 0;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover,.btn:focus{background:var(--bleu2)}
+.btn.go{background:var(--bleu);color:#fff}.btn.go:hover{background:#173c6c}
+.btn.sv{background:var(--vert);border-color:var(--vert);color:#fff}.btn.sv:hover{background:#17693a}
+.exo{border:2px solid var(--bleu);border-radius:12px;margin:.6rem 0;background:#fffef8;overflow:hidden}
+.exo .eh{background:var(--bleu);color:#fff;padding:.3rem .9rem;font-weight:600;display:flex;justify-content:space-between}
+.exo .eh span:last-child{font-weight:400;font-size:.85rem;opacity:.9}
+.exo .ec{padding:.6rem .9rem .7rem}
+.sol{border-left:4px solid var(--vert);background:#f3faf5;padding:.4rem .8rem;margin:.6rem 0;border-radius:0 8px 8px 0}
+.sol h4{margin:.1rem 0 .3rem;font-size:1rem;color:var(--vert)}
+.rep{font-weight:700;color:var(--rouge)}
+.sol,.q,.ext,.cadre{overflow-x:auto}
+.cm{font-size:.9rem;margin:.6rem 0 0}.cm a{color:var(--bleu)}
+svg.fig{max-width:100%;height:auto;display:block;margin:.4rem auto;overflow:visible}
+svg .gr{stroke:#d5dde5;stroke-width:1}svg .tr{stroke:#1c2126;stroke-width:2;fill:none}svg .pg{stroke:#1c2126;stroke-width:2;fill:#e8f0fa}
+svg .cr{stroke:#1c2126;stroke-width:2}svg .cr.r,svg .tr.r{stroke:#c0392b}svg .cr.b,svg .tr.b{stroke:#1f4e8c}
+svg text{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:16px}svg text.lb{text-anchor:middle;font-size:15px}svg text.lb.e{text-anchor:end}
+svg text.r{fill:#c0392b}svg text.b{fill:#1f4e8c}svg text.s{font-size:12.5px;text-anchor:middle;fill:#444c54;font-family:"Segoe UI",Arial,sans-serif}svg text.s.e{text-anchor:end}svg text.s.d{text-anchor:start}
+svg .ax{stroke:#1c2126;stroke-width:1.6}svg .cb{stroke:#1f4e8c;stroke-width:2.5;fill:none}svg .cb.r{stroke:#c0392b}
+svg .dt{stroke:#1c2126;stroke-width:1.5;stroke-dasharray:5 4;fill:none}svg .pt{fill:#1f4e8c}svg .pt.r{fill:#c0392b}
+.pied{margin-top:2.5rem;font-size:.85rem;color:var(--gris);text-align:center}
+.nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+@media(max-width:560px){body{font-size:16px}main{padding:.6rem .6rem 3rem}header{padding:.5rem .7rem}.grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}table.tb th,table.tb td{padding:.25rem .35rem;font-size:.92em}}
+@media print{header,.nav,.pas,.btn{display:none}}
+</style>
+</head>
+<body>
+<header><a href="#" aria-label="Accueil">⌂ Maths DAEU · niveau 8</a><span class="fil" id="fil"></span></header>
+<main id="main"></main>
+<script>
+"use strict";
+/*LIB*/
+const CH=[];
+/*CHAPITRES*/
+/* ---------- application ---------- */
+const TH=[['C','Tronc commun','pour tous'],['S','Techniques mathématiques des sciences','option']];
+let prog={};try{prog=JSON.parse(localStorage.getItem('daeu8')||'{}')||{}}catch(e){prog={}}
+const sauve=()=>{try{localStorage.setItem('daeu8',JSON.stringify(prog))}catch(e){}};
+const main=document.getElementById('main'),fil=document.getElementById('fil');
+const nbVu=c=>c.p.filter((p,i)=>prog[c.id+'.'+i]).length;
+function accueil(){fil.textContent='';
+  let h='<h1>Mathématiques — DAEU niveau 8</h1><div class="intro"><b>Comment travailler ?</b><ol><li>Choisissez un thème : il est découpé en courtes séquences.</li><li>Chaque séquence commence par une <b>pastille</b> (une définition ou un savoir-faire, avec un exemple traité), suivie d\'un exercice. Faites-le au brouillon, puis cliquez sur <b>Correction</b>.</li><li><b>Recommencer</b> redonne le même exercice avec d\'autres valeurs, autant de fois que vous le souhaitez. Quand vous êtes à l\'aise, passez à la <b>séquence suivante</b>.</li></ol>Prévoyez un brouillon et une calculatrice. Le site fonctionne sans connexion et retient les séquences déjà travaillées sur cet appareil.</div>';
+  for(const[k,t,s]of TH){const l=CH.filter(c=>c.th===k);if(!l.length)continue;h+='<h2 class="'+k+'">'+t+' <small>· '+s+'</small></h2><div class="grille">';
+    for(const c of l){const n=c.p.length,o=nbVu(c);h+='<a class="vig" style="--k:var(--'+k.toLowerCase()+')" href="#'+c.id+'"><span class="num">Thème '+(CH.indexOf(c)+1)+'</span><span class="ti">'+c.t+'</span><span class="de">'+c.d+'</span><span class="pr">'+n+' séquences'+(o?' · '+o+' travaillée'+(o>1?'s':''):'')+'</span><span class="ba"><i style="width:'+Math.round(100*o/n)+'%"></i></span></a>'}
+    h+='</div>'}
+  main.innerHTML=h+'<p class="pied">Révisions et approfondissement : arithmétique, tableau, graphique, formule. Les valeurs des exercices changent à chaque clic.</p>';window.scrollTo(0,0)}
+function theme(c,n){const k=CH.indexOf(c),p=c.p[n],cle=c.id+'.'+n,der=n===c.p.length-1;fil.textContent='› '+c.t;
+  let h='<h1>'+c.t+'</h1><div class="pas">';
+  c.p.forEach((q,i)=>{h+='<a href="#'+c.id+'/'+(i+1)+'" class="'+(i===n?'cur':prog[c.id+'.'+i]?'vu':'')+'" title="'+q.t.replace(/\$/g,'').replace(/"/g,'')+'">'+(i+1)+'</a>'});
+  h+='</div><section class="past"><span class="et">'+p.k+'</span><span class="sq">Séquence '+(n+1)+' sur '+c.p.length+'</span><h3>'+T(p.t)+'</h3>'+T(p.h)+'</section>'
+   +'<div class="exo"><div class="eh"><span>À vous</span><span id="cpt"></span></div><div class="ec" id="zone"></div></div>'
+   +'<div class="nav">'+(n>0?'<a class="btn" href="#'+c.id+'/'+n+'">← Séquence précédente</a>':'<span></span>')+'<a class="btn" href="#">⌂ Retour au menu principal</a>'
+   +(der?(k<CH.length-1?'<a class="btn" href="#'+CH[k+1].id+'">Thème suivant : '+CH[k+1].t+' →</a>':'<span></span>'):'<a class="btn" href="#'+c.id+'/'+(n+2)+'">Séquence suivante →</a>')+'</div>';
+  main.innerHTML=h;window.scrollTo(0,0);let nb=0;
+  const zone=document.getElementById('zone'),cpt=document.getElementById('cpt');
+  const suite=der?(k<CH.length-1?'<a class="btn sv" href="#'+CH[k+1].id+'">Thème suivant →</a>':'<a class="btn sv" href="#">⌂ Retour au menu principal</a>'):'<a class="btn sv" href="#'+c.id+'/'+(n+2)+'">Séquence suivante →</a>';
+  function exo(){let d;try{d=p.g()}catch(e){zone.innerHTML='<p>Exercice indisponible.</p>';return}
+    nb++;cpt.textContent=nb>1?'essai n° '+nb:'';
+    zone.innerHTML='<div class="q">'+T(d.q)+'</div>'+(d.fig||'')+'<p id="b1"><button class="btn go" id="bc">Correction</button><button class="btn" id="br">↻ Recommencer avec d\'autres valeurs</button></p>'
+      +'<div id="zs" hidden><div class="sol"><h4>Correction</h4>'+T(d.s)+(d.figs||'')+'</div><p><button class="btn go" id="br2">↻ Recommencer avec d\'autres valeurs</button>'+suite+'</p></div>';
+    document.getElementById('br').onclick=exo;document.getElementById('br2').onclick=()=>{exo();document.querySelector('.exo').scrollIntoView({behavior:'smooth',block:'start'})};
+    document.getElementById('bc').onclick=()=>{document.getElementById('zs').hidden=false;document.getElementById('b1').hidden=true;prog[cle]=(prog[cle]||0)+1;sauve();const a=main.querySelector('.pas a.cur');if(a)a.classList.add('fait')}}
+  exo()}
+let courant=null;
+function va(h){h=(h||'').replace(/^#/,'');if(h===courant)return;courant=h;const[id,n]=decodeURIComponent(h).split('/'),c=CH.find(c=>c.id===id);if(!c)accueil();else theme(c,Math.min(Math.max((+n||1)-1,0),c.p.length-1))}
+/* navigation interne : fonctionne même si l'adresse de la page ne peut pas être modifiée (aperçu intégré, fichier joint) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);va(h);try{history.pushState(null,'','#'+h)}catch(x){try{location.hash=h}catch(y){}}});
+window.addEventListener('popstate',()=>va(location.hash));window.addEventListener('hashchange',()=>va(location.hash));
+let h0='';try{h0=location.hash}catch(e){}va(h0);if(courant===null)accueil();
+</script>
+</body>
+</html>

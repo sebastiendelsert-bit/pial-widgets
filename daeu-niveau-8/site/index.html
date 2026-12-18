@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathématiques DAEU — niveau 8</title>
+<style>
+:root{--bleu:#1f4e8c;--bleu2:#e8f0fa;--rouge:#c0392b;--vert:#1e8449;--gris:#5d6770;--fond:#f6f7f9;--bord:#cfd6de;--c:#1f4e8c;--t:#8a5a00;--s:#1e6e5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;color:#1c2126;background:var(--fond)}
+header{background:var(--bleu);color:#fff;padding:.7rem 1rem;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.8rem}
+header a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+header .fil{font-size:.95rem;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:920px;margin:0 auto;padding:1rem 1rem 4rem}
+h1{font-size:1.55rem;color:var(--bleu);margin:.6rem 0 .3rem}
+h2{font-size:1.15rem;margin:1.7rem 0 .6rem;border-bottom:2px solid currentColor;padding-bottom:.15rem}
+h2.C{color:var(--c)}h2.T{color:var(--t)}h2.S{color:var(--s)}
+h2 small{font-weight:400;color:var(--gris);font-size:.85rem}
+h3{font-size:1.12rem;margin:.1rem 0 .5rem;color:var(--bleu)}
+p{margin:.45rem 0}
+.intro{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0 1rem}
+.intro ol{margin:.3rem 0;padding-left:1.3rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.75rem}
+.vig{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bord);border-top:6px solid var(--k);border-radius:10px;padding:.65rem .8rem .7rem;text-decoration:none;color:inherit;min-height:9.2rem;transition:box-shadow .15s,transform .15s}
+.vig:hover,.vig:focus{box-shadow:0 3px 12px rgba(0,0,0,.16);transform:translateY(-2px)}
+.vig .num{font-size:.8rem;font-weight:700;color:var(--k)}
+.vig .ti{font-weight:700;line-height:1.25;font-size:1.04rem;margin:.1rem 0 .3rem}
+.vig .de{font-size:.84rem;color:var(--gris);line-height:1.35;flex:1}
+.vig .pr{font-size:.78rem;color:var(--gris);margin-top:.45rem}
+.vig .ba{height:5px;background:#e6eaee;border-radius:3px;margin-top:.2rem;overflow:hidden}.vig .ba i{display:block;height:100%;background:var(--vert)}
+.pas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 .9rem}
+.pas a{flex:none;min-width:2.2rem;height:2.2rem;padding:0 .5rem;border-radius:1.1rem;border:1.5px solid var(--bleu);background:#fff;color:var(--bleu);font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.pas a.vu{background:#eaf6ee;border-color:var(--vert);color:var(--vert)}
+.pas a.cur{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.past{background:#fff;border:1.5px solid var(--bleu);border-radius:12px;padding:1.15rem 1rem .7rem;margin:1.2rem 0 .9rem;position:relative}
+.past>.et{position:absolute;top:-.8rem;left:.8rem;background:var(--bleu);color:#fff;font-size:.85rem;font-weight:600;padding:.1rem .7rem;border-radius:1rem}
+.past .sq{font-size:.82rem;color:var(--gris)}
+.cadre{border-left:4px solid var(--bleu);border-radius:0 6px 6px 0;padding:.45rem .8rem;margin:.6rem 0;background:#f3f7fc}
+.cadre .et{display:block;color:var(--bleu);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.ext{border-left:4px solid #b9c2cc;padding:.3rem .8rem;margin:.6rem 0;background:#fafbfc;border-radius:0 6px 6px 0}
+.ext>b:first-child{display:block;font-size:.82rem;color:var(--gris);text-transform:uppercase;letter-spacing:.03em}
+.m{white-space:nowrap;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.08em}
+.m i{font-style:italic;padding:0 .03em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15;font-size:.95em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em .05em}
+.fr>span:last-child{padding:.05em .25em 0}
+.rc{white-space:nowrap}.rc>span{border-top:1.5px solid currentColor;padding:0 .12em}
+.ov{text-decoration:overline}
+.vec{display:inline-block;position:relative;padding-top:.42em;line-height:1.1}.vec::before{content:"";position:absolute;top:.2em;left:0;right:.05em;border-top:1.5px solid currentColor}.vec::after{content:"";position:absolute;top:.03em;right:0;width:.36em;height:.36em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
+b.v{color:var(--vert)}u.g{text-decoration:none;border-bottom:2.5px solid var(--vert);padding-bottom:1px}
+sup{font-size:.72em;line-height:0}
+table.calc{border-collapse:collapse;margin:.4rem 0 .5rem .6rem}
+table.calc td{padding:.22rem .22rem;vertical-align:middle}
+table.calc tr.fin td:last-child,.lg .fin{color:var(--rouge);font-weight:700}
+.lg{margin:.4rem 0 .5rem .6rem}.lg>div{padding:.16rem 0}
+.tw{overflow-x:auto;margin:.5rem 0}
+table.tb{border-collapse:collapse;background:#fff}
+table.tb th,table.tb td{border:1px solid #8b96a1;padding:.3rem .55rem;text-align:center}
+table.tb th{background:var(--bleu2);font-weight:600}
+.btn{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--bleu);background:#fff;color:var(--bleu);padding:.42rem .9rem;margin:.25rem .4rem .25rem 0;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover,.btn:focus{background:var(--bleu2)}
+.btn.go{background:var(--bleu);color:#fff}.btn.go:hover{background:#173c6c}
+.btn.sv{background:var(--vert);border-color:var(--vert);color:#fff}.btn.sv:hover{background:#17693a}
+.exo{border:2px solid var(--bleu);border-radius:12px;margin:.6rem 0;background:#fffef8;overflow:hidden}
+.exo .eh{background:var(--bleu);color:#fff;padding:.3rem .9rem;font-weight:600;display:flex;justify-content:space-between}
+.exo .eh span:last-child{font-weight:400;font-size:.85rem;opacity:.9}
+.exo .ec{padding:.6rem .9rem .7rem}
+.sol{border-left:4px solid var(--vert);background:#f3faf5;padding:.4rem .8rem;margin:.6rem 0;border-radius:0 8px 8px 0}
+.sol h4{margin:.1rem 0 .3rem;font-size:1rem;color:var(--vert)}
+.rep{font-weight:700;color:var(--rouge)}
+.sol,.q,.ext,.cadre{overflow-x:auto}
+.cm{font-size:.9rem;margin:.6rem 0 0}.cm a{color:var(--bleu)}
+svg.fig{max-width:100%;height:auto;display:block;margin:.4rem auto;overflow:visible}
+svg .gr{stroke:#d5dde5;stroke-width:1}svg .tr{stroke:#1c2126;stroke-width:2;fill:none}svg .pg{stroke:#1c2126;stroke-width:2;fill:#e8f0fa}
+svg .cr{stroke:#1c2126;stroke-width:2}svg .cr.r,svg .tr.r{stroke:#c0392b}svg .cr.b,svg .tr.b{stroke:#1f4e8c}
+svg text{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:16px}svg text.lb{text-anchor:middle;font-size:15px}svg text.lb.e{text-anchor:end}
+svg text.r{fill:#c0392b}svg text.b{fill:#1f4e8c}svg text.s{font-size:12.5px;text-anchor:middle;fill:#444c54;font-family:"Segoe UI",Arial,sans-serif}svg text.s.e{text-anchor:end}svg text.s.d{text-anchor:start}
+svg .ax{stroke:#1c2126;stroke-width:1.6}svg .cb{stroke:#1f4e8c;stroke-width:2.5;fill:none}svg .cb.r{stroke:#c0392b}
+svg .dt{stroke:#1c2126;stroke-width:1.5;stroke-dasharray:5 4;fill:none}svg .pt{fill:#1f4e8c}svg .pt.r{fill:#c0392b}
+.pied{margin-top:2.5rem;font-size:.85rem;color:var(--gris);text-align:center}
+.nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
+@media(max-width:560px){body{font-size:16px}main{padding:.6rem .6rem 3rem}header{padding:.5rem .7rem}.grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}table.tb th,table.tb td{padding:.25rem .35rem;font-size:.92em}}
+@media print{header,.nav,.pas,.btn{display:none}}
+</style>
+</head>
+<body>
+<header><a href="#" aria-label="Accueil">⌂ Maths DAEU · niveau 8</a><span class="fil" id="fil"></span></header>
+<main id="main"></main>
+<script>
+"use strict";
+/* ---------- outils ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const rnd=(x,d=2)=>{const p=Math.pow(10,d);return Math.round((x+Number.EPSILON)*p)/p};
+/* nombre écrit à la française */
+function fx(x,d=2){x=rnd(x,d);let s=Math.abs(x).toString();if(s.indexOf('e')>=0)s=Math.abs(x).toFixed(d).replace(/\.?0+$/,'');
+  let[e,f]=s.split('.');if(e.length>4)e=e.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  if(f&&f.length>3)f=f.replace(/(\d{3})(?=\d)/g,'$1 ');
+  return(x<0?'-':'')+e+(f?','+f:'')}
+const P=(x,d)=>x<0?'('+fx(x,d)+')':fx(x,d);           /* négatif entre parenthèses */
+const S=x=>'('+(x<0?'-':'+')+fx(Math.abs(x))+')';       /* (+3) ou (-3) */
+const sg=(x,d)=>(x<0?'- ':'+ ')+fx(Math.abs(x),d);      /* + 3 ou - 3 */
+const fr=(a,b)=>'{'+a+'|'+b+'}';
+const frs=(a,b)=>{const g=gcd(a,b)||1;a/=g;b/=g;if(b<0){a=-a;b=-b}return b===1?fx(a):(a<0?'-':'')+fr(Math.abs(a),b)}; /* fraction simplifiée */
+/* terme littéral : 3x, -x, x */
+const tx=(k,v='x')=>k===1?v:k===-1?'-'+v:fx(k)+v;
+const stx=(k,v='x')=>(k<0?'- ':'+ ')+(Math.abs(k)===1&&v?v:fx(Math.abs(k))+v);
+const E=(w,ok,txt,d)=>['J\'ai trouvé $'+(typeof w==='number'?fx(w,d):w)+'$',txt,w!==ok];
+
+/* ---------- écriture mathématique ---------- */
+function M(s){
+  s=s.replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=/g,'≠').replace(/~=/g,'≈').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+     .replace(/\*/g,'×').replace(/:/g,'÷').replace(/-/g,'−').replace(/\bpi\b/g,'π');
+  s=s.replace(/(^|[^a-zA-Zéèàûç&])(?!(?:de|la|le|du|et|ou|un|en|cm|km|dm|mm|si|à)(?![a-z]))([a-z]{1,2})(?![a-zA-Zéèàûç;'’])/g,'$1<i>$2</i>');
+  s=s.replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/\^(−?\d+|<i>.<\/i>)/g,'<sup>$1</sup>');
+  let p;do{p=s;
+    s=s.replace(/√\{([^{}]*)\}/g,'<span class="rc">√<span>$1</span></span>');
+    s=s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+  }while(s!==p);
+  return s.replace(/⟦/g,'<b class="v">').replace(/⟧/g,'</b>').replace(/\[\[(.+?)\]\]/g,'<u class="g">$1</u>');
+}
+const T=s=>String(s).replace(/\$(.+?)\$/g,(m,a)=>'<span class="m">'+M(a)+'</span>');
+/* calcul en colonne : un seul = par ligne, dernier résultat en rouge */
+/* le nombre qui vient d'être calculé (souligné en vert à la ligne précédente) est écrit en vert */
+function vert(l){const out=l.slice();for(let i=0;i<l.length-2;i++){const a=l[i],m=a.match(/\[\[.+?\]\]/g);if(!m||m.length!==1)continue;const pre=a.slice(0,a.indexOf('[[')),suf=a.slice(a.indexOf(']]')+2),nx=l[i+1],st=nx.replace(/\[\[|\]\]/g,'');if(st.length<pre.length+suf.length+1||!st.startsWith(pre)||!st.endsWith(suf))continue;const p=pre.length,q=st.length-suf.length;let r='',k=0,j=0,op=false;while(j<=nx.length){if(k===q&&op){r+='⟧';op=false}if(j===nx.length)break;if(nx.startsWith('[[',j)){r+='[[';j+=2;continue}if(nx.startsWith(']]',j)){r+=']]';j+=2;continue}if(k===p&&!op){r+='⟦';op=true}r+=nx[j];j++;k++}out[i+1]=r}return out}
+function calc(n,l){l=vert(l);return '<table class="calc">'+l.map((x,i)=>'<tr'+(i===l.length-1?' class="fin"':'')+'><td>$'+n+'$</td><td>$=$</td><td>$'+x+'$</td></tr>').join('')+'</table>'}
+/* suite de lignes (équations, égalités) */
+function lg(l){return '<div class="lg">'+l.map((x,i)=>'<div'+(i===l.length-1?' class="fin"':'')+'>'+x+'</div>').join('')+'</div>'}
+const cadre=(e,c)=>'<div class="cadre"><span class="et">'+e+'</span>'+c+'</div>';
+const exs=c=>'<p><b>Exemples.</b> '+c+'</p>';
+const tab=(rows,cls)=>'<div class="tw"><table class="tb '+(cls||'')+'">'+rows.map((r,i)=>'<tr>'+r.map((c,j)=>((i===0&&cls!=='nh')||(j===0&&cls==='h1')?'<th>'+c+'</th>':'<td>'+c+'</td>')).join('')+'</tr>').join('')+'</table></div>';
+
+/* ---------- figures SVG ---------- */
+const svg=(w,h,inner)=>'<svg class="fig" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img">'+inner+'</svg>';
+const ln=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||'tr')+'"/>';
+const tt=(x,y,s,c)=>'<text x="'+x+'" y="'+y+'" class="'+(c||'')+'">'+s+'</text>';
+/* un point se marque par une croix */
+const cx=(x,y,l,dx=7,dy=-7,c)=>ln(x-4,y-4,x+4,y+4,'cr '+(c||''))+ln(x-4,y+4,x+4,y-4,'cr '+(c||''))+(l?tt(x+dx,y+dy,l,'pl '+(c||'')):'');
+const poly=(pts,c)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" class="'+(c||'pg')+'"/>';
+/* quadrillage n colonnes, m lignes, pas u ; renvoie fonctions de placement */
+function quad(n,m,u=26){const w=n*u+2,h=m*u+2;let g='';for(let i=0;i<=n;i++)g+=ln(1+i*u,1,1+i*u,h-1,'gr');for(let j=0;j<=m;j++)g+=ln(1,1+j*u,w-1,1+j*u,'gr');
+  return{w,h,g,X:x=>1+x*u,Y:y=>h-1-y*u}}
+/* triangle rectangle : noms des sommets (angle droit en premier), étiquettes des côtés */
+function trirect(A,B,C,lAB,lAC,lBC){const a=[40,150],b=[230,150],c=[40,35];
+  return svg(290,180,poly([a,b,c])+'<path d="M40,138 h12 v12" class="tr" fill="none"/>'+tt(24,166,A,'pl')+tt(236,166,B,'pl')+tt(26,30,C,'pl')
+   +tt(135,170,lAB,'lb')+tt(34,96,lAC,'lb e')+tt(142,84,lBC,'lb'))}
+
+/* erreurs proposées : sans doublon */
+const errs=d=>{const s=new Set();return(d.err||[]).filter(e=>e[2]!==false&&!s.has(e[0])&&s.add(e[0]))};
+
+/* ---------- compléments DAEU ---------- */
+const eu=x=>{const v=rnd(x,2),s=fx(v,2),i=s.indexOf(',');return i<0?s:(s.length-i===2?s+'0':s)};   /* montant en euros */
+const hmin=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+(r<10?'0':'')+r+' min':'')):r+' min'};
+const pl=(n,mot)=>fx(n)+' '+mot+(Math.abs(n)>=2?'s':'');
+/* repère : o={x:[min,max,pas],y:[min,max,pas],xl,yl,w,h} */
+function repere(o){const W=o.w||440,H=o.h||300,L=50,B=40,Tp=28,Rr=18,fm=v=>fx(v).replace('-','−'),[x0,x1,xs]=o.x,[y0,y1,ys]=o.y;
+  const X=x=>rnd(L+(x-x0)/(x1-x0)*(W-L-Rr),1),Y=y=>rnd(H-B-(y-y0)/(y1-y0)*(H-B-Tp),1);let g='';
+  for(let x=x0;x<=x1+1e-9;x+=xs){g+=ln(X(x),Y(y0),X(x),Y(y1),'gr');if(!o.xn||Math.round((x-x0)/xs)%o.xn===0)g+=tt(X(x),Y(y0)+16,fm(x),'s')}
+  for(let y=y0;y<=y1+1e-9;y+=ys){g+=ln(X(x0),Y(y),X(x1),Y(y),'gr');if(!o.yn||Math.round((y-y0)/ys)%o.yn===0)g+=tt(X(x0)-6,Y(y)+5,fm(y),'s e')}
+  const ax=y0<0&&y1>0?0:y0,ay=x0<0&&x1>0?0:x0;
+  g+=ln(X(x0),Y(ax),X(x1),Y(ax),'ax')+ln(X(ay),Y(y0),X(ay),Y(y1),'ax');
+  if(o.xl)g+=tt(X(x1),Y(y0)+32,o.xl,'s e');if(o.yl)g+=tt(X(x0)-40,Y(y1)-14,o.yl,'s d');
+  const R={X,Y,W,H,
+    poly:(pts,c)=>'<polyline points="'+pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')+'" class="'+(c||'cb')+'"/>',
+    pt:(x,y,l,c)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4" class="pt '+(c||'')+'"/>'+(l?tt(X(x)+7,Y(y)-7,l,'pl '+(c||'')):''),
+    dr:(a,b,c)=>{let p=[[x0,a*x0+b],[x1,a*x1+b]].map(q=>{let[x,y]=q;if(a!==0&&y>y1){y=y1;x=(y-b)/a}if(a!==0&&y<y0){y=y0;x=(y-b)/a}return[x,y]});return R.poly(p,c)},
+    fin:inner=>svg(W,H,g+(inner||''))};return R}
+
+const CH=[];
+/* ===== TRONC COMMUN 1 : calcul numérique, fractions, proportionnalité, pourcentages ===== */
+const lcm=(a,b)=>a*b/gcd(a,b);
+const ex=c=>'<div class="ext"><b>Exemple traité</b>'+c+'</div>';
+CH.push({id:'calcul',th:'C',t:'Expressions numériques et priorités',d:'Priorités opératoires, parenthèses, nombres relatifs, puissances, usage de la calculatrice.',p:[
+{k:'Règle',t:'Les priorités opératoires',h:cadre('À retenir',`Dans un calcul sans parenthèses, on effectue <b>d'abord les multiplications et les divisions</b>, puis les additions et les soustractions, de gauche à droite.`)
+ +ex(calc('A',['7 + [[3 * 5]] - 4','[[7 + 15]] - 4','22 - 4','18'])+`On écrit une seule égalité par ligne et on recopie ce qui n'a pas encore été calculé.`),
+ g(){const f=R(1,3),b=R(2,9),c=R(2,9);let n,l;
+  if(f===1){const a=R(5,30),d=R(2,9);n=`${a} + ${b} * ${c} - ${d}`;l=[`${a} + [[${b} * ${c}]] - ${d}`,`[[${a} + ${b*c}]] - ${d}`,`${a+b*c} - ${d}`,`${a+b*c-d}`]}
+  else if(f===2){const a=b*c+R(3,20),d=R(2,15);n=`${a} - ${b} * ${c} + ${d}`;l=[`${a} - [[${b} * ${c}]] + ${d}`,`[[${a} - ${b*c}]] + ${d}`,`${a-b*c} + ${d}`,`${a-b*c+d}`]}
+  else{const d=R(2,9),q=R(2,9),a=R(4,12);n=`${a} * ${b} - ${d*q} : ${d}`;l=[`[[${a} * ${b}]] - ${d*q} : ${d}`,`${a*b} - [[${d*q} : ${d}]]`,`${a*b} - ${q}`,`${a*b-q}`]}
+  return{q:`Calculez, en détaillant les étapes : $A = ${n}$.`,s:calc('A',l)+`<span class="rep">$A = ${l[l.length-1]}$</span>`}}},
+{k:'Règle',t:'Les parenthèses',h:cadre('À retenir',`Les calculs <b>entre parenthèses</b> sont effectués en premier. À l'intérieur d'une parenthèse, les priorités habituelles s'appliquent.`)
+ +ex(calc('B',['4 * ([[9 - 3]]) + 5','[[4 * 6]] + 5','24 + 5','29'])),
+ g(){const f=R(1,3);let n,l;
+  if(f===1){const a=R(2,9),b=R(2,12),c=R(2,12),d=R(2,20);n=`${a} * (${b} + ${c}) - ${d}`;l=[`${a} * ([[${b} + ${c}]]) - ${d}`,`[[${a} * ${b+c}]] - ${d}`,`${a*(b+c)} - ${d}`,`${a*(b+c)-d}`]}
+  else if(f===2){const a=R(2,9),b=R(2,9),d=R(2,8),c=d+R(2,9);n=`(${a} + ${b}) * (${c} - ${d})`;l=[`([[${a} + ${b}]]) * (${c} - ${d})`,`${a+b} * ([[${c} - ${d}]])`,`${a+b} * ${c-d}`,`${(a+b)*(c-d)}`]}
+  else{const c=R(2,6),b=c+R(1,5),d=R(2,6),a=(b-c)*d+R(2,25);n=`${a} - (${b} - ${c}) * ${d}`;l=[`${a} - ([[${b} - ${c}]]) * ${d}`,`${a} - [[${b-c} * ${d}]]`,`${a} - ${(b-c)*d}`,`${a-(b-c)*d}`]}
+  return{q:`Calculez, en détaillant les étapes : $B = ${n}$.`,s:calc('B',l)+`<span class="rep">$B = ${l[l.length-1]}$</span>`}}},
+{k:'Savoir-faire',t:'Additionner et soustraire des nombres relatifs',h:cadre('À retenir',`• <b>Soustraire un nombre, c'est ajouter son opposé</b> : $a - (-b) = a + b$ et $a + (-b) = a - b$.<br>• Pour ajouter deux nombres de même signe, on garde le signe et on ajoute les distances à zéro.<br>• Pour ajouter deux nombres de signes contraires, on prend le signe de celui qui est le plus loin de zéro et on soustrait les distances à zéro.`)
+ +ex(calc('C',['-7 + (-5) - (-3)','-7 - 5 + 3','-12 + 3','-9'])),
+ g(){const a=nz(-15,15),b=-R(2,12),c=nz(-12,12),o1=pick(['+','-']),o2=pick(['+','-']),b2=o1==='-'?-b:b,c2=o2==='-'?-c:c;
+  return{q:`Calculez : $C = ${fx(a)} ${o1} ${P(b)} ${o2} ${P(c)}$.`,s:`On transforme chaque soustraction en addition de l'opposé, puis on calcule de gauche à droite.`+calc('C',[`${fx(a)} ${o1} ${P(b)} ${o2} ${P(c)}`,`${fx(a)} ${sg(b2)} ${sg(c2)}`,`${fx(a+b2)} ${sg(c2)}`,`${fx(a+b2+c2)}`])+`<span class="rep">$C = ${fx(a+b2+c2)}$</span>`}}},
+{k:'Règle',t:'Multiplier des nombres relatifs',h:cadre('Règle des signes',`Le produit (ou le quotient) de deux nombres de <b>même signe</b> est <b>positif</b>.<br>Le produit (ou le quotient) de deux nombres de <b>signes contraires</b> est <b>négatif</b>.`)
+ +ex(calc('D',['-4 * (-6) + 5 * (-3)','24 + (-15)','24 - 15','9'])+`Les deux produits sont prioritaires : on les calcule avant l'addition.`),
+ g(){const a=nz(-9,9),b=-R(2,9),c=R(2,9),d=nz(-9,9),o=pick(['+','-']),p=a*b,q=c*d,r=o==='+'?p+q:p-q;
+  return{q:`Calculez : $D = ${fx(a)} * ${P(b)} ${o} ${c} * ${P(d)}$.`,s:`Les multiplications sont prioritaires ; on applique la règle des signes à chacune.`+calc('D',[`${fx(a)} * ${P(b)} ${o} ${c} * ${P(d)}`,`${fx(p)} ${o} ${P(q)}`,`${fx(r)}`])+`<span class="rep">$D = ${fx(r)}$</span>`}}},
+{k:'Règle',t:'Les puissances dans un calcul',h:cadre('À retenir',`$a^n$ est le produit de $n$ facteurs égaux à $a$ : $5^3 = 5 * 5 * 5 = 125$.<br>Une <b>puissance se calcule avant</b> une multiplication ou une division.<br>Attention : $(-3)^2 = (-3) * (-3) = 9$ mais $-3^2 = -(3 * 3) = -9$.`)
+ +ex(calc('E',['20 - 2 * [[3^2]]','20 - [[2 * 9]]','20 - 18','2'])),
+ g(){const a=R(10,60),b=R(2,6),c=R(2,5),o=pick(['+','-']),n=R(2,9),r=o==='+'?a+b*c*c:a-b*c*c;
+  return{q:`Calculez : $E = ${a} ${o} ${b} * ${c}^2$, puis $F = (-${n})^2$ et $G = -${n}^2$.`,
+   s:calc('E',[`${a} ${o} ${b} * [[${c}^2]]`,`${a} ${o} [[${b} * ${c*c}]]`,`${a} ${o} ${b*c*c}`,`${fx(r)}`])+`$F = (-${n}) * (-${n}) = ${n*n}$ : le signe $-$ est dans la parenthèse, il est élevé au carré lui aussi.<br>$G = -(${n} * ${n}) = -${n*n}$ : seul ${n} est élevé au carré.<br><span class="rep">$E = ${fx(r)}$ ; $F = ${n*n}$ ; $G = -${n*n}$</span>`}}},
+{k:'Savoir-faire',t:'Calculer un quotient à la calculatrice',h:cadre('À retenir',`Une barre de fraction joue le rôle de <b>parenthèses</b> : pour taper un quotient sur une ligne, on met le numérateur entre parenthèses et le dénominateur entre parenthèses.`)
+ +ex(`<p>${T('${18 + 6|10 - 2}$')} se tape <b>( 18 + 6 ) ÷ ( 10 − 2 )</b> et vaut $24 : 8 = 3$.<br>Sans parenthèses, la machine calcule $18 + 6 : 10 - 2 = 16,6$ : elle applique les priorités opératoires.</p><p>On contrôle toujours un résultat par un <b>ordre de grandeur</b>.</p>`),
+ g(){const a=R(12,95),b=R(5,60),d=R(2,9),c=d+pick([3,6,7,9,11,12,13]),v=(a+b)/(c-d),w=a+b/c-d;
+  return{q:`Calculez à la calculatrice $H = {${a} + ${b}|${c} - ${d}}$. Donnez la suite de touches, puis le résultat arrondi au centième.`,
+   s:`On tape : <b>( ${a} + ${b} ) ÷ ( ${c} − ${d} )</b>.<br>Contrôle à la main : $H = {${a+b}|${c-d}}$.<br><span class="rep">$H ${Number.isInteger(v*100)?'=':'~='} ${fx(v,2)}$</span><br>Sans les parenthèses, la calculatrice afficherait environ ${fx(w,2)}, ce qui est faux.`}}}
+]});
+
+CH.push({id:'fractions',th:'C',t:'Fractions',d:'Simplifier, additionner, multiplier, diviser ; prendre une fraction d\'une quantité.',p:[
+{k:'Savoir-faire',t:'Simplifier une fraction',h:cadre('Propriété',`On ne change pas la valeur d'une fraction en <b>multipliant ou en divisant</b> son numérateur et son dénominateur par un même nombre non nul.`)
+ +ex(`<p>$${fr(36,48)} = ${fr('3 * 12','4 * 12')} = ${fr(3,4)}$. La fraction $${fr(3,4)}$ est <b>irréductible</b> : 3 et 4 n'ont pas d'autre diviseur commun que 1.</p>`),
+ g(){let a,b;do{a=R(2,12);b=R(2,12)}while(a===b||gcd(a,b)>1);const k=pick([2,3,4,5,6,7,8,9,10,12,15]);
+  return{q:`Écrivez $${fr(a*k,b*k)}$ sous forme de fraction irréductible.`,s:`${a*k} et ${b*k} sont tous les deux divisibles par ${k} :<br>$${fr(a*k,b*k)} = ${fr(a+' * '+k,b+' * '+k)} = ${fr(a,b)}$.<br><span class="rep">$${fr(a*k,b*k)} = ${fr(a,b)}$</span> (${a} et ${b} n'ont plus de diviseur commun autre que 1).`}}},
+{k:'Savoir-faire',t:'Additionner et soustraire des fractions',h:cadre('Règle',`Pour additionner ou soustraire deux fractions, on les écrit avec le <b>même dénominateur</b>, puis on additionne ou soustrait les numérateurs. On garde le dénominateur commun.`)
+ +ex(calc('A',[`${fr(5,6)} + ${fr(3,4)}`,`${fr('5 * 2','6 * 2')} + ${fr('3 * 3','4 * 3')}`,`${fr(10,12)} + ${fr(9,12)}`,fr(19,12)])+`12 est un multiple commun à 6 et à 4.`),
+ g(){let a,b,c,d;do{b=R(2,12);d=R(2,12);a=R(1,b-1||1);c=R(1,d-1||1)}while(b===d||gcd(a,b)>1||gcd(c,d)>1);const o=pick(['+','-']),m=lcm(b,d),a2=a*m/b,c2=c*m/d,n=o==='+'?a2+c2:a2-c2,l=[`${fr(a,b)} ${o} ${fr(c,d)}`];
+  if(m!==b&&m!==d)l.push(`${fr(a+' * '+m/b,b+' * '+m/b)} ${o} ${fr(c+' * '+m/d,d+' * '+m/d)}`);else if(m===b)l.push(`${fr(a,b)} ${o} ${fr(c+' * '+m/d,d+' * '+m/d)}`);else l.push(`${fr(a+' * '+m/b,b+' * '+m/b)} ${o} ${fr(c,d)}`);
+  l.push(`${fr(a2,m)} ${o} ${fr(c2,m)}`);l.push(n<0?'-'+fr(-n,m):fr(n,m));if(gcd(n,m)>1||n===0)l.push(frs(n,m));
+  return{q:`Calculez et donnez le résultat sous forme irréductible : $A = ${fr(a,b)} ${o} ${fr(c,d)}$.`,s:`Le plus petit multiple commun à ${b} et ${d} est ${m}.`+calc('A',l)+`<span class="rep">$A = ${frs(n,m)}$</span>`}}},
+{k:'Savoir-faire',t:'Multiplier et diviser des fractions',h:cadre('Règles',`• <b>Multiplier</b> : on multiplie les numérateurs entre eux et les dénominateurs entre eux. On simplifie avant d'effectuer.<br>• <b>Diviser</b> par une fraction, c'est <b>multiplier par son inverse</b> : $${fr('a','b')} : ${fr('c','d')} = ${fr('a','b')} * ${fr('d','c')}$.`)
+ +ex(`<p>$${fr(3,4)} * ${fr(10,9)} = ${fr('3 * 10','4 * 9')} = ${fr('3 * 2 * 5','2 * 2 * 3 * 3')} = ${fr(5,6)}$</p><p>$${fr(2,5)} : ${fr(3,7)} = ${fr(2,5)} * ${fr(7,3)} = ${fr(14,15)}$</p>`),
+ g(){let a,b,c,d;do{a=R(2,9);b=R(2,12);c=R(2,12);d=R(2,9)}while(gcd(a,b)>1||gcd(c,d)>1||a===d&&b===c);const dv=R(0,1);
+  if(dv)return{q:`Calculez et donnez le résultat sous forme irréductible : $B = ${fr(a,b)} : ${fr(c,d)}$.`,s:`Diviser par $${fr(c,d)}$, c'est multiplier par son inverse $${fr(d,c)}$.`+calc('B',[`${fr(a,b)} : ${fr(c,d)}`,`${fr(a,b)} * ${fr(d,c)}`,fr(a+' * '+d,b+' * '+c),fr(a*d,b*c)].concat(gcd(a*d,b*c)>1?[frs(a*d,b*c)]:[]))+`<span class="rep">$B = ${frs(a*d,b*c)}$</span>`};
+  return{q:`Calculez et donnez le résultat sous forme irréductible : $B = ${fr(a,b)} * ${fr(c,d)}$.`,s:calc('B',[`${fr(a,b)} * ${fr(c,d)}`,fr(a+' * '+c,b+' * '+d),fr(a*c,b*d)].concat(gcd(a*c,b*d)>1?[frs(a*c,b*d)]:[]))+`<span class="rep">$B = ${frs(a*c,b*d)}$</span>`}}},
+{k:'Savoir-faire',t:'Prendre une fraction d\'une quantité',h:cadre('À retenir',`Prendre $${fr('a','b')}$ d'une quantité, c'est la <b>multiplier</b> par $${fr('a','b')}$ : on divise par $b$, puis on multiplie par $a$ (ou l'inverse).`)
+ +ex(`<p>Les $${fr(3,5)}$ de 240 € : $${fr(3,5)} * 240 = 240 : 5 * 3 = 48 * 3 = 144$ €.</p>`),
+ g(){let a,b;do{b=pick([3,4,5,6,7,8,10,12]);a=R(1,b-1)}while(gcd(a,b)>1);const q=R(4,45),N=b*q*pick([1,5,10]),[su,un]=pick([['Une association compte %N adhérents. Les %F d\'entre eux ont moins de 30 ans. Combien d\'adhérents ont moins de 30 ans ?','adhérents'],['Un réservoir contient %N litres. On en utilise les %F. Quel volume a-t-on utilisé ?','litres'],['Un trajet mesure %N km. On a parcouru les %F du trajet. Quelle distance a-t-on parcourue ?','km'],['Un salaire net est de %N €. Le loyer en représente les %F. Quel est le montant du loyer ?','€']]);
+  return{q:su.replace('%N',fx(N)).replace('%F','$'+fr(a,b)+'$'),s:`$${fr(a,b)} * ${fx(N)} = ${fx(N)} : ${b} * ${a} = ${fx(N/b)} * ${a} = ${fx(N/b*a)}$.<br><span class="rep">${fx(N/b*a)} ${un}</span>`}}},
+{k:'Problème',t:'Un problème avec des fractions',h:cadre('Méthode',`1. On additionne les fractions déjà utilisées (même dénominateur).<br>2. Le tout correspond à $1 = ${fr('n','n')}$ : la fraction restante est 1 moins cette somme.<br>3. On applique la fraction restante à la quantité totale. On vérifie que les parts additionnées redonnent le total.`)
+ +ex(`<p>On dépense $${fr(1,3)}$ puis $${fr(1,4)}$ d'une somme de 600 €. Fraction dépensée : $${fr(4,12)} + ${fr(3,12)} = ${fr(7,12)}$. Fraction restante : $1 - ${fr(7,12)} = ${fr(5,12)}$. Il reste $${fr(5,12)} * 600 = 250$ €.</p>`),
+ g(){const[b,d]=pick([[3,4],[4,5],[3,5],[5,6],[4,6],[3,8],[5,8],[4,10]]),a=1,c=pick([1,1,2].filter(v=>gcd(v,d)===1&&v/d+1/b<1)),m=lcm(b,d),u=a*m/b+c*m/d,N=m*pick([50,100,150,20,30]);
+  return{q:`Un ménage consacre $${fr(a,b)}$ de son budget mensuel au logement et $${fr(c,d)}$ à l'alimentation. Le budget est de ${fx(N)} €.<br>a) Quelle fraction du budget reste-t-il ?<br>b) Quelle somme cela représente-t-il ?`,
+   s:`a) Fraction utilisée : $${fr(a,b)} + ${fr(c,d)} = ${fr(a*m/b,m)} + ${fr(c*m/d,m)} = ${fr(u,m)}$.<br>Fraction restante : $1 - ${fr(u,m)} = ${fr(m,m)} - ${fr(u,m)} = ${fr(m-u,m)}$${gcd(m-u,m)>1?` $= ${frs(m-u,m)}$`:''}.<br>b) $${fr(m-u,m)} * ${fx(N)} = ${fx(N)} : ${m} * ${m-u} = ${fx(N/m*(m-u))}$.<br><span class="rep">Il reste $${frs(m-u,m)}$ du budget, soit ${fx(N/m*(m-u))} €.</span><br>Vérification : logement ${fx(N/b)} € + alimentation ${fx(N/d*c)} € + reste ${fx(N/m*(m-u))} € = ${fx(N)} €.`}}}
+]});
+
+CH.push({id:'proportionnalite',th:'C',t:'Proportionnalité et règle de trois',d:'Reconnaître une situation de proportionnalité, passer par l\'unité, produit en croix, échelles.',p:[
+{k:'Définition',t:'Reconnaître une situation de proportionnalité',h:cadre('Définition',`Deux grandeurs sont <b>proportionnelles</b> lorsqu'on passe des valeurs de l'une aux valeurs de l'autre en multipliant toujours par un <b>même nombre</b>, le <b>coefficient de proportionnalité</b>.`)
+ +ex(tab([['Masse (kg)','2','5','8'],['Prix (€)','7','17,5','28']],'h1')+`<p>$7 : 2 = 3,5$ ; $17,5 : 5 = 3,5$ ; $28 : 8 = 3,5$. Les quotients sont égaux : le prix est proportionnel à la masse, le coefficient est 3,5.</p>`),
+ g(){const k=pick([1.5,2.5,3,4,0.8,1.2,6,7.5]),xs=shuf([2,3,4,5,6,8,10,12]).slice(0,4).sort((a,b)=>a-b),ys=xs.map(x=>rnd(x*k)),ok=R(0,1),j=R(1,3);if(!ok)ys[j]=rnd(ys[j]+pick([-1,1,2,0.5]));
+  return{q:`Ce tableau est-il un tableau de proportionnalité ? Justifiez.`+tab([['Grandeur A'].concat(xs.map(x=>fx(x))),['Grandeur B'].concat(ys.map(y=>fx(y)))],'h1'),
+   s:`On calcule les quotients de la deuxième ligne par la première :<br>`+xs.map((x,i)=>`$${fx(ys[i])} : ${x} ${Number.isInteger(ys[i]/x*1000)?'=':'~='} ${fx(ys[i]/x,3)}$`).join(' ; ')+`.<br><span class="rep">${ok?`Tous les quotients sont égaux à ${fx(k)} : c'est un tableau de proportionnalité, de coefficient ${fx(k)}.`:`Les quotients ne sont pas tous égaux : ce n'est pas un tableau de proportionnalité.`}</span>`}}},
+{k:'Savoir-faire',t:'La règle de trois : passer par l\'unité',h:cadre('Méthode',`On calcule d'abord la valeur pour <b>une</b> unité (on divise), puis la valeur demandée (on multiplie).`)
+ +ex(`<p>6 cahiers coûtent 15 €. Combien coûtent 10 cahiers ?<br>1 cahier coûte $15 : 6 = 2,5$ €. Donc 10 cahiers coûtent $10 * 2,5 = 25$ €.</p>`),
+ g(){const[ob,un,lo,hi]=pick([['kg de pommes','€',1.8,3.6],['litres de carburant','€',1.6,2],['mètres de tissu','€',6,15],['heures de travail','€',11,19],['places de cinéma','€',6,11],['ramettes de papier','€',3.5,6]]),pu=rnd(R(lo*20,hi*20)/20),n1=R(3,9);let n2;do n2=R(2,15);while(n2===n1);
+  return{q:`${n1} ${ob} coûtent ${eu(n1*pu)} ${un}. Quel est le prix de ${n2} ${ob} ?`,s:`Pour 1 : $${fx(n1*pu)} : ${n1} = ${fx(pu)}$, soit ${eu(pu)} ${un}.<br>Pour ${n2} : $${n2} * ${fx(pu)} = ${fx(n2*pu)}$.<br><span class="rep">${n2} ${ob} coûtent ${eu(n2*pu)} ${un}.</span><br>Contrôle : ${n2>n1?'la quantité augmente, le prix aussi':'la quantité diminue, le prix aussi'}.`}}},
+{k:'Savoir-faire',t:'La quatrième proportionnelle (produit en croix)',h:cadre('Propriété',`Dans un tableau de proportionnalité, les <b>produits en croix sont égaux</b> : si ${tab([['$a$','$c$'],['$b$','$x$']],'nh')} alors $a * x = b * c$, donc $x = ${fr('b * c','a')}$.`)
+ +ex(tab([['Personnes','4','10'],['Farine (g)','250','$x$']],'h1')+`<p>$x = ${fr('250 * 10',4)} = 625$. Il faut 625 g de farine pour 10 personnes.</p>`),
+ g(){const[l1,l2,u]=pick([['Personnes','Riz (g)','g de riz'],['Surface (m²)','Peinture (L)','L de peinture'],['Durée (min)','Volume d\'eau (L)','L d\'eau'],['Distance (km)','Carburant (L)','L de carburant']]),a=pick([4,5,6,8,12,15]),b=pick([3,7,9,10,18,25,45,60,75]),c=pick([7,9,10,14,20,25,35].filter(v=>v!==a)),x=b*c/a,exa=Number.isInteger(x*10);
+  return{q:`Complétez ce tableau de proportionnalité`+(exa?'.':' (arrondissez au dixième).')+tab([[l1,''+a,''+c],[l2,''+b,'$x$']],'h1'),s:`Les produits en croix sont égaux : $${a} * x = ${b} * ${c}$.<br>$x = ${fr(b+' * '+c,a)} = ${fr(b*c,a)} ${exa?'=':'~='} ${fx(x,1)}$.<br><span class="rep">$x ${exa?'=':'~='} ${fx(x,1)}$ ${u}</span>`}}},
+{k:'Savoir-faire',t:'Utiliser une échelle',h:cadre('Définition',`L'<b>échelle</b> d'un plan est le coefficient de proportionnalité entre les distances réelles et les distances sur le plan, exprimées dans la <b>même unité</b> : échelle $= ${fr('distance sur le plan','distance réelle')}$.<br>À l'échelle $${fr(1,'25 000')}$, 1 cm sur le plan représente 25 000 cm, soit 250 m, dans la réalité.`)
+ +ex(`<p>Sur une carte au $${fr(1,'50 000')}$, deux villages sont distants de 7 cm. Distance réelle : $7 * 50 000 = 350 000$ cm $= 3,5$ km.</p>`),
+ g(){const e=pick([200,500,1000,25000,50000,100000,250000]),big=e>=25000,sens=R(0,1);
+  if(sens){const d=R(2,24)/2;const r=d*e;return{q:`Sur un plan à l'échelle $${fr(1,fx(e))}$, on mesure ${fx(d)} cm. Quelle est la distance réelle, en ${big?'km':'m'} ?`,s:`Distance réelle : $${fx(d)} * ${fx(e)} = ${fx(r)}$ cm.<br>${big?`1 km = 100 000 cm, donc $${fx(r)} : 100 000 = ${fx(r/100000,3)}$.`:`1 m = 100 cm, donc $${fx(r)} : 100 = ${fx(r/100)}$.`}<br><span class="rep">${big?fx(r/100000,3)+' km':fx(r/100)+' m'}</span>`}}
+  const d=R(2,24)/2,r=d*e;return{q:`Une distance réelle de ${big?fx(r/100000,3)+' km':fx(r/100)+' m'} est représentée sur un plan à l'échelle $${fr(1,fx(e))}$. Quelle longueur mesure-t-on sur le plan, en cm ?`,s:`On convertit la distance réelle en cm : ${big?fx(r/100000,3)+' km':fx(r/100)+' m'} $= ${fx(r)}$ cm.<br>Sur le plan : $${fx(r)} : ${fx(e)} = ${fx(d)}$.<br><span class="rep">${fx(d)} cm</span>`}}}
+]});
+
+CH.push({id:'pourcentages',th:'C',t:'Pourcentages',d:'Appliquer et calculer un pourcentage, augmentations et réductions, coefficient multiplicateur.',p:[
+{k:'Savoir-faire',t:'Appliquer un pourcentage',h:cadre('À retenir',`Prendre $t$ % d'une quantité, c'est la multiplier par $${fr('t',100)}$.`)
+ +ex(`<p>35 % de 240 € : $${fr(35,100)} * 240 = 0,35 * 240 = 84$ €.</p><p>Calcul mental : 10 % se trouve en divisant par 10 ; 50 % est la moitié ; 25 % est le quart.</p>`),
+ g(){const t=pick([5,8,12,15,20,24,30,35,40,45,60,65,70,75,85]),N=pick([40,60,80,120,150,200,250,360,480,500,640,900,1200,1500]),[ph,u]=pick([['Dans une entreprise de %N salariés, %t % travaillent à temps partiel. Combien de salariés cela représente-t-il ?','salariés'],['Un article coûte %N €. On verse un acompte de %t %. Quel est le montant de l\'acompte ?','€'],['Sur %N personnes interrogées, %t % sont satisfaites. Combien de personnes sont satisfaites ?','personnes']]),r=N*t/100;
+  if(u!=='€'&&!Number.isInteger(r))return this.g();
+  return{q:ph.replace('%N',fx(N)).replace('%t',t),s:`$${fr(t,100)} * ${fx(N)} = ${fx(t/100)} * ${fx(N)} = ${fx(r)}$.<br><span class="rep">${u==='€'?eu(r):fx(r)} ${u}</span>`}}},
+{k:'Savoir-faire',t:'Calculer un pourcentage',h:cadre('À retenir',`Le pourcentage que représente une partie dans un tout est : $${fr('partie','tout')} * 100$.`)
+ +ex(`<p>18 candidats reçus sur 24 : $${fr(18,24)} * 100 = 0,75 * 100 = 75$. Le taux de réussite est 75 %.</p>`),
+ g(){const N=pick([25,40,50,60,80,120,125,160,200,250,400,650]);let p;do p=R(Math.ceil(N*.1),Math.floor(N*.9));while(!Number.isInteger(p/N*1000));const[ph,ph2]=pick([['Dans un groupe de %N stagiaires, %p ont validé leur module.','de stagiaires ont validé leur module'],['Sur %N pièces fabriquées, %p sont conformes.','des pièces sont conformes'],['Sur %N électeurs inscrits, %p ont voté.','des inscrits ont voté']]);
+  return{q:ph.replace('%N',N).replace('%p',p)+' Quel pourcentage cela représente-t-il ?',s:`$${fr(p,N)} * 100 = ${fx(p/N,3)} * 100 = ${fx(p/N*100,1)}$.<br><span class="rep">${fx(p/N*100,1)} % ${ph2}.</span>`}}},
+{k:'Propriété',t:'Augmenter ou diminuer d\'un pourcentage',h:cadre('Coefficient multiplicateur',`• Augmenter une valeur de $t$ %, c'est la multiplier par $1 + ${fr('t',100)}$.<br>• Diminuer une valeur de $t$ %, c'est la multiplier par $1 - ${fr('t',100)}$.`)
+ +ex(`<p>Un loyer de 520 € augmente de 3 % : $520 * 1,03 = 535,60$ €.<br>Un article à 80 € est soldé à −30 % : $80 * 0,70 = 56$ €.</p>`),
+ g(){const h=R(0,1),t=h?pick([2,3,4,5,8,10,12,15,20,25]):pick([5,10,15,20,25,30,40,50,60]),N=pick([45,60,80,120,150,240,320,450,600,850,1200]),cm=rnd(h?1+t/100:1-t/100,4);
+  return{q:h?`Un abonnement coûte ${fx(N)} € par an. Il augmente de ${t} %. Quel est le nouveau prix ?`:`Un article est affiché ${fx(N)} €. Il bénéficie d'une remise de ${t} %. Quel est le prix à payer ?`,
+   s:`${h?'Augmenter':'Diminuer'} de ${t} %, c'est multiplier par $1 ${h?'+':'-'} ${fr(t,100)} = ${fx(cm,4)}$.<br>$${fx(N)} * ${fx(cm,4)} = ${fx(N*cm)}$.<br><span class="rep">${eu(N*cm)} €</span><br>Contrôle par une autre méthode : ${t} % de ${fx(N)} € font ${eu(N*t/100)} € ; $${fx(N)} ${h?'+':'-'} ${fx(N*t/100)} = ${fx(N*cm)}$.`}}},
+{k:'Savoir-faire',t:'Retrouver la valeur de départ',h:cadre('Méthode',`Si la valeur de départ a été <b>multipliée</b> par le coefficient multiplicateur, on la retrouve en <b>divisant</b> la valeur finale par ce coefficient.`)
+ +ex(`<p>Après une hausse de 20 %, un prix est de 90 €. Prix de départ : $90 : 1,20 = 75$ €.<br>Attention : on ne retire pas 20 % de 90 €, car les 20 % portaient sur le prix de départ.</p>`),
+ g(){const h=R(0,1),t=h?pick([5,10,20,25,50]):pick([10,20,25,30,40,50]),D=pick([40,60,80,120,160,200,240,360,500,800]),cm=rnd(h?1+t/100:1-t/100,4),F=rnd(D*cm);
+  return{q:`Après une ${h?'hausse':'baisse'} de ${t} %, un prix est de ${eu(F)} €. Quel était le prix avant cette ${h?'hausse':'baisse'} ?`,s:`Le prix de départ a été multiplié par $1 ${h?'+':'-'} ${fr(t,100)} = ${fx(cm,4)}$.<br>Prix de départ : $${fx(F)} : ${fx(cm,4)} = ${fx(D)}$.<br><span class="rep">${eu(D)} €</span><br>Vérification : $${fx(D)} * ${fx(cm,4)} = ${fx(F)}$.`}}},
+{k:'Savoir-faire',t:'Calculer un taux d\'évolution',h:cadre('Formule',`Taux d'évolution $= ${fr('valeur d\'arrivée - valeur de départ','valeur de départ')}$. On l'exprime en pourcentage. Il est positif pour une hausse, négatif pour une baisse.`)
+ +ex(`<p>Un effectif passe de 250 à 280 : $${fr('280 - 250',250)} = ${fr(30,250)} = 0,12$, soit une hausse de 12 %.</p>`),
+ g(){const D=pick([40,50,80,120,150,200,250,400,500,800,1250]),t=pick([-40,-30,-25,-20,-15,-12,-10,-5,4,5,8,10,12,15,20,25,30,50]),A=rnd(D*(1+t/100)),[ph]=pick([['Le prix d\'un produit passe de %D € à %A €.'],['Le nombre d\'inscrits à une formation passe de %D à %A.'],['La production d\'un atelier passe de %D à %A unités par jour.']]);if(!Number.isInteger(A))return this.g();
+  return{q:ph.replace('%D',fx(D)).replace('%A',fx(A))+' Calculez le taux d\'évolution, en pourcentage.',s:`$${fr(fx(A)+' - '+fx(D),fx(D))} = ${fr(fx(A-D),fx(D))} = ${fx(t/100,3)}$.<br><span class="rep">C'est une ${t>0?'hausse':'baisse'} de ${Math.abs(t)} %.</span>`}}},
+{k:'Propriété',t:'Deux évolutions successives',h:cadre('À retenir',`Pour deux évolutions successives, on <b>multiplie les coefficients multiplicateurs</b>. Les pourcentages ne s'additionnent pas.`)
+ +ex(`<p>Une hausse de 10 % suivie d'une baisse de 10 % : $1,10 * 0,90 = 0,99$. Au total, c'est une baisse de 1 %.</p>`),
+ g(){const t1=pick([-30,-20,-10,10,20,25,30,50]),t2=pick([-50,-25,-20,-10,10,20,30,40]),c1=rnd(1+t1/100,2),c2=rnd(1+t2/100,2),c=rnd(c1*c2,4),t=rnd((c-1)*100,2),m=x=>x>0?'hausse':'baisse';
+  return{q:`Un prix subit une ${m(t1)} de ${Math.abs(t1)} %, puis une ${m(t2)} de ${Math.abs(t2)} %. Quelle est l'évolution globale, en pourcentage ?`,s:`Coefficients multiplicateurs : ${fx(c1)} puis ${fx(c2)}.<br>Coefficient global : $${fx(c1)} * ${fx(c2)} = ${fx(c,4)}$.<br>$${fx(c,4)} - 1 = ${fx(c-1,4)}$.<br><span class="rep">${t===0?'Le prix revient à sa valeur de départ.':`Globalement, c'est une ${m(t)} de ${fx(Math.abs(t))} %.`}</span>`}}}
+]});
+
+/* ===== TRONC COMMUN 2 : grandeurs composées, partages, données, formules ===== */
+CH.push({id:'grandeurs',th:'C',t:'Vitesse, débit, masse volumique',d:'Grandeurs quotients : calculer une vitesse, une distance, une durée, un débit, une masse volumique ; convertir.',p:[
+{k:'Formule',t:'Calculer une vitesse moyenne',h:cadre('Formule',`$v = ${fr('d','t')}$ : vitesse moyenne $=$ distance parcourue ÷ durée du parcours.<br>Avec $d$ en km et $t$ en h, $v$ est en km/h.`)
+ +cadre('Attention aux durées',`1 h 30 min n'est pas 1,30 h. On convertit les minutes en heures en <b>divisant par 60</b> : 30 min $= ${fr(30,60)}$ h $= 0,5$ h, donc 1 h 30 min $= 1,5$ h.`)
+ +ex(`<p>On parcourt 126 km en 1 h 45 min. $45 : 60 = 0,75$, donc $t = 1,75$ h. $v = 126 : 1,75 = 72$ km/h.</p>`),
+ g(){const v=pick([4,5,12,15,18,24,36,40,48,60,64,72,80,84,90,96,100,120]),m=pick([12,15,24,30,36,45,48])+60*(v>30?R(0,3):R(0,1)),d=v*m/60;if(!Number.isInteger(d*10))return this.g();
+  return{q:`${v<10?'Un marcheur':v<30?'Une cycliste':'Un automobiliste'} parcourt ${fx(d)} km en ${hmin(m)}. Calculez sa vitesse moyenne en km/h.`,s:`On convertit la durée en heures : ${hmin(m)} $= ${m>=60?Math.floor(m/60)+' + ':''}${fr(m%60,60)}$ h $= ${fx(m/60,2)}$ h.<br>$v = ${fr('d','t')} = ${fr(fx(d),fx(m/60,2))} = ${v}$.<br><span class="rep">$v = ${v}$ km/h</span>`}}},
+{k:'Savoir-faire',t:'Calculer une distance ou une durée',h:cadre('Formules',`De $v = ${fr('d','t')}$ on tire : $d = v * t$ et $t = ${fr('d','v')}$.<br>On vérifie que les unités sont cohérentes : km/h, km et h vont ensemble.`)
+ +ex(`<p>À 80 km/h, pour parcourir 140 km : $t = 140 : 80 = 1,75$ h. Or $0,75 * 60 = 45$ min. Durée : 1 h 45 min.</p>`),
+ g(){const v=pick([20,30,40,45,50,60,75,80,90,100,110,120]),m=pick([15,20,30,40,45,50,75,80,90,100,105,135,150,165,200]),d=v*m/60;if(!Number.isInteger(d))return this.g();
+  if(R(0,1))return{q:`Un véhicule roule à la vitesse moyenne de ${v} km/h pendant ${hmin(m)}. Quelle distance parcourt-il ?`,s:`${hmin(m)} $= ${fr(m,60)}$ h.<br>$d = v * t = ${v} * ${fr(m,60)} = ${fx(d)}$.<br><span class="rep">$d = ${fx(d)}$ km</span>`};
+  return{q:`Un véhicule parcourt ${fx(d)} km à la vitesse moyenne de ${v} km/h. Quelle est la durée du trajet, en heures et minutes ?`,s:`$t = ${fr('d','v')} = ${fr(fx(d),v)}$ h.<br>En minutes : $${fr(fx(d),v)} * 60 = ${m}$ min.<br><span class="rep">$t =$ ${hmin(m)}</span>`}}},
+{k:'Savoir-faire',t:'Convertir des km/h en m/s',h:cadre('À retenir',`1 km/h $= ${fr('1 000 m','3 600 s')}$. Donc :<br>• de km/h en m/s, on <b>divise par 3,6</b> ;<br>• de m/s en km/h, on <b>multiplie par 3,6</b>.`)
+ +ex(`<p>90 km/h $= 90 : 3,6 = 25$ m/s. &nbsp; 10 m/s $= 10 * 3,6 = 36$ km/h.</p>`),
+ g(){const ms=pick([2,5,7.5,10,12.5,15,20,25,30,35,40,340]),kh=rnd(ms*3.6,1);
+  return R(0,1)?{q:`Convertissez ${fx(kh)} km/h en m/s.`,s:`${fx(kh)} km en 1 h, c'est ${fx(kh*1000)} m en 3 600 s.<br>$${fx(kh*1000)} : 3 600 = ${fx(kh)} : 3,6 = ${fx(ms)}$.<br><span class="rep">${fx(kh)} km/h $=$ ${fx(ms)} m/s</span>`}
+   :{q:`Convertissez ${fx(ms)} m/s en km/h.`,s:`${fx(ms)} m en 1 s, c'est $${fx(ms)} * 3 600 = ${fx(ms*3600)}$ m en 1 h, soit ${fx(kh)} km.<br>$${fx(ms)} * 3,6 = ${fx(kh)}$.<br><span class="rep">${fx(ms)} m/s $=$ ${fx(kh)} km/h</span>`}}},
+{k:'Formule',t:'Calculer avec un débit',h:cadre('Formule',`Le <b>débit</b> est le volume écoulé par unité de temps : $D = ${fr('V','t')}$. On en tire $V = D * t$ et $t = ${fr('V','D')}$.`)
+ +ex(`<p>Un robinet débite 12 L/min. Pour remplir une cuve de 300 L : $t = 300 : 12 = 25$ min.</p>`),
+ g(){const D=pick([6,8,9,12,15,18,20,25,30,45]),t=pick([8,12,15,20,25,35,40,50,75,90]),V=D*t,f=R(1,3);
+  if(f===1)return{q:`Une pompe débite ${D} L/min. Quel volume d'eau fournit-elle en ${hmin(t)} ?`,s:`${t>=60?`${hmin(t)} $= ${t}$ min.<br>`:''}$V = D * t = ${D} * ${t} = ${fx(V)}$.<br><span class="rep">$V = ${fx(V)}$ L${V>=1000?`, soit ${fx(V/1000)} m³`:''}</span>`};
+  if(f===2)return{q:`Un robinet débite ${D} L/min. Combien de temps faut-il pour remplir un bassin de ${fx(V)} L ?`,s:`$t = ${fr('V','D')} = ${fr(fx(V),D)} = ${t}$ min.<br><span class="rep">$t =$ ${hmin(t)}</span>`};
+  return{q:`Une cuve de ${fx(V)} L se vide en ${hmin(t)}. Calculez le débit moyen en L/min.`,s:`${t>=60?`${hmin(t)} $= ${t}$ min.<br>`:''}$D = ${fr('V','t')} = ${fr(fx(V),t)} = ${D}$.<br><span class="rep">$D = ${D}$ L/min</span>`}}},
+{k:'Formule',t:'Calculer avec une masse volumique',h:cadre('Formule',`La <b>masse volumique</b> d'une matière est la masse d'une unité de volume : $ρ = ${fr('m','V')}$. On en tire $m = ρ * V$ et $V = ${fr('m','ρ')}$.<br>Exemple d'unité : g/cm³. L'eau a une masse volumique de 1 g/cm³, soit 1 kg/L.`)
+ +ex(`<p>Un bloc d'aluminium de 50 cm³ pèse 135 g. $ρ = 135 : 50 = 2,7$ g/cm³.</p>`),
+ g(){const[nom,ro,du]=pick([['en fer',7.8,'du fer'],['en aluminium',2.7,'de l\'aluminium'],['en cuivre',8.9,'du cuivre'],['en or',19.3,'de l\'or'],['en plomb',11.3,'du plomb'],['en verre',2.5,'du verre'],['en chêne',0.7,'du chêne'],['en argent',10.5,'de l\'argent']]),V=pick([10,20,30,40,50,60,80,120,150,200]),m=rnd(ro*V,1),f=R(1,3);
+  if(f===1)return{q:`Un objet ${nom} a un volume de ${V} cm³ et une masse de ${fx(m)} g. Calculez sa masse volumique.`,s:`$ρ = ${fr('m','V')} = ${fr(fx(m),V)} = ${fx(ro)}$.<br><span class="rep">$ρ = ${fx(ro)}$ g/cm³</span>`};
+  if(f===2)return{q:`La masse volumique ${du} est ${fx(ro)} g/cm³. Quelle est la masse d'un objet ${nom} de ${V} cm³ ?`,s:`$m = ρ * V = ${fx(ro)} * ${V} = ${fx(m)}$.<br><span class="rep">$m = ${fx(m)}$ g${m>=1000?`, soit ${fx(m/1000,3)} kg`:''}</span>`};
+  return{q:`Un objet ${nom} a une masse de ${fx(m)} g. La masse volumique de cette matière est ${fx(ro)} g/cm³. Quel est son volume ?`,s:`$V = ${fr('m','ρ')} = ${fr(fx(m),fx(ro))} = ${V}$.<br><span class="rep">$V = ${V}$ cm³</span>`}}}
+]});
+
+CH.push({id:'partage',th:'C',t:'Partage proportionnel',d:'Partager une quantité selon un ratio ou proportionnellement à des mises.',p:[
+{k:'Méthode',t:'Partager selon un ratio',h:cadre('Méthode',`Partager une quantité dans le ratio $a : b$, c'est la découper en $a + b$ <b>parts égales</b>, puis donner $a$ parts au premier et $b$ parts au second.`)
+ +ex(`<p>Partager 450 € dans le ratio $2 : 3$. Nombre de parts : $2 + 3 = 5$. Une part : $450 : 5 = 90$ €. Le premier reçoit $2 * 90 = 180$ €, le second $3 * 90 = 270$ €. Vérification : $180 + 270 = 450$.</p>`),
+ g(){const tr=R(0,1),r=tr?pick([[1,2,3],[2,3,5],[1,3,4],[2,3,4],[3,4,5],[1,2,2]]):pick([[2,3],[1,4],[3,5],[2,5],[3,4],[5,7],[1,3],[3,7]]),s=r.reduce((a,b)=>a+b,0),u=pick([15,20,25,40,60,75,120,150]),N=s*u;
+  return{q:`On partage ${fx(N)} € entre ${tr?'trois':'deux'} personnes dans le ratio $${r.join(' : ')}$. Combien reçoit chacune ?`,s:`Nombre de parts : $${r.join(' + ')} = ${s}$.<br>Valeur d'une part : $${fx(N)} : ${s} = ${u}$ €.<br>`+r.map(k=>`$${k} * ${u} = ${fx(k*u)}$ €`).join(' ; ')+`.<br><span class="rep">${r.map(k=>fx(k*u)+' €').join(', ')}</span><br>Vérification : $${r.map(k=>fx(k*u)).join(' + ')} = ${fx(N)}$.`}}},
+{k:'Méthode',t:'Partager proportionnellement à des mises',h:cadre('Méthode',`Les parts sont proportionnelles aux mises : on calcule le <b>coefficient</b> $${fr('somme à partager','total des mises')}$, puis on multiplie chaque mise par ce coefficient.`)
+ +ex(tab([['','Associé A','Associé B','Total'],['Mise (€)','4 000','6 000','10 000'],['Part du bénéfice (€)','1 200','1 800','3 000']],'h1')+`<p>Coefficient : $3 000 : 10 000 = 0,3$. Parts : $4 000 * 0,3 = 1 200$ € et $6 000 * 0,3 = 1 800$ €.</p>`),
+ g(){const ms=shuf([2,3,4,5,6,8,9,12]).slice(0,3).map(v=>v*1000),tot=ms[0]+ms[1]+ms[2],k=pick([0.1,0.15,0.2,0.25,0.3,0.05,0.12]),B=rnd(tot*k),nm=['Aline','Bruno','Chloé'];
+  return{q:`Trois associés ont investi dans une affaire : ${nm.map((n,i)=>n+' '+fx(ms[i])+' €').join(', ')}. Ils se partagent un bénéfice de ${fx(B)} € proportionnellement à leurs mises. Calculez la part de chacun.`,
+   s:`Total des mises : $${ms.map(v=>fx(v)).join(' + ')} = ${fx(tot)}$ €.<br>Coefficient : $${fx(B)} : ${fx(tot)} = ${fx(k)}$.`+tab([['',...nm,'Total'],['Mise (€)',...ms.map(v=>fx(v)),fx(tot)],['Part (€)',...ms.map(v=>fx(v*k)),fx(B)]],'h1')+`<span class="rep">${nm.map((n,i)=>n+' : '+fx(ms[i]*k)+' €').join(' ; ')}</span>`}}},
+{k:'Problème',t:'Retrouver le total à partir d\'une part',h:cadre('Méthode',`Si l'on connaît le ratio et <b>une</b> des parts, on calcule d'abord la valeur d'une part élémentaire, puis toutes les autres quantités.`)
+ +ex(`<p>Un mortier est fait de ciment et de sable dans le ratio $1 : 3$. On utilise 12 kg de ciment. Une part vaut 12 kg, il faut donc $3 * 12 = 36$ kg de sable, soit 48 kg de mortier.</p>`),
+ g(){const[a,b]=pick([[1,3],[2,5],[1,4],[2,3],[3,5],[3,8]]),u=pick([4,5,6,8,12,15,25]),[x,y,un,X,Y]=pick([['de ciment','de sable','kg','du ciment','du sable'],['de sirop','d\'eau','cL','du sirop','de l\'eau'],['de peinture blanche','de peinture bleue','L','de la peinture blanche','de la peinture bleue']]);
+  return{q:`Un mélange contient ${X} et ${Y} dans le ratio $${a} : ${b}$. On utilise ${a*u} ${un} ${x}. Quelle quantité ${y} faut-il, et quelle est la quantité totale de mélange ?`,s:`${a*u} ${un} correspondent à ${a} part${a>1?'s':''} : une part vaut $${a*u} : ${a} = ${u}$ ${un}.<br>Deuxième constituant : $${b} * ${u} = ${b*u}$ ${un}.<br>Total : $${a*u} + ${b*u} = ${(a+b)*u}$ ${un}.<br><span class="rep">${b*u} ${un} ${y} ; ${(a+b)*u} ${un} de mélange.</span>`}}}
+]});
+
+CH.push({id:'donnees',th:'C',t:'Tableaux et graphiques',d:'Lire et compléter un tableau à double entrée, lire un graphique, préparer un diagramme circulaire.',p:[
+{k:'Savoir-faire',t:'Compléter un tableau à double entrée',h:cadre('À retenir',`Dans un tableau à double entrée, chaque case croise une ligne et une colonne. Les <b>totaux</b> de lignes et de colonnes permettent de retrouver une case manquante par addition ou soustraction, et de contrôler l'ensemble.`)
+ +ex(tab([['','Présentiel','À distance','Total'],['Matin','18','7','25'],['Soir','12','13','25'],['Total','30','20','50']],'h1')+`<p>La case « Soir, à distance » se trouve par $25 - 12 = 13$ ou par $20 - 7 = 13$ : les deux calculs donnent le même résultat, c'est un contrôle.</p>`),
+ g(){const a=R(8,40),b=R(8,40),c=R(8,40),d=R(8,40),[L,C]=pick([[['Femmes','Hommes'],['Temps plein','Temps partiel']],[['Moins de 30 ans','30 ans et plus'],['Cours du jour','Cours du soir']],[['Site A','Site B'],['Cadres','Employés']]]),t=a+b+c+d;
+  return{q:`Complétez ce tableau, puis calculez le pourcentage que représente la case « ${L[0]}, ${C[0]} » dans l'effectif total (arrondi à l'unité).`+tab([['',C[0],C[1],'Total'],[L[0],''+a,'…',''+(a+b)],[L[1],'…',''+d,'…'],['Total',''+(a+c),'…',''+t]],'h1'),
+   s:`« ${L[0]}, ${C[1]} » : $${a+b} - ${a} = ${b}$. &nbsp; « ${L[1]}, ${C[0]} » : $${a+c} - ${a} = ${c}$.<br>Total « ${L[1]} » : $${c} + ${d} = ${c+d}$. &nbsp; Total « ${C[1]} » : $${b} + ${d} = ${b+d}$.`+tab([['',C[0],C[1],'Total'],[L[0],''+a,''+b,''+(a+b)],[L[1],''+c,''+d,''+(c+d)],['Total',''+(a+c),''+(b+d),''+t]],'h1')+`Contrôle : $${a+b} + ${c+d} = ${t}$ et $${a+c} + ${b+d} = ${t}$.<br>Pourcentage : $${fr(a,t)} * 100 ~= ${fx(a/t*100,0)}$.<br><span class="rep">Environ ${fx(a/t*100,0)} % de l'effectif.</span>`}}},
+{k:'Savoir-faire',t:'Lire un graphique',h:cadre('Méthode',`1. On lit le <b>titre des axes</b> et leurs <b>graduations</b> (que vaut un carreau ?).<br>2. Pour lire une valeur, on part de l'axe horizontal, on monte jusqu'à la courbe, puis on rejoint l'axe vertical.<br>3. Une courbe qui monte traduit une augmentation ; une courbe qui descend, une diminution.`),
+ g(){const hs=[0,2,4,6,8,10,12],ys=[];let y=R(4,10);for(let i=0;i<7;i++){ys.push(y);let n;do n=y+pick([-4,-3,-2,2,3,4,5]);while(n<1||n>19);y=n}
+  let mx=Math.max(...ys);if(ys.filter(v=>v===mx).length>1)return this.g();const im=ys.indexOf(mx),i=R(0,6),j=R(0,5),r=repere({x:[0,12,1],y:[0,20,2],xl:'heure (h)',yl:'température (°C)',xn:2});
+  return{q:`Le graphique donne la température relevée dans un entrepôt, toutes les deux heures.<br>a) Quelle est la température à ${hs[i]} h ?<br>b) À quelle heure la température est-elle maximale ? Que vaut-elle ?<br>c) De combien la température varie-t-elle entre ${hs[j]} h et ${hs[j+1]} h ?`,fig:r.fin(r.poly(hs.map((h,k)=>[h,ys[k]]))+hs.map((h,k)=>r.pt(h,ys[k])).join('')),
+   s:`a) À ${hs[i]} h, on lit <b>${ys[i]} °C</b>.<br>b) Le point le plus haut de la courbe est atteint à <b>${hs[im]} h</b> : la température vaut <b>${mx} °C</b>.<br>c) Elle passe de ${ys[j]} °C à ${ys[j+1]} °C : $${ys[j+1]} - ${ys[j]} = ${fx(ys[j+1]-ys[j])}$. <span class="rep">Elle ${ys[j+1]>ys[j]?'augmente':'diminue'} de ${Math.abs(ys[j+1]-ys[j])} °C.</span>`}}},
+{k:'Savoir-faire',t:'Préparer un diagramme circulaire',h:cadre('À retenir',`Dans un diagramme circulaire, l'<b>angle</b> de chaque secteur est proportionnel à l'effectif. L'effectif total correspond à 360°.<br>Angle $= ${fr('effectif','effectif total')} * 360$.`)
+ +ex(`<p>15 personnes sur 60 viennent en bus : $${fr(15,60)} * 360 = 90$°. Le secteur « bus » est un quart de disque.</p>`),
+ g(){const tot=pick([36,40,60,72,90,120,180]),u=360/tot;let e;do{e=[R(2,tot/2),R(2,tot/3),R(2,tot/3)];e.push(tot-e[0]-e[1]-e[2])}while(e[3]<2);const nm=pick([['Voiture','Bus','Vélo','À pied'],['Commerce','Santé','Industrie','Autre'],['Lundi','Mardi','Jeudi','Vendredi']]);
+  return{q:`On veut représenter cette série par un diagramme circulaire. Calculez l'angle de chaque secteur.`+tab([['Catégorie',...nm,'Total'],['Effectif',...e.map(String),''+tot]],'h1'),
+   s:`L'effectif total ${tot} correspond à 360°. Coefficient de proportionnalité : $360 : ${tot} = ${fx(u)}$.`+tab([['Catégorie',...nm,'Total'],['Effectif',...e.map(String),''+tot],['Angle (°)',...e.map(v=>fx(v*u)),'360']],'h1')+`Contrôle : $${e.map(v=>fx(v*u)).join(' + ')} = 360$.`}}}
+]});
+
+CH.push({id:'formules',th:'C',t:'Utiliser une formule',d:'Calculer avec une formule, traduire une situation par une formule, relier tableau, graphique et formule.',p:[
+{k:'Savoir-faire',t:'Calculer la valeur d\'une expression',h:cadre('Méthode',`On <b>remplace chaque lettre par sa valeur</b>, en écrivant les signes $*$ sous-entendus, puis on calcule en respectant les priorités. Un nombre négatif se remplace entre parenthèses.`)
+ +ex(`<p>Pour $x = -2$ : $3x^2 - 5x + 1 = 3 * (-2)^2 - 5 * (-2) + 1 = 3 * 4 + 10 + 1 = 23$.</p>`),
+ g(){const f=R(1,4);
+  if(f===1){const B=R(6,15),b=R(2,B-1),h=R(2,10);return{q:`L'aire d'un trapèze est donnée par $A = {(B + b) * h|2}$. Calculez $A$ pour $B = ${B}$ cm, $b = ${b}$ cm et $h = ${h}$ cm.`,s:calc('A',[fr(`(${B} + ${b}) * ${h}`,2),fr(`${B+b} * ${h}`,2),fr((B+b)*h,2),fx((B+b)*h/2)])+`<span class="rep">$A = ${fx((B+b)*h/2)}$ cm²</span>`}}
+  if(f===2){const C=pick([-10,-5,0,10,15,20,25,30,35,100]);return{q:`Une température en degrés Fahrenheit se calcule par $F = 1,8 * C + 32$, où $C$ est la température en degrés Celsius. Calculez $F$ pour $C = ${fx(C)}$.`,s:calc('F',[`1,8 * ${P(C)} + 32`,`${fx(1.8*C)} + 32`,fx(1.8*C+32)])+`<span class="rep">${fx(C)} °C correspondent à ${fx(1.8*C+32)} °F.</span>`}}
+  if(f===3){const a=R(2,5),b=R(2,9),c=R(1,9),x=-R(1,5);return{q:`Calculez $E = ${a}x^2 - ${b}x + ${c}$ pour $x = ${x}$.`,s:calc('E',[`${a} * (${x})^2 - ${b} * (${x}) + ${c}`,`${a} * ${x*x} + ${-b*x} + ${c}`,`${a*x*x} + ${-b*x} + ${c}`,fx(a*x*x-b*x+c)])+`<span class="rep">$E = ${a*x*x-b*x+c}$</span>`}}
+  const m=R(50,95),t=pick([1.55,1.6,1.65,1.7,1.75,1.8,1.85]);return{q:`L'indice de masse corporelle se calcule par $I = {m|t^2}$, avec $m$ la masse en kg et $t$ la taille en m. Calculez $I$ pour $m = ${m}$ et $t = ${fx(t)}$ (arrondi au dixième).`,s:calc('I',[fr(m,fx(t)+'^2'),fr(m,fx(t*t,4))])+`<span class="rep">$I ~= ${fx(m/(t*t),1)}$</span><br>À la calculatrice : ${m} ÷ ${fx(t)} x² (le carré est prioritaire sur la division).`}}},
+{k:'Savoir-faire',t:'Traduire une situation par une formule',h:cadre('Méthode',`1. On choisit une lettre pour la quantité qui varie et on dit ce qu'elle représente.<br>2. On écrit le calcul comme on le ferait avec un nombre, en gardant la lettre.<br>3. On contrôle la formule sur un exemple chiffré.`)
+ +ex(`<p>Un artisan facture 40 € de déplacement et 55 € par heure. Pour $h$ heures : $P = 40 + 55h$. Contrôle pour 2 h : $40 + 55 * 2 = 150$ €.</p>`),
+ g(){const[sit,v,ph]=pick([['Une salle de sport propose un abonnement à %a € par mois, plus %b € par cours collectif.','n','le nombre de cours collectifs suivis dans le mois'],['Un loueur de véhicules facture %a € par jour, plus %b € par kilomètre parcouru.','k','le nombre de kilomètres parcourus dans la journée'],['Un imprimeur facture %a € de frais fixes, plus %b € par exemplaire.','n','le nombre d\'exemplaires']]),a=pick([15,20,25,30,35,45,60]),b=pick([0.2,0.25,0.4,0.5,1.5,2,2.5,3,4]),n=pick([10,12,20,30,40,50,80,120]),n2=pick([8,16,24,36,60,100,150].filter(x=>x!==n));
+  return{q:sit.replace('%a',a).replace('%b',fx(b))+`<br>a) Écrivez le prix $P$ en fonction de $${v}$, ${ph}.<br>b) Calculez $P$ pour $${v} = ${n}$.<br>c) On a payé ${eu(a+b*n2)} €. Retrouvez la valeur de $${v}$.`,
+   s:`a) <span class="rep">$P = ${a} + ${fx(b)}${v}$</span><br>b) $P = ${a} + ${fx(b)} * ${n} = ${a} + ${fx(b*n)} = ${fx(a+b*n)}$, soit ${eu(a+b*n)} €.<br>c) $${a} + ${fx(b)}${v} = ${fx(a+b*n2)}$.<br>On soustrait ${a} aux deux membres : $${fx(b)}${v} = ${fx(b*n2)}$.<br>On divise les deux membres par ${fx(b)} : <span class="rep">$${v} = ${n2}$</span>`}}},
+{k:'Savoir-faire',t:'Tester une égalité',h:cadre('Méthode',`Pour savoir si une égalité est vraie pour une valeur donnée, on calcule <b>séparément</b> le membre de gauche et le membre de droite, puis on compare.`)
+ +ex(`<p>$4x - 3 = 2x + 5$ est-elle vraie pour $x = 4$ ?<br>Membre de gauche : $4 * 4 - 3 = 13$. Membre de droite : $2 * 4 + 5 = 13$. Les deux membres sont égaux : 4 est solution.</p>`),
+ g(){const a=R(3,9),c=R(1,a-1),x0=nz(-5,8),b=R(1,12),d=(a-c)*x0+b,ok=R(0,1),x=ok?x0:x0+pick([-1,1,2]),g1=a*x+b,d1=c*x+d;
+  return{q:`L'égalité $${a}x + ${b} = ${tx(c)} ${sg(d)}$ est-elle vraie pour $x = ${fx(x)}$ ?`,s:`Membre de gauche : $${a} * ${P(x)} + ${b} = ${fx(a*x)} + ${b} = ${fx(g1)}$.<br>Membre de droite : $${c} * ${P(x)} ${sg(d)} = ${fx(c*x)} ${sg(d)} = ${fx(d1)}$.<br><span class="rep">${g1===d1?`Les deux membres sont égaux : l'égalité est vraie pour $x = ${fx(x)}$.`:`$${fx(g1)} != ${fx(d1)}$ : l'égalité est fausse pour $x = ${fx(x)}$.`}</span>`}}},
+{k:'Savoir-faire',t:'Tableau, graphique, formule : trois supports',h:cadre('À retenir',`Une même situation peut se décrire par une <b>formule</b>, par un <b>tableau de valeurs</b> et par un <b>graphique</b>. On passe de la formule au tableau en calculant ; du tableau au graphique en plaçant un point par colonne.`)
+ +ex(`<p>Avec $y = 2x + 1$ : pour $x = 0$, $y = 1$ ; pour $x = 3$, $y = 7$. Le graphique passe par les points de coordonnées $(0 ; 1)$ et $(3 ; 7)$.</p>`),
+ g(){const a=pick([0.5,1,1.5,2,2.5,3]),b=R(1,6),xs=[0,2,4,6,8],ys=xs.map(x=>a*x+b),r=repere({x:[0,8,1],y:[0,30,2],xl:'x',yl:'y',yn:2});
+  return{q:`Un tarif est donné par la formule $y = ${fx(a)==='1'?'':fx(a)}x + ${b}$, où $x$ est une durée en heures et $y$ un prix en euros.<br>Complétez le tableau de valeurs, puis décrivez le graphique obtenu.`+tab([['$x$',...xs.map(String)],['$y$','…','…','…','…','…']],'h1'),
+   s:`On remplace $x$ par chaque valeur : par exemple $y = ${fx(a)} * 4 + ${b} = ${fx(a*4+b)}$.`+tab([['$x$',...xs.map(String)],['$y$',...ys.map(y=>fx(y))]],'h1')+`Les points sont alignés : le graphique est une droite qui coupe l'axe vertical à la hauteur ${b} (le prix pour $x = 0$) et qui monte de ${fx(a)} quand $x$ augmente de 1.`,figs:r.fin(r.dr(a,b)+xs.map((x,i)=>r.pt(x,ys[i])).join(''))}}}
+]});
+
+/* ===== TRONC COMMUN 3 : calcul littéral, équations, systèmes, fonctions affines ===== */
+const aff=(a,b,v='x')=>a===0?fx(b):tx(a,v)+(b===0?'':' '+sg(b));               /* ax + b */
+const tri=(a,b,c)=>tx(a,'x^2')+(b===0?'':' '+stx(b))+(c===0?'':' '+sg(c));     /* ax² + bx + c */
+const opn=b=>b>0?`On soustrait ${fx(b)} aux deux membres`:`On ajoute ${fx(-b)} aux deux membres`;
+const opx=(c,v='x')=>c>0?`On soustrait $${tx(c,v)}$ aux deux membres`:`On ajoute $${tx(-c,v)}$ aux deux membres`;
+/* fin de résolution de kx = r */
+const finx=(k,r,v='x')=>k===1?'':(k===-1?`On multiplie les deux membres par $-1$ : `:`On divise les deux membres par $${fx(k)}$ : `)+`$${v} = ${frs(r,k)}$<br>`;
+const REGLE=cadre('Règle',`On ne modifie pas une égalité :<br>• en <b>ajoutant ou en soustrayant un même nombre</b> à ses deux membres ;<br>• en <b>multipliant ou en divisant ses deux membres par un même nombre non nul</b>.`);
+CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, factoriser une expression ; identités remarquables.',p:[
+{k:'Savoir-faire',t:'Réduire une expression',h:cadre('À retenir',`Réduire une expression, c'est regrouper les termes <b>de même nature</b> : les termes en $x$ ensemble, les nombres ensemble, les termes en $x^2$ ensemble. On ne peut pas ajouter $3x$ et 5.`)
+ +ex(calc('A',['3x - 5 + 2x + 8','3x + 2x - 5 + 8','5x + 3'])),
+ g(){const a=nz(-9,9),b=nz(-12,12),c=nz(-9,9),d=nz(-12,12);
+  return{q:`Réduisez : $A = ${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}$.`,s:calc('A',[`${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}`,`${tx(a)} ${stx(c)} ${sg(b)} ${sg(d)}`,aff(a+c,b+d)])+`<span class="rep">$A = ${aff(a+c,b+d)}$</span>`}}},
+{k:'Savoir-faire',t:'Développer avec la distributivité simple',h:cadre('Propriété',`$k(a + b) = ka + kb$ et $k(a - b) = ka - kb$.<br>Développer, c'est transformer un <b>produit</b> en <b>somme</b>.`)
+ +ex(calc('B',['-3(2x - 5)','-3 * 2x - 3 * (-5)','-6x + 15'])),
+ g(){const k=pick([-9,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8]),a=nz(-9,9),b=nz(-9,9);
+  return{q:`Développez : $B = ${fx(k)}(${aff(a,b)})$.`,s:calc('B',[`${fx(k)}(${aff(a,b)})`,`${fx(k)} * ${a<0?'('+tx(a)+')':tx(a)} ${k<0?'-':'+'} ${Math.abs(k)} * ${P(b)}`,aff(k*a,k*b)])+`<span class="rep">$B = ${aff(k*a,k*b)}$</span>`}}},
+{k:'Savoir-faire',t:'Développer avec la double distributivité',h:cadre('Propriété',`$(a + b)(c + d) = ac + ad + bc + bd$.<br>Chaque terme de la première parenthèse multiplie chaque terme de la seconde : 4 produits, puis on réduit.`)
+ +ex(calc('C',['(2x + 3)(x - 4)','2x * x + 2x * (-4) + 3 * x + 3 * (-4)','2x^2 - 8x + 3x - 12','2x^2 - 5x - 12'])),
+ g(){const a=R(1,5),b=nz(-9,9),c=R(1,4),d=nz(-9,9);
+  return{q:`Développez et réduisez : $C = (${aff(a,b)})(${aff(c,d)})$.`,s:calc('C',[`(${aff(a,b)})(${aff(c,d)})`,`${tx(a)} * ${tx(c)} + ${tx(a)} * ${P(d)} ${sg(b)} * ${tx(c)} ${sg(b)} * ${P(d)}`,`${tx(a*c,'x^2')} ${stx(a*d)} ${stx(b*c)} ${sg(b*d)}`,tri(a*c,a*d+b*c,b*d)])+`<span class="rep">$C = ${tri(a*c,a*d+b*c,b*d)}$</span>`}}},
+{k:'Savoir-faire',t:'Factoriser avec un facteur commun',h:cadre('Propriété',`$ka + kb = k(a + b)$.<br>Factoriser, c'est transformer une <b>somme</b> en <b>produit</b>. On repère le facteur commun à tous les termes. On contrôle en redéveloppant.`)
+ +ex(`<p>$12x + 18 = 6 * 2x + 6 * 3 = 6(2x + 3)$ &nbsp; et &nbsp; $5x^2 - 3x = x * 5x - x * 3 = x(5x - 3)$.</p>`),
+ g(){if(R(0,1)){let a,b;do{a=R(1,7);b=nz(-9,9)}while(gcd(a,b)>1);const k=R(2,9);return{q:`Factorisez : $D = ${aff(k*a,k*b)}$.`,s:calc('D',[aff(k*a,k*b),`${k} * ${tx(a)} ${b<0?'-':'+'} ${k} * ${Math.abs(b)}`,`${k}(${aff(a,b)})`])+`<span class="rep">$D = ${k}(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${aff(k*a,k*b)}$.`}}
+  const a=R(2,9),b=nz(-9,9);return{q:`Factorisez : $D = ${tx(a,'x^2')} ${stx(b)}$.`,s:calc('D',[`${tx(a,'x^2')} ${stx(b)}`,`x * ${tx(a)} ${b<0?'-':'+'} x * ${Math.abs(b)}`,`x(${aff(a,b)})`])+`<span class="rep">$D = x(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${tx(a,'x^2')} ${stx(b)}$.`}}},
+{k:'Formules',t:'Les identités remarquables',h:cadre('À connaître',`$(a + b)^2 = a^2 + 2ab + b^2$<br>$(a - b)^2 = a^2 - 2ab + b^2$<br>$(a + b)(a - b) = a^2 - b^2$`)
+ +ex(calc('E',['(3x - 4)^2','(3x)^2 - 2 * 3x * 4 + 4^2','9x^2 - 24x + 16'])+`Le terme du milieu, le <b>double produit</b>, est celui qu'on oublie le plus souvent.`),
+ g(){const a=R(1,6),b=R(1,9),f=R(1,3),A=a===1?'x':`(${a}x)`;
+  if(f===3)return{q:`Développez : $E = (${aff(a,b)})(${aff(a,-b)})$.`,s:`On reconnaît $(a + b)(a - b) = a^2 - b^2$ avec $a = ${tx(a)}$ et $b = ${b}$.`+calc('E',[`(${aff(a,b)})(${aff(a,-b)})`,`${A}^2 - ${b}^2`,`${tx(a*a,'x^2')} - ${b*b}`])+`<span class="rep">$E = ${tx(a*a,'x^2')} - ${b*b}$</span>`};
+  const s=f===1?'+':'-';return{q:`Développez : $E = (${tx(a)} ${s} ${b})^2$.`,s:`On reconnaît $(a ${s} b)^2 = a^2 ${s} 2ab + b^2$ avec $a = ${tx(a)}$ et $b = ${b}$.`+calc('E',[`(${tx(a)} ${s} ${b})^2`,`${A}^2 ${s} 2 * ${tx(a)} * ${b} + ${b}^2`,`${tx(a*a,'x^2')} ${s} ${2*a*b}x + ${b*b}`])+`<span class="rep">$E = ${tx(a*a,'x^2')} ${s} ${2*a*b}x + ${b*b}$</span>`}}},
+{k:'Savoir-faire',t:'Factoriser avec une identité remarquable',h:cadre('Méthode',`On lit les identités de droite à gauche :<br>$a^2 - b^2 = (a + b)(a - b)$ ; &nbsp; $a^2 + 2ab + b^2 = (a + b)^2$ ; &nbsp; $a^2 - 2ab + b^2 = (a - b)^2$.<br>On cherche d'abord les deux carrés, puis on vérifie le double produit.`)
+ +ex(`<p>$25x^2 - 9 = (5x)^2 - 3^2 = (5x + 3)(5x - 3)$.<br>$x^2 + 10x + 25 = x^2 + 2 * x * 5 + 5^2 = (x + 5)^2$.</p>`),
+ g(){const a=R(1,7),b=R(1,9),A=a===1?'x':`(${a}x)`;
+  if(R(0,1))return{q:`Factorisez : $F = ${tx(a*a,'x^2')} - ${b*b}$.`,s:calc('F',[`${tx(a*a,'x^2')} - ${b*b}`,`${A}^2 - ${b}^2`,`(${aff(a,b)})(${aff(a,-b)})`])+`<span class="rep">$F = (${aff(a,b)})(${aff(a,-b)})$</span>`};
+  const s=pick(['+','-']);return{q:`Factorisez : $F = ${tx(a*a,'x^2')} ${s} ${2*a*b}x + ${b*b}$.`,s:`Les carrés : $${tx(a*a,'x^2')} = ${A}^2$ et $${b*b} = ${b}^2$. Double produit : $2 * ${tx(a)} * ${b} = ${2*a*b}x$, c'est bien le terme du milieu.`+calc('F',[`${A}^2 ${s} 2 * ${tx(a)} * ${b} + ${b}^2`,`(${tx(a)} ${s} ${b})^2`])+`<span class="rep">$F = (${tx(a)} ${s} ${b})^2$</span>`}}}
+]});
+
+CH.push({id:'equations',th:'C',t:'Équations du premier degré',d:'Résoudre une équation à une inconnue, mettre un problème en équation, vérifier la solution.',p:[
+{k:'Règle',t:'Résoudre une équation du type $ax + b = c$',h:REGLE+ex(`<p>$3x + 7 = 19$<br>On soustrait 7 aux deux membres : $3x = 12$<br>On divise les deux membres par 3 : $x = 4$<br>Vérification : $3 * 4 + 7 = 19$. La solution est 4.</p>`),
+ g(){const a=pick([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]),b=nz(-15,15),c=R(-20,30),x=(c-b)/a;
+  return{q:`Résolvez l'équation : $${aff(a,b)} = ${fx(c)}$.`,s:`$${aff(a,b)} = ${fx(c)}$<br>${opn(b)} : $${tx(a)} = ${fx(c-b)}$<br>${finx(a,c-b)}<span class="rep">La solution est $${frs(c-b,a)}$.</span>`+(Number.isInteger(x)?`<br>Vérification : $${a} * ${P(x)} ${sg(b)} = ${fx(a*x)} ${sg(b)} = ${fx(c)}$.`:'')}}},
+{k:'Méthode',t:'Résoudre une équation avec l\'inconnue dans les deux membres',h:REGLE+cadre('Méthode',`On utilise la règle pour obtenir les termes en $x$ dans un membre et les nombres dans l'autre, une opération à la fois.`)
+ +ex(`<p>$5x - 3 = 2x + 9$<br>On soustrait $2x$ aux deux membres : $3x - 3 = 9$<br>On ajoute 3 aux deux membres : $3x = 12$<br>On divise les deux membres par 3 : $x = 4$<br>Vérification : $5 * 4 - 3 = 17$ et $2 * 4 + 9 = 17$.</p>`),
+ g(){let a,c;do{a=nz(-9,9);c=nz(-9,9)}while(a===c);const b=nz(-15,15),d=nz(-15,15),k=a-c,r=d-b,x=r/k;if(r===0)return this.g();
+  return{q:`Résolvez l'équation : $${aff(a,b)} = ${aff(c,d)}$.`,s:`$${aff(a,b)} = ${aff(c,d)}$<br>${opx(c)} : $${aff(k,b)} = ${fx(d)}$<br>${opn(b)} : $${tx(k)} = ${fx(r)}$<br>${finx(k,r)}<span class="rep">La solution est $${frs(r,k)}$.</span>`+(Number.isInteger(x)?`<br>Vérification : membre de gauche $${a} * ${P(x)} ${sg(b)} = ${fx(a*x+b)}$ ; membre de droite $${c} * ${P(x)} ${sg(d)} = ${fx(c*x+d)}$.`:'')}}},
+{k:'Méthode',t:'Résoudre une équation avec des parenthèses',h:cadre('Méthode',`1. On <b>développe</b> et on <b>réduit</b> chaque membre.<br>2. On résout l'équation obtenue en appliquant la même opération aux deux membres.<br>3. On vérifie dans l'équation de départ.`)
+ +ex(`<p>$4(x - 2) = x + 7$<br>On développe : $4x - 8 = x + 7$<br>On soustrait $x$ aux deux membres : $3x - 8 = 7$<br>On ajoute 8 aux deux membres : $3x = 15$<br>On divise les deux membres par 3 : $x = 5$</p>`),
+ g(){const k=pick([-5,-4,-3,-2,2,3,4,5,6]),a=R(1,4),b=nz(-7,7);let c;do c=nz(-8,8);while(c===k*a);const x0=nz(-6,6),d=(k*a-c)*x0+k*b,K=k*a-c,r=d-k*b;if(r===0||d===0)return this.g();
+  return{q:`Résolvez l'équation : $${fx(k)}(${aff(a,b)}) = ${aff(c,d)}$.`,s:`On développe le membre de gauche : $${aff(k*a,k*b)} = ${aff(c,d)}$<br>${opx(c)} : $${aff(K,k*b)} = ${fx(d)}$<br>${opn(k*b)} : $${tx(K)} = ${fx(r)}$<br>${finx(K,r)}<span class="rep">La solution est $${fx(x0)}$.</span><br>Vérification : $${fx(k)} * (${fx(a*x0)} ${sg(b)}) = ${fx(k*(a*x0+b))}$ et $${c} * ${P(x0)} ${sg(d)} = ${fx(c*x0+d)}$.`}}},
+{k:'Méthode',t:'Mettre un problème en équation',h:cadre('Les quatre étapes',`1. <b>Choisir l'inconnue</b> : dire ce que représente $x$.<br>2. <b>Mettre en équation</b> : traduire l'énoncé par une égalité.<br>3. <b>Résoudre</b> l'équation.<br>4. <b>Conclure</b> par une phrase, après avoir vérifié que la solution convient au problème.`)
+ +ex(`<p>Un père a 30 ans de plus que sa fille ; à eux deux ils ont 54 ans. Soit $x$ l'âge de la fille. $x + (x + 30) = 54$, soit $2x + 30 = 54$. On soustrait 30 aux deux membres : $2x = 24$. On divise les deux membres par 2 : $x = 12$. La fille a 12 ans, le père 42 ans.</p>`),
+ g(){const f=R(1,3);
+  if(f===1){const l=R(4,25),k=R(2,15),p=2*(2*l+k);return{q:`Un terrain rectangulaire a un périmètre de ${p} m. Sa longueur mesure ${k} m de plus que sa largeur. Quelles sont ses dimensions ?`,s:`Soit $x$ la largeur en mètres. La longueur est $x + ${k}$.<br>Périmètre : $2(x + x + ${k}) = ${p}$, soit $4x + ${2*k} = ${p}$.<br>On soustrait ${2*k} aux deux membres : $4x = ${p-2*k}$<br>On divise les deux membres par 4 : $x = ${l}$<br><span class="rep">La largeur est ${l} m et la longueur ${l+k} m.</span><br>Vérification : $2 * (${l} + ${l+k}) = ${p}$.`}}
+  if(f===2){const a=pick([18,20,24,25,30]),u=pick([3,4,5,6]),v=u+pick([3,4,5,6]),n=a/gcd(a,v-u)*R(1,2);if(!Number.isInteger(a/(v-u)))return this.g();const x0=a/(v-u);return{q:`Un club propose deux formules. Formule A : ${v} € la séance. Formule B : une carte à ${a} € puis ${u} € la séance. Pour combien de séances paie-t-on le même prix avec les deux formules ?`,s:`Soit $x$ le nombre de séances. Formule A : $${v}x$. Formule B : $${u}x + ${a}$.<br>$${v}x = ${u}x + ${a}$<br>On soustrait $${u}x$ aux deux membres : $${v-u}x = ${a}$<br>On divise les deux membres par ${v-u} : $x = ${x0}$<br><span class="rep">Pour ${x0} séances, les deux formules coûtent le même prix : ${v*x0} €.</span>`}}
+  const n=R(8,60),S=3*n+3;return{q:`La somme de trois nombres entiers consécutifs est ${S}. Quels sont ces nombres ?`,s:`Soit $x$ le plus petit. Les trois nombres sont $x$, $x + 1$ et $x + 2$.<br>$x + (x + 1) + (x + 2) = ${S}$, soit $3x + 3 = ${S}$.<br>On soustrait 3 aux deux membres : $3x = ${S-3}$<br>On divise les deux membres par 3 : $x = ${n}$<br><span class="rep">Les nombres sont ${n}, ${n+1} et ${n+2}.</span><br>Vérification : $${n} + ${n+1} + ${n+2} = ${S}$.`}}}
+]});
+
+const l2=(a,b)=>tx(a)+' '+stx(b,'y');
+CH.push({id:'systemes',th:'C',t:'Systèmes de deux équations',d:'Résoudre un système à deux inconnues par substitution ou par combinaison ; problèmes à deux inconnues.',p:[
+{k:'Méthode',t:'Résoudre par substitution',h:cadre('Méthode',`Quand une équation donne directement une inconnue en fonction de l'autre, on <b>remplace</b> cette inconnue par son expression dans l'autre équation. On obtient une équation à une seule inconnue.`)
+ +ex(`<p>(1) $y = 2x - 1$ &nbsp; (2) $3x + y = 14$<br>Dans (2), on remplace $y$ par $2x - 1$ : $3x + 2x - 1 = 14$, soit $5x - 1 = 14$.<br>On ajoute 1 aux deux membres : $5x = 15$. On divise les deux membres par 5 : $x = 3$.<br>Dans (1) : $y = 2 * 3 - 1 = 5$. La solution est le couple $(3 ; 5)$.</p>`),
+ g(){const a=nz(-4,4),x0=nz(-5,6),b=nz(-7,7),y0=a*x0+b,c=R(1,5);let d;do d=nz(-4,4);while(c+d*a===0);const e=c*x0+d*y0,K=c+d*a;
+  return{q:`Résolvez le système : &nbsp; (1) $y = ${aff(a,b)}$ &nbsp;&nbsp; (2) $${l2(c,d)} = ${fx(e)}$`,s:`Dans (2), on remplace $y$ par $${aff(a,b)}$ : $${tx(c)} ${d<0?'-':'+'} ${Math.abs(d)===1?'':Math.abs(d)}(${aff(a,b)}) = ${fx(e)}$<br>On développe et on réduit : $${aff(K,d*b)} = ${fx(e)}$<br>${opn(d*b)} : $${tx(K)} = ${fx(e-d*b)}$<br>${finx(K,e-d*b)}Dans (1) : $y = ${a} * ${P(x0)} ${sg(b)} = ${fx(y0)}$<br><span class="rep">La solution est le couple $(${fx(x0)} ; ${fx(y0)})$.</span><br>Vérification dans (2) : $${c} * ${P(x0)} ${d<0?'-':'+'} ${Math.abs(d)} * ${P(y0)} = ${fx(e)}$.`}}},
+{k:'Méthode',t:'Résoudre par combinaison',h:cadre('Méthode',`On multiplie les deux membres de chaque équation par un nombre bien choisi pour que l'une des inconnues ait le <b>même coefficient</b> dans les deux équations. En <b>soustrayant membre à membre</b>, cette inconnue disparaît.`)
+ +ex(`<p>(1) $2x + 3y = 16$ &nbsp; (2) $5x + 2y = 18$<br>(1) multipliée par 2 : $4x + 6y = 32$ ; (2) multipliée par 3 : $15x + 6y = 54$.<br>On soustrait membre à membre : $15x - 4x = 54 - 32$, soit $11x = 22$, donc $x = 2$.<br>Dans (1) : $4 + 3y = 16$ ; on soustrait 4 aux deux membres : $3y = 12$ ; on divise les deux membres par 3 : $y = 4$.<br>La solution est $(2 ; 4)$.</p>`),
+ g(){let a,b,c,d;do{a=R(1,6);b=R(2,5);c=R(1,7);d=R(2,5)}while(b===d||gcd(b,d)>1||a*d-c*b<=1);const x0=nz(-4,6),y0=nz(-5,6),e=a*x0+b*y0,f=c*x0+d*y0,D=a*d-c*b;
+  return{q:`Résolvez le système : &nbsp; (1) $${l2(a,b)} = ${fx(e)}$ &nbsp;&nbsp; (2) $${l2(c,d)} = ${fx(f)}$`,s:`On multiplie les deux membres de (1) par ${d} : $${l2(a*d,b*d)} = ${fx(e*d)}$<br>On multiplie les deux membres de (2) par ${b} : $${l2(c*b,b*d)} = ${fx(f*b)}$<br>On soustrait membre à membre (les termes en $y$ disparaissent) : $${tx(a*d)} - ${tx(c*b)} = ${fx(e*d)} - ${P(f*b)}$, soit $${tx(D)} = ${fx(e*d-f*b)}$<br>On divise les deux membres par ${D} : $x = ${fx(x0)}$<br>Dans (1) : $${fx(a*x0)} + ${b}y = ${fx(e)}$. ${opn(a*x0)} : $${b}y = ${fx(b*y0)}$. On divise les deux membres par ${b} : $y = ${fx(y0)}$<br><span class="rep">La solution est le couple $(${fx(x0)} ; ${fx(y0)})$.</span><br>Vérification dans (2) : $${c} * ${P(x0)} + ${d} * ${P(y0)} = ${fx(f)}$.`}}},
+{k:'Problème',t:'Un problème à deux inconnues',h:cadre('Méthode',`1. On nomme les deux inconnues $x$ et $y$.<br>2. On traduit chaque information de l'énoncé par une équation : on obtient un système.<br>3. On résout, on vérifie, on conclut par une phrase.`)
+ +ex(`<p>Pour un spectacle, 50 billets ont été vendus pour 410 € : des billets à 10 € et des billets à 7 €. Soit $x$ le nombre de billets à 10 € et $y$ le nombre de billets à 7 €.<br>(1) $x + y = 50$ &nbsp; (2) $10x + 7y = 410$. De (1) : $y = 50 - x$. Dans (2) : $10x + 350 - 7x = 410$, soit $3x = 60$, $x = 20$, puis $y = 30$.</p>`),
+ g(){const p=pick([8,9,10,12,15]),q=p-pick([2,3,4,5]),x0=R(12,60),y0=R(12,60),N=x0+y0,T=p*x0+q*y0;
+  return{q:`Une salle a vendu ${N} billets pour une recette de ${fx(T)} €. Le tarif plein est de ${p} €, le tarif réduit de ${q} €. Combien de billets de chaque sorte ont été vendus ?`,s:`Soit $x$ le nombre de billets à tarif plein et $y$ le nombre de billets à tarif réduit.<br>(1) $x + y = ${N}$ &nbsp;&nbsp; (2) $${p}x + ${q}y = ${fx(T)}$<br>De (1), en soustrayant $x$ aux deux membres : $y = ${N} - x$.<br>Dans (2) : $${p}x + ${q}(${N} - x) = ${fx(T)}$, soit $${p-q}x + ${fx(q*N)} = ${fx(T)}$<br>On soustrait ${fx(q*N)} aux deux membres : $${tx(p-q)} = ${fx(T-q*N)}$<br>On divise les deux membres par ${p-q} : $x = ${x0}$, puis $y = ${N} - ${x0} = ${y0}$<br><span class="rep">${x0} billets à tarif plein et ${y0} billets à tarif réduit.</span><br>Vérification : $${p} * ${x0} + ${q} * ${y0} = ${fx(T)}$.`}}}
+]});
+
+CH.push({id:'affines',th:'C',t:'Fonctions affines et affines par morceaux',d:'Image, antécédent, représentation graphique, coefficient directeur, comparaison de tarifs, tarifs par tranches.',p:[
+{k:'Définition',t:'Calculer une image, un antécédent',h:cadre('Définition',`Une <b>fonction affine</b> est une fonction de la forme $f(x) = ax + b$. Si $b = 0$, elle est <b>linéaire</b> : elle traduit une situation de proportionnalité.<br>• L'<b>image</b> d'un nombre s'obtient en remplaçant $x$ par ce nombre.<br>• Un <b>antécédent</b> de $k$ s'obtient en résolvant $f(x) = k$.`)
+ +ex(`<p>$f(x) = 3x - 2$. Image de 4 : $f(4) = 3 * 4 - 2 = 10$.<br>Antécédent de 13 : $3x - 2 = 13$ ; on ajoute 2 aux deux membres : $3x = 15$ ; on divise les deux membres par 3 : $x = 5$.</p>`),
+ g(){const a=pick([-5,-4,-3,-2,2,3,4,5,6]),b=nz(-9,9),x1=nz(-5,7),x2=nz(-6,8),k=a*x2+b;
+  return{q:`Soit $f(x) = ${aff(a,b)}$.<br>a) Calculez l'image de $${fx(x1)}$.<br>b) Calculez l'antécédent de $${fx(k)}$.`,s:`a) $f(${fx(x1)}) = ${a} * ${P(x1)} ${sg(b)} = ${fx(a*x1)} ${sg(b)} = ${fx(a*x1+b)}$. <span class="rep">L'image de $${fx(x1)}$ est $${fx(a*x1+b)}$.</span><br>b) $${aff(a,b)} = ${fx(k)}$<br>${opn(b)} : $${tx(a)} = ${fx(k-b)}$<br>${finx(a,k-b)}<span class="rep">L'antécédent de $${fx(k)}$ est $${fx(x2)}$.</span>`}}},
+{k:'Propriété',t:'Représenter une fonction affine',h:cadre('Propriété',`La représentation graphique d'une fonction affine est une <b>droite</b>. Deux points suffisent pour la tracer ; un troisième sert de contrôle.<br>$b$ est l'<b>ordonnée à l'origine</b> : la droite coupe l'axe vertical au point $(0 ; b)$.`),
+ g(){const a=pick([-2,-1.5,-1,-0.5,0.5,1,1.5,2]),b=R(-3,3),xs=[-2,0,2],r=repere({x:[-5,5,1],y:[-8,8,1],yn:2});
+  return{q:`Soit $f(x) = ${aff(a,b)}$. Complétez le tableau de valeurs, puis tracez la représentation graphique de $f$ sur votre feuille.`+tab([['$x$',...xs.map(x=>fx(x))],['$f(x)$','…','…','…']],'h1'),s:xs.map(x=>`$f(${fx(x)}) = ${fx(a)} * ${P(x)} ${sg(b)} = ${fx(a*x+b)}$`).join(' ; ')+'.'+tab([['$x$',...xs.map(x=>fx(x))],['$f(x)$',...xs.map(x=>fx(a*x+b))]],'h1')+`La droite passe par les points ${xs.map(x=>`$(${fx(x)} ; ${fx(a*x+b)})$`).join(', ')}. Elle ${a>0?'monte':'descend'} car $a = ${fx(a)}$ est ${a>0?'positif':'négatif'}.`,figs:r.fin(r.dr(a,b)+xs.map(x=>r.pt(x,a*x+b)).join(''))}}},
+{k:'Savoir-faire',t:'Lire $a$ et $b$ sur un graphique',h:cadre('Méthode',`• $b$ se lit à l'intersection de la droite avec l'axe vertical.<br>• $a$, le <b>coefficient directeur</b>, se lit entre deux points de la droite : $a = ${fr('variation verticale','variation horizontale')}$. Quand on avance de 1 vers la droite, on monte (ou on descend) de $a$.`),
+ g(){const a=pick([-3,-2,-1,-0.5,0.5,1,2,3]),b=R(-3,4),r=repere({x:[-5,5,1],y:[-8,8,1],yn:2}),dx=Number.isInteger(a)?1:2;
+  return{q:`La droite ci-dessous représente une fonction affine $f$. Déterminez l'expression de $f(x)$.`,fig:r.fin(r.dr(a,b)),s:`La droite coupe l'axe vertical au point $(0 ; ${fx(b)})$ : $b = ${fx(b)}$.<br>Elle passe aussi par le point $(${dx} ; ${fx(a*dx+b)})$ : quand on avance de ${dx} vers la droite, on ${a>0?'monte':'descend'} de ${fx(Math.abs(a*dx))}. Donc $a = ${fr(fx(a*dx),dx)} = ${fx(a)}$.<br><span class="rep">$f(x) = ${aff(a,b)}$</span>`,figs:r.fin(r.dr(a,b)+r.pt(0,b,'','r')+r.pt(dx,a*dx+b,'','r'))}}},
+{k:'Savoir-faire',t:'Déterminer une fonction affine à partir de deux valeurs',h:cadre('Formule',`Si $f$ est affine et si l'on connaît les images de deux nombres : $a = ${fr('différence des images','différence des nombres')}$. On trouve ensuite $b$ en écrivant que l'une des deux images est connue.`)
+ +ex(`<p>$f(1) = 5$ et $f(4) = 11$. $a = ${fr('11 - 5','4 - 1')} = ${fr(6,3)} = 2$. Puis $f(1) = 5$ s'écrit $2 * 1 + b = 5$ ; on soustrait 2 aux deux membres : $b = 3$. Donc $f(x) = 2x + 3$.</p>`),
+ g(){const a=pick([-4,-3,-2,-1,2,3,4,5]),b=nz(-8,8),x1=R(-3,3);let x2;do x2=R(-2,7);while(x2<=x1);const y1=a*x1+b,y2=a*x2+b;
+  return{q:`La fonction $f$ est affine, avec $f(${fx(x1)}) = ${fx(y1)}$ et $f(${fx(x2)}) = ${fx(y2)}$. Déterminez l'expression de $f(x)$.`,s:`$a = ${fr(fx(y2)+' - '+P(y1),fx(x2)+' - '+P(x1))} = ${fr(fx(y2-y1),fx(x2-x1))} = ${fx(a)}$.<br>Donc $f(x) = ${tx(a)} + b$. Comme $f(${fx(x2)}) = ${fx(y2)}$ : $${fx(a*x2)} + b = ${fx(y2)}$.<br>${opn(a*x2)} : $b = ${fx(b)}$<br><span class="rep">$f(x) = ${aff(a,b)}$</span><br>Vérification : $f(${fx(x1)}) = ${a} * ${P(x1)} ${sg(b)} = ${fx(y1)}$.`}}},
+{k:'Problème',t:'Comparer deux tarifs',h:cadre('Méthode',`1. On écrit chaque tarif sous la forme d'une fonction affine.<br>2. On résout l'équation « tarif A $=$ tarif B » pour trouver la valeur où les deux tarifs sont égaux.<br>3. Sur le graphique, c'est l'abscisse du <b>point d'intersection</b> des deux droites. Avant ce point, la droite la plus basse donne le tarif le plus avantageux ; après, c'est l'autre.`),
+ g(){const u=pick([2,3,4,5]),v=u+pick([2,3,4,5]),x0=pick([4,5,6,8,10,12]),f=(v-u)*x0,xm=x0*2,ym=Math.ceil(v*xm/10)*10,r=repere({x:[0,xm,xm<=12?1:2],y:[0,ym,ym/10],xl:'nombre d\'entrées',yl:'prix (€)',yn:2});
+  return{q:`Une piscine propose deux tarifs. Tarif A : ${v} € l'entrée. Tarif B : une carte à ${f} € puis ${u} € l'entrée.<br>a) Exprimez chaque tarif en fonction du nombre $x$ d'entrées.<br>b) Pour combien d'entrées les deux tarifs sont-ils égaux ?<br>c) Quel est le tarif le plus avantageux selon le nombre d'entrées ?`,
+   s:`a) $A(x) = ${v}x$ (fonction linéaire) et $B(x) = ${u}x + ${f}$ (fonction affine).<br>b) $${v}x = ${u}x + ${f}$. On soustrait $${u}x$ aux deux membres : $${v-u}x = ${f}$. On divise les deux membres par ${v-u} : $x = ${x0}$. Les deux tarifs coûtent alors ${v*x0} €.<br>c) <span class="rep">Pour moins de ${x0} entrées, le tarif A est le plus avantageux ; pour plus de ${x0} entrées, c'est le tarif B.</span><br>Sur le graphique (A en bleu, B en rouge), les droites se coupent au point $(${x0} ; ${v*x0})$.`,figs:r.fin(r.dr(v,0)+r.dr(u,f,'cb r')+r.pt(x0,v*x0))}}},
+{k:'Définition',t:'Une fonction affine par morceaux : le tarif par tranches',h:cadre('Définition',`Une fonction est <b>affine par morceaux</b> lorsqu'elle est affine sur chacun des intervalles qui la composent : sa formule change d'un intervalle à l'autre. Son graphique est une <b>ligne brisée</b>.`)
+ +ex(`<p>Un parking facture 2 € par heure pendant les 3 premières heures, puis 1 € par heure supplémentaire.<br>• Pour $0 <= x <= 3$ : $f(x) = 2x$.<br>• Pour $x > 3$ : $f(x) = 6 + 1 * (x - 3) = x + 3$.<br>Pour 5 h : $f(5) = 5 + 3 = 8$ €.</p>`),
+ g(){const T=pick([20,30,40,50,100]),p1=pick([1.2,1.5,2,2.5,3]),p2=p1+pick([0.5,1,1.5,2]),x1=T*pick([0.4,0.5,0.6,0.8]),x2=T+T*pick([0.2,0.4,0.5,1]),c=rnd((p1-p2)*T),r=repere({x:[0,2*T,T/5],y:[0,Math.ceil((p1*T+p2*T)/50)*50,Math.ceil((p1*T+p2*T)/50)*5],xl:'consommation (m³)',yl:'prix (€)',yn:2,xn:2});
+  return{q:`Un service des eaux facture ${fx(p1)} € par m³ jusqu'à ${T} m³, puis ${fx(p2)} € par m³ au-delà de ${T} m³. On note $f(x)$ le prix payé pour $x$ m³.<br>a) Calculez le prix pour ${fx(x1)} m³, puis pour ${fx(x2)} m³.<br>b) Donnez l'expression de $f(x)$ sur chaque intervalle.`,
+   s:`a) ${fx(x1)} m³ ne dépassent pas ${T} m³ : $${fx(p1)} * ${fx(x1)} = ${fx(p1*x1)}$, soit ${eu(p1*x1)} €.<br>${fx(x2)} m³ : les ${T} premiers m³ coûtent $${fx(p1)} * ${T} = ${fx(p1*T)}$ € ; les ${fx(x2-T)} m³ suivants coûtent $${fx(p2)} * ${fx(x2-T)} = ${fx(p2*(x2-T))}$ €. Total : ${eu(p1*T+p2*(x2-T))} €.<br>b) Pour $0 <= x <= ${T}$ : <span class="rep">$f(x) = ${fx(p1)}x$</span><br>Pour $x > ${T}$ : $f(x) = ${fx(p1*T)} + ${fx(p2)}(x - ${T})$, soit <span class="rep">$f(x) = ${fx(p2)}x ${sg(c)}$</span><br>Le graphique est une ligne brisée : la pente augmente à partir de ${T} m³.`,figs:r.fin(r.poly([[0,0],[T,p1*T],[2*T,p1*T+p2*T]])+r.pt(T,p1*T))}}}
+]});
+
+/* ===== TECHNIQUES MATHÉMATIQUES DES SCIENCES ===== */
+const ma=s=>'<span class="m ov">'+s+'</span>';                 /* mesure algébrique */
+const vec=s=>'<span class="m vec">'+s+'</span>';               /* vecteur */
+function axe(pts){const X=x=>30+(x+9)*24;let g=ln(X(-9.6),40,X(9.6),40,'ax');for(let x=-9;x<=9;x++)g+=ln(X(x),35,X(x),45,'ax')+tt(X(x),62,(x<0?'−':'')+Math.abs(x),'s');
+  g+=tt(X(0),20,'O','s');pts.forEach(p=>{g+='<circle cx="'+X(p[1])+'" cy="40" r="4.5" class="pt r"/>'+tt(X(p[1]),20,p[0],'lb r')});return svg(490,70,g)}
+function figThales(l){const A=[150,22],B=[40,175],C=[290,175],r=.55,Mx=[A[0]+(B[0]-A[0])*r,A[1]+(B[1]-A[1])*r],N=[A[0]+(C[0]-A[0])*r,A[1]+(C[1]-A[1])*r];
+  return svg(330,200,poly([A,B,C])+ln(Mx[0]-14,Mx[1],N[0]+14,N[1],'tr b')+tt(144,16,'A','pl')+tt(22,190,'B','pl')+tt(294,190,'C','pl')+tt(Mx[0]-30,Mx[1]+2,'M','pl b')+tt(N[0]+18,N[1]+2,'N','pl b')+tt(165,196,'(MN) // (BC)','s'))}
+const rc=x=>'√{'+x+'}';
+CH.push({id:'geometrie',th:'S',t:'Vocabulaire, relation de Chasles, vecteurs',d:'Notations de la géométrie, mesure algébrique sur une droite graduée, relation de Chasles, coordonnées d\'un vecteur.',p:[
+{k:'Vocabulaire',t:'Les mots et les notations de la géométrie',h:tab([['Notation','Se lit','C\'est…'],['$(AB)$','la droite $(AB)$','une ligne droite illimitée des deux côtés'],['$[AB]$','le segment $[AB]$','la portion de droite limitée par A et B'],['$[AB)$','la demi-droite d\'origine A','limitée en A, illimitée du côté de B'],['$AB$','la longueur $AB$','un nombre : la distance de A à B'],['$(d) ⟂ (d\')$','perpendiculaires','elles se coupent en formant un angle droit'],['$(d) // (d\')$','parallèles','elles ne se coupent pas (ou sont confondues)']])
+ +cadre('Dans un triangle',`• <b>Médiatrice</b> d'un côté : droite perpendiculaire à ce côté en son milieu.<br>• <b>Hauteur</b> : droite passant par un sommet et perpendiculaire au côté opposé.<br>• <b>Médiane</b> : droite passant par un sommet et par le milieu du côté opposé.<br>• <b>Bissectrice</b> : demi-droite qui partage un angle en deux angles égaux.`),
+ g(){const[q,s]=pick([['Comment note-t-on le segment d\'extrémités M et N ?','On le note <span class="rep">$[MN]$</span>, avec des crochets.'],['Comment note-t-on la droite passant par les points E et F ?','On la note <span class="rep">$(EF)$</span>, avec des parenthèses.'],['Comment note-t-on la demi-droite d\'origine R passant par S ?','On la note <span class="rep">$[RS)$</span> : un crochet du côté de l\'origine, une parenthèse du côté illimité.'],['Que désigne l\'écriture $KL$, sans parenthèses ni crochets ?','<span class="rep">La longueur du segment $[KL]$</span> : c\'est un nombre.'],['Dans un triangle, comment s\'appelle la droite qui passe par un sommet et qui est perpendiculaire au côté opposé ?','C\'est une <span class="rep">hauteur</span> du triangle.'],['Dans un triangle, comment s\'appelle la droite qui passe par un sommet et par le milieu du côté opposé ?','C\'est une <span class="rep">médiane</span> du triangle.'],['Comment s\'appelle la droite perpendiculaire à un segment en son milieu ?','C\'est la <span class="rep">médiatrice</span> du segment. Tous ses points sont à égale distance des deux extrémités.'],['Comment s\'appelle la demi-droite qui partage un angle en deux angles de même mesure ?','C\'est la <span class="rep">bissectrice</span> de l\'angle.'],['Deux droites sont perpendiculaires à une même troisième. Que peut-on dire de ces deux droites ?','<span class="rep">Elles sont parallèles entre elles.</span>'],['Comment s\'appelle le plus long côté d\'un triangle rectangle ? Où se trouve-t-il ?','C\'est l\'<span class="rep">hypoténuse</span> : le côté opposé à l\'angle droit.'],['Laquelle de ces écritures a un sens : $(AB) = 5$ cm ou $AB = 5$ cm ?','<span class="rep">$AB = 5$ cm</span> : seule la longueur $AB$ est un nombre. $(AB)$ désigne une droite, qui n\'a pas de longueur.']]);return{q,s}}},
+{k:'Définition',t:'Mesure algébrique sur une droite graduée',h:cadre('Définition',`Sur une droite graduée, chaque point est repéré par son <b>abscisse</b>. La <b>mesure algébrique</b> de A vers B est le nombre : ${ma('AB')} $=$ abscisse de B $-$ abscisse de A.<br>Elle est positive si l'on va de A vers B dans le sens de la graduation, négative sinon. La <b>distance</b> $AB$ est ce nombre sans son signe.`)
+ +ex(`<p>A d'abscisse $-2$ et B d'abscisse 5 : ${ma('AB')} $= 5 - (-2) = 7$ ; ${ma('BA')} $= -2 - 5 = -7$ ; distance $AB = 7$.</p>`),
+ g(){let a,b;do{a=R(-8,8);b=R(-8,8)}while(a===b);const o=R(0,1),[p,q,xp,xq]=o?['A','B',a,b]:['B','A',b,a];
+  return{q:`Sur la droite graduée, A a pour abscisse $${fx(a)}$ et B a pour abscisse $${fx(b)}$. Calculez la mesure algébrique ${ma(p+q)}, puis la distance $AB$.`,fig:axe([['A',a],['B',b]]),s:`${ma(p+q)} $=$ abscisse de ${q} $-$ abscisse de ${p} $= ${fx(xq)} - ${P(xp)} = ${fx(xq-xp)}$.<br>La distance est ce nombre sans son signe.<br><span class="rep">${ma(p+q)} $= ${fx(xq-xp)}$ et $AB = ${Math.abs(a-b)}$</span><br>Contrôle sur la figure : de ${p} vers ${q}, on se déplace de ${Math.abs(a-b)} graduations vers la ${xq>xp?'droite (sens positif)':'gauche (sens négatif)'}.`}}},
+{k:'Propriété',t:'La relation de Chasles sur la droite',h:cadre('Relation de Chasles',`Quels que soient les points A, B et C d'une même droite graduée : ${ma('AB')} $+$ ${ma('BC')} $=$ ${ma('AC')}.<br>Le point d'arrivée de la première mesure est le point de départ de la seconde. On a aussi ${ma('BA')} $= -$ ${ma('AB')}.`)
+ +ex(`<p>${ma('AB')} $= 4$ et ${ma('BC')} $= -7$. Alors ${ma('AC')} $= 4 + (-7) = -3$ : C est à 3 graduations de A, du côté négatif.</p>`),
+ g(){const a=R(-6,6);let b,c;do{b=R(-8,8);c=R(-8,8)}while(b===a||c===b||c===a);const ab=b-a,bc=c-b;
+  if(R(0,1))return{q:`A, B et C sont trois points d'une droite graduée. On donne ${ma('AB')} $= ${fx(ab)}$ et ${ma('BC')} $= ${fx(bc)}$. Calculez ${ma('AC')}, puis ${ma('CA')}.`,s:`Relation de Chasles : ${ma('AC')} $=$ ${ma('AB')} $+$ ${ma('BC')} $= ${fx(ab)} + ${P(bc)} = ${fx(ab+bc)}$.<br>${ma('CA')} $= -$ ${ma('AC')} $= ${fx(-ab-bc)}$.<br><span class="rep">${ma('AC')} $= ${fx(ab+bc)}$ ; ${ma('CA')} $= ${fx(-ab-bc)}$</span>`,figs:axe([['A',a],['B',b],['C',c]])};
+  return{q:`A, B et C sont trois points d'une droite graduée. On donne ${ma('AB')} $= ${fx(ab)}$ et ${ma('AC')} $= ${fx(ab+bc)}$. Calculez ${ma('BC')}.`,s:`Relation de Chasles : ${ma('BC')} $=$ ${ma('BA')} $+$ ${ma('AC')}.<br>Or ${ma('BA')} $= -$ ${ma('AB')} $= ${fx(-ab)}$.<br>${ma('BC')} $= ${fx(-ab)} + ${P(ab+bc)} = ${fx(bc)}$.<br><span class="rep">${ma('BC')} $= ${fx(bc)}$</span>`,figs:axe([['A',a],['B',b],['C',c]])}}},
+{k:'Définition',t:'Notion de vecteur, coordonnées',h:cadre('Définition',`Le <b>vecteur</b> ${vec('AB')} décrit le déplacement qui mène de A à B : il a une <b>direction</b> (celle de la droite $(AB)$), un <b>sens</b> (de A vers B) et une <b>longueur</b> ($AB$).<br>Dans un repère, si A a pour coordonnées $(x ; y)$ et B $(x' ; y')$, le vecteur ${vec('AB')} a pour coordonnées $(x' - x ; y' - y)$ : « arrivée moins départ ».`)
+ +ex(`<p>$A(1 ; 2)$ et $B(4 ; -3)$ : ${vec('AB')} a pour coordonnées $(4 - 1 ; -3 - 2)$, soit $(3 ; -5)$. Pour aller de A à B, on avance de 3 et on descend de 5.</p>`),
+ g(){let xa,ya,xb,yb;do{xa=R(-5,5);ya=R(-5,5);xb=R(-5,5);yb=R(-5,5)}while(xa===xb||ya===yb);const r=repere({x:[-6,6,1],y:[-6,6,1],w:330,h:300,xn:2,yn:2});
+  return{q:`Dans un repère, on donne $A(${xa} ; ${ya})$ et $B(${xb} ; ${yb})$. Calculez les coordonnées du vecteur ${vec('AB')}.`,s:`Abscisse : $${xb} - ${P(xa)} = ${fx(xb-xa)}$. Ordonnée : $${yb} - ${P(ya)} = ${fx(yb-ya)}$.<br><span class="rep">${vec('AB')} a pour coordonnées $(${fx(xb-xa)} ; ${fx(yb-ya)})$.</span><br>Lecture : de A à B, on ${xb>xa?'avance':'recule'} de ${Math.abs(xb-xa)} et on ${yb>ya?'monte':'descend'} de ${Math.abs(yb-ya)}.`,figs:r.fin(r.poly([[xa,ya],[xb,yb]],'cb r')+r.pt(xa,ya,'A')+r.pt(xb,yb,'B','r'))}}},
+{k:'Propriété',t:'Vecteurs égaux et relation de Chasles',h:cadre('Propriétés',`• Deux vecteurs sont <b>égaux</b> s'ils ont les mêmes coordonnées. ${vec('AB')} $=$ ${vec('DC')} signifie que ABCD est un <b>parallélogramme</b>.<br>• <b>Relation de Chasles</b> : ${vec('AB')} $+$ ${vec('BC')} $=$ ${vec('AC')}. Enchaîner le déplacement de A à B puis celui de B à C revient à aller de A à C. Les coordonnées s'additionnent.`)
+ +ex(`<p>${vec('AB')} $(2 ; 3)$ et ${vec('BC')} $(4 ; -1)$ : ${vec('AC')} a pour coordonnées $(2 + 4 ; 3 + (-1))$, soit $(6 ; 2)$.</p>`),
+ g(){const u=[nz(-6,6),nz(-6,6)],v=[nz(-6,6),nz(-6,6)];
+  if(R(0,1))return{q:`On donne ${vec('AB')} de coordonnées $(${u[0]} ; ${u[1]})$ et ${vec('BC')} de coordonnées $(${v[0]} ; ${v[1]})$. Calculez les coordonnées de ${vec('AC')}.`,s:`Relation de Chasles : ${vec('AC')} $=$ ${vec('AB')} $+$ ${vec('BC')}.<br>Abscisse : $${u[0]} + ${P(v[0])} = ${fx(u[0]+v[0])}$. Ordonnée : $${u[1]} + ${P(v[1])} = ${fx(u[1]+v[1])}$.<br><span class="rep">${vec('AC')} a pour coordonnées $(${fx(u[0]+v[0])} ; ${fx(u[1]+v[1])})$.</span>`};
+  const A=[R(-4,4),R(-4,4)],D=[R(-4,4),R(-4,4)];return{q:`On donne $A(${A[0]} ; ${A[1]})$, $B(${A[0]+u[0]} ; ${A[1]+u[1]})$ et $D(${D[0]} ; ${D[1]})$. Calculez les coordonnées du point C tel que ABCD soit un parallélogramme.`,s:`ABCD est un parallélogramme lorsque ${vec('DC')} $=$ ${vec('AB')}.<br>${vec('AB')} a pour coordonnées $(${A[0]+u[0]} - ${P(A[0])} ; ${A[1]+u[1]} - ${P(A[1])})$, soit $(${u[0]} ; ${u[1]})$.<br>On part de D et on effectue le même déplacement : abscisse $${D[0]} + ${P(u[0])} = ${fx(D[0]+u[0])}$ ; ordonnée $${D[1]} + ${P(u[1])} = ${fx(D[1]+u[1])}$.<br><span class="rep">$C(${fx(D[0]+u[0])} ; ${fx(D[1]+u[1])})$</span>`}}}
+]});
+
+CH.push({id:'pythagore',th:'S',t:'Théorème de Pythagore',d:'Calculer l\'hypoténuse ou un côté de l\'angle droit ; démontrer qu\'un triangle est rectangle ou non.',p:[
+{k:'Théorème',t:'Calculer la longueur de l\'hypoténuse',h:cadre('Théorème de Pythagore',`Si un triangle est <b>rectangle</b>, alors le carré de la longueur de l'<b>hypoténuse</b> est égal à la somme des carrés des longueurs des deux autres côtés.<br>Pour ABC rectangle en A : $BC^2 = AB^2 + AC^2$.`)
+ +ex(`<p>ABC rectangle en A, $AB = 6$ cm, $AC = 8$ cm. $BC^2 = 6^2 + 8^2 = 36 + 64 = 100$, donc $BC = ${rc(100)} = 10$ cm.</p>`),
+ g(){const a=R(3,15),b=R(3,15),h2=a*a+b*b,h=Math.sqrt(h2),e=Number.isInteger(h);
+  return{q:`Le triangle ABC est rectangle en A, avec $AB = ${a}$ cm et $AC = ${b}$ cm. Calculez $BC$${e?'':', arrondi au dixième'}.`,fig:trirect('A','B','C',a+' cm',b+' cm','?'),s:`Le triangle ABC est rectangle en A, son hypoténuse est $[BC]$. D'après le théorème de Pythagore :`+lg([`$BC^2 = AB^2 + AC^2$`,`$BC^2 = ${a}^2 + ${b}^2$`,`$BC^2 = ${a*a} + ${b*b}$`,`$BC^2 = ${h2}$`,`$BC = ${rc(h2)}$`,`$BC ${e?'=':'~='} ${fx(h,1)}$ cm`])+`Contrôle : l'hypoténuse est bien le plus long côté.`}}},
+{k:'Savoir-faire',t:'Calculer un côté de l\'angle droit',h:cadre('Méthode',`On écrit l'égalité de Pythagore avec l'hypoténuse seule dans un membre, on remplace par les valeurs connues, puis on <b>soustrait</b> le carré connu aux deux membres.`)
+ +ex(`<p>ABC rectangle en A, $BC = 13$ cm, $AB = 5$ cm. $13^2 = 5^2 + AC^2$, soit $169 = 25 + AC^2$. On soustrait 25 aux deux membres : $AC^2 = 144$, donc $AC = ${rc(144)} = 12$ cm.</p>`),
+ g(){const a=R(3,12),h=a+R(2,9),c2=h*h-a*a,c=Math.sqrt(c2),e=Number.isInteger(c);
+  return{q:`Le triangle ABC est rectangle en A, avec $BC = ${h}$ cm et $AB = ${a}$ cm. Calculez $AC$${e?'':', arrondi au dixième'}.`,fig:trirect('A','B','C',a+' cm','?',h+' cm'),s:`Le triangle ABC est rectangle en A, son hypoténuse est $[BC]$. D'après le théorème de Pythagore :`+lg([`$BC^2 = AB^2 + AC^2$`,`$${h}^2 = ${a}^2 + AC^2$`,`$${h*h} = ${a*a} + AC^2$`,`On soustrait ${a*a} aux deux membres : $AC^2 = ${h*h} - ${a*a} = ${c2}$`,`$AC = ${rc(c2)}$`,`$AC ${e?'=':'~='} ${fx(c,1)}$ cm`])+`Contrôle : $AC$ est bien plus court que l'hypoténuse.`}}},
+{k:'Propriété',t:'Démontrer qu\'un triangle est rectangle, ou qu\'il ne l\'est pas',h:cadre('Réciproque',`On compare le carré du <b>plus long côté</b> avec la somme des carrés des deux autres, en calculant <b>séparément</b>.<br>• S'il y a égalité, le triangle est rectangle, et l'angle droit est en face du plus long côté.<br>• Sinon, le triangle n'est pas rectangle.`)
+ +ex(`<p>Côtés 9, 12 et 15 : $15^2 = 225$ et $9^2 + 12^2 = 81 + 144 = 225$. Il y a égalité : le triangle est rectangle.</p>`),
+ g(){const[x,y,z]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]]),k=pick([1,1,2,3,0.5]),ok=R(0,1),a=rnd(x*k,1),b=rnd(y*k,1),c=rnd(z*k+(ok?0:pick([-1,1])*(k<1?0.5:1)),1),s=rnd(a*a+b*b,2),c2=rnd(c*c,2);
+  return{q:`Un triangle EFG a pour dimensions $EF = ${fx(a)}$ cm, $FG = ${fx(b)}$ cm et $EG = ${fx(c)}$ cm. Est-il rectangle ? Justifiez.`,s:`Le plus long côté est $[EG]$.<br>D'une part : $EG^2 = ${fx(c)}^2 = ${fx(c2)}$.<br>D'autre part : $EF^2 + FG^2 = ${fx(a)}^2 + ${fx(b)}^2 = ${fx(a*a)} + ${fx(b*b)} = ${fx(s)}$.<br><span class="rep">${ok?`$EG^2 = EF^2 + FG^2$ : d'après la réciproque du théorème de Pythagore, le triangle EFG est rectangle en F.`:`$EG^2 != EF^2 + FG^2$ : le triangle EFG n'est pas rectangle.`}</span>`}}}
+]});
+
+CH.push({id:'thales',th:'S',t:'Figures semblables et théorème de Thalès',d:'Agrandissement et réduction, calcul de longueurs avec Thalès, droites parallèles ou non.',p:[
+{k:'Propriété',t:'Agrandir, réduire : figures semblables',h:cadre('À retenir',`Deux figures sont <b>semblables</b> lorsque l'une est un agrandissement ou une réduction de l'autre : toutes les longueurs sont multipliées par un même nombre $k$, les angles sont conservés.<br>• $k > 1$ : agrandissement ; $0 < k < 1$ : réduction.<br>• Les longueurs sont multipliées par $k$, les <b>aires par $k^2$</b>, les <b>volumes par $k^3$</b>.`)
+ +ex(`<p>Un rectangle de 4 cm sur 6 cm (aire 24 cm²) est agrandi avec $k = 3$ : il mesure 12 cm sur 18 cm, son aire est $24 * 3^2 = 216$ cm².</p>`),
+ g(){const k=pick([0.5,1.5,2,2.5,3,4,0.25,0.2]),L=pick([4,6,8,10,12,20]),l=pick([2,3,5,4].filter(v=>v<L)),A=L*l;
+  return{q:`Un rectangle mesure ${L} cm sur ${l} cm. On en fait ${k>1?'un agrandissement':'une réduction'} de coefficient $k = ${fx(k)}$. Calculez les dimensions et l'aire du nouveau rectangle.`,s:`Les longueurs sont multipliées par ${fx(k)} : $${L} * ${fx(k)} = ${fx(L*k)}$ cm et $${l} * ${fx(k)} = ${fx(l*k)}$ cm.<br>L'aire de départ est $${L} * ${l} = ${A}$ cm². Elle est multipliée par $k^2 = ${fx(k)}^2 = ${fx(k*k,4)}$ : $${A} * ${fx(k*k,4)} = ${fx(A*k*k,2)}$ cm².<br><span class="rep">${fx(L*k)} cm sur ${fx(l*k)} cm ; aire ${fx(A*k*k,2)} cm².</span><br>Contrôle : $${fx(L*k)} * ${fx(l*k)} = ${fx(A*k*k,2)}$.`}}},
+{k:'Théorème',t:'Calculer une longueur avec le théorème de Thalès',h:cadre('Théorème de Thalès',`Dans un triangle ABC, si M est un point de $[AB]$, N un point de $[AC]$ et si les droites $(MN)$ et $(BC)$ sont <b>parallèles</b>, alors : $${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}$.<br>Le triangle AMN est une réduction du triangle ABC.`)+figThales()
+ +ex(`<p>$AM = 3$, $AB = 5$, $BC = 8$. $${fr('AM','AB')} = ${fr('MN','BC')}$ s'écrit $${fr(3,5)} = ${fr('MN',8)}$. Produits en croix : $MN = ${fr('3 * 8',5)} = 4,8$.</p>`),
+ g(){const AB=pick([5,6,8,9,10,12,15]),AM=pick([2,3,4,4.5,6,7.5].filter(v=>v<AB)),AC=pick([7,8,10,12,14,16]),BC=pick([6,9,10,11,12,15]),f=R(0,1),x=f?AM*AC/AB:AM*BC/AB,e=Number.isInteger(x*100);
+  return{q:`Sur la figure, M est sur $[AB]$, N est sur $[AC]$ et $(MN)$ est parallèle à $(BC)$. On donne $AM = ${fx(AM)}$ cm, $AB = ${AB}$ cm et ${f?`$AC = ${AC}$`:`$BC = ${BC}$`} cm. Calculez ${f?'$AN$':'$MN$'}${e?'':' (arrondi au dixième)'}.`,fig:figThales(),s:`Les droites $(MN)$ et $(BC)$ sont parallèles, M est sur $[AB]$ et N sur $[AC]$. D'après le théorème de Thalès : $${fr('AM','AB')} = ${fr('AN','AC')} = ${fr('MN','BC')}$.<br>On utilise $${fr('AM','AB')} = ${f?fr('AN','AC'):fr('MN','BC')}$ : $${fr(fx(AM),AB)} = ${fr(f?'AN':'MN',f?AC:BC)}$.<br>Produits en croix : $${f?'AN':'MN'} = ${fr(fx(AM)+' * '+(f?AC:BC),AB)} ${e?'=':'~='} ${fx(x,e?2:1)}$.<br><span class="rep">$${f?'AN':'MN'} ${e?'=':'~='} ${fx(x,e?2:1)}$ cm</span>`}}},
+{k:'Propriété',t:'Les droites sont-elles parallèles ?',h:cadre('Méthode',`M est sur $[AB]$ et N sur $[AC]$. On calcule <b>séparément</b> $${fr('AM','AB')}$ et $${fr('AN','AC')}$.<br>• S'ils sont égaux, les droites $(MN)$ et $(BC)$ sont parallèles (réciproque du théorème de Thalès).<br>• S'ils sont différents, elles ne sont pas parallèles.`)
+ +ex(`<p>$AM = 2$, $AB = 5$, $AN = 3,2$, $AC = 8$. $${fr(2,5)} = 0,4$ et $${fr('3,2',8)} = 0,4$ : les quotients sont égaux, $(MN)$ et $(BC)$ sont parallèles.</p>`),
+ g(){const k=pick([0.25,0.4,0.5,0.6,0.75,0.8]),AB=pick([5,8,10,12,15,20]),AC=pick([10,15,16,20,25]),ok=R(0,1),AM=rnd(AB*k,2),AN=rnd(AC*k+(ok?0:pick([-0.5,0.5,1])),2);
+  return{q:`M est sur $[AB]$ et N sur $[AC]$. On donne $AM = ${fx(AM)}$ cm, $AB = ${AB}$ cm, $AN = ${fx(AN)}$ cm et $AC = ${AC}$ cm. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?`,s:`D'une part : $${fr('AM','AB')} = ${fr(fx(AM),AB)} = ${fx(AM/AB,3)}$.<br>D'autre part : $${fr('AN','AC')} = ${fr(fx(AN),AC)} = ${fx(AN/AC,3)}$.<br><span class="rep">${ok?`Les quotients sont égaux et les points sont alignés dans le même ordre : d'après la réciproque du théorème de Thalès, $(MN)$ et $(BC)$ sont parallèles.`:`Les quotients sont différents : les droites $(MN)$ et $(BC)$ ne sont pas parallèles.`}</span>`}}}
+]});
+
+const dg=x=>Math.round(x*10)/10;
+CH.push({id:'trigonometrie',th:'S',t:'Trigonométrie dans le triangle rectangle',d:'Cosinus, sinus, tangente : calculer une longueur, calculer un angle, résoudre un problème.',p:[
+{k:'Définitions',t:'Cosinus, sinus, tangente : calculer une longueur',h:cadre('Définitions',`Dans un triangle <b>rectangle</b>, pour un angle aigu :<br>cos $= ${fr('côté adjacent','hypoténuse')}$ &nbsp;&nbsp; sin $= ${fr('côté opposé','hypoténuse')}$ &nbsp;&nbsp; tan $= ${fr('côté opposé','côté adjacent')}$`)
+ +cadre('Méthode',`1. On repère l'hypoténuse, puis le côté adjacent et le côté opposé <b>à l'angle utilisé</b>.<br>2. On choisit la formule qui contient le côté connu et le côté cherché.<br>3. On vérifie que la calculatrice est en mode <b>degrés</b>.`)
+ +ex(`<p>ABC rectangle en A, angle en B de 35°, $BC = 8$ cm. $[AB]$ est adjacent à l'angle, $[BC]$ est l'hypoténuse : cos 35° $= ${fr('AB',8)}$. On multiplie les deux membres par 8 : $AB = 8 *$ cos 35° $~= 6,6$ cm.</p>`),
+ g(){const al=R(20,70),f=R(1,3),rad=al*Math.PI/180;
+  if(f===1){const h=R(5,20),x=h*Math.cos(rad);return{q:`Le triangle ABC est rectangle en A. L'angle en B mesure ${al}° et $BC = ${h}$ cm. Calculez $AB$, arrondi au dixième.`,fig:trirect('A','B','C','?','',h+' cm'),s:`Pour l'angle en B : $[AB]$ est le côté adjacent, $[BC]$ est l'hypoténuse. On utilise le cosinus.<br>cos ${al}° $= ${fr('AB','BC')} = ${fr('AB',h)}$<br>On multiplie les deux membres par ${h} : $AB = ${h} *$ cos ${al}°<br><span class="rep">$AB ~= ${fx(x,1)}$ cm</span>`}}
+  if(f===2){const h=R(5,20),x=h*Math.sin(rad);return{q:`Le triangle ABC est rectangle en A. L'angle en B mesure ${al}° et $BC = ${h}$ cm. Calculez $AC$, arrondi au dixième.`,fig:trirect('A','B','C','','?',h+' cm'),s:`Pour l'angle en B : $[AC]$ est le côté opposé, $[BC]$ est l'hypoténuse. On utilise le sinus.<br>sin ${al}° $= ${fr('AC','BC')} = ${fr('AC',h)}$<br>On multiplie les deux membres par ${h} : $AC = ${h} *$ sin ${al}°<br><span class="rep">$AC ~= ${fx(x,1)}$ cm</span>`}}
+  const a=R(4,15),x=a*Math.tan(rad);return{q:`Le triangle ABC est rectangle en A. L'angle en B mesure ${al}° et $AB = ${a}$ cm. Calculez $AC$, arrondi au dixième.`,fig:trirect('A','B','C',a+' cm','?',''),s:`Pour l'angle en B : $[AC]$ est le côté opposé, $[AB]$ est le côté adjacent. On utilise la tangente.<br>tan ${al}° $= ${fr('AC','AB')} = ${fr('AC',a)}$<br>On multiplie les deux membres par ${a} : $AC = ${a} *$ tan ${al}°<br><span class="rep">$AC ~= ${fx(x,1)}$ cm</span>`}}},
+{k:'Savoir-faire',t:'Calculer un angle',h:cadre('Méthode',`Quand on connaît deux côtés, on calcule le cosinus, le sinus ou la tangente de l'angle, puis on retrouve l'angle avec les touches <b>arccos</b>, <b>arcsin</b> ou <b>arctan</b> de la calculatrice (notées aussi cos<sup>−1</sup>, sin<sup>−1</sup>, tan<sup>−1</sup>).`)
+ +ex(`<p>ABC rectangle en A, $AB = 4$ cm, $BC = 7$ cm. cos de l'angle en B $= ${fr(4,7)}$. La calculatrice donne arccos$(4 : 7) ~= 55$°.</p>`),
+ g(){const f=R(1,3),a=R(3,12);
+  if(f===3){const b=R(3,12),an=Math.atan(b/a)*180/Math.PI;return{q:`Le triangle ABC est rectangle en A, avec $AB = ${a}$ cm et $AC = ${b}$ cm. Calculez la mesure de l'angle en B, arrondie au degré.`,fig:trirect('A','B','C',a+' cm',b+' cm',''),s:`Pour l'angle en B, on connaît le côté opposé $[AC]$ et le côté adjacent $[AB]$ : on utilise la tangente.<br>tan de l'angle en B $= ${fr('AC','AB')} = ${fr(b,a)}$<br>À la calculatrice : arctan$(${b} : ${a})$.<br><span class="rep">L'angle en B mesure environ ${fx(an,0)}°.</span>`}}
+  const h=a+R(2,9),an=(f===1?Math.acos(a/h):Math.asin(a/h))*180/Math.PI;
+  return f===1?{q:`Le triangle ABC est rectangle en A, avec $AB = ${a}$ cm et $BC = ${h}$ cm. Calculez la mesure de l'angle en B, arrondie au degré.`,fig:trirect('A','B','C',a+' cm','',h+' cm'),s:`Pour l'angle en B, on connaît le côté adjacent $[AB]$ et l'hypoténuse $[BC]$ : on utilise le cosinus.<br>cos de l'angle en B $= ${fr('AB','BC')} = ${fr(a,h)}$<br>À la calculatrice : arccos$(${a} : ${h})$.<br><span class="rep">L'angle en B mesure environ ${fx(an,0)}°.</span>`}
+   :{q:`Le triangle ABC est rectangle en A, avec $AC = ${a}$ cm et $BC = ${h}$ cm. Calculez la mesure de l'angle en B, arrondie au degré.`,fig:trirect('A','B','C','',a+' cm',h+' cm'),s:`Pour l'angle en B, on connaît le côté opposé $[AC]$ et l'hypoténuse $[BC]$ : on utilise le sinus.<br>sin de l'angle en B $= ${fr('AC','BC')} = ${fr(a,h)}$<br>À la calculatrice : arcsin$(${a} : ${h})$.<br><span class="rep">L'angle en B mesure environ ${fx(an,0)}°.</span>`}}},
+{k:'Problème',t:'Mesurer une hauteur inaccessible',h:cadre('Méthode',`1. On fait un <b>schéma</b> et on y repère un triangle rectangle.<br>2. On place les données : une distance au sol, un angle de visée.<br>3. La hauteur est le côté opposé à l'angle, la distance au sol le côté adjacent : on utilise la <b>tangente</b>.`)
+ +ex(`<p>À 20 m du pied d'un arbre, on voit son sommet sous un angle de 40° avec l'horizontale (mesuré depuis le sol). tan 40° $= ${fr('h',20)}$. On multiplie les deux membres par 20 : $h = 20 *$ tan 40° $~= 16,8$ m.</p>`),
+ g(){const d=pick([12,15,20,25,30,40,50]),al=R(25,65),o=pick([1.5,1.6,1.7]),x=d*Math.tan(al*Math.PI/180);
+  return{q:`Un observateur se place à ${d} m du pied d'un bâtiment. Ses yeux sont à ${fx(o)} m du sol. Il voit le sommet du bâtiment sous un angle de ${al}° avec l'horizontale. Calculez la hauteur du bâtiment, arrondie au dixième de mètre.`,s:`Dans le triangle rectangle formé par l'horizontale des yeux, le mur et la ligne de visée : le côté adjacent à l'angle mesure ${d} m, le côté opposé est la hauteur $h$ au-dessus des yeux.<br>tan ${al}° $= ${fr('h',d)}$<br>On multiplie les deux membres par ${d} : $h = ${d} *$ tan ${al}° $~= ${fx(x,1)}$ m.<br>On ajoute la hauteur des yeux : $${fx(dg(x),1)} + ${fx(o)} = ${fx(dg(x)+o,1)}$.<br><span class="rep">Le bâtiment mesure environ ${fx(dg(x)+o,1)} m.</span>`}}}
+]});
+
+CH.push({id:'mouvements',th:'S',t:'Mouvements uniformes',d:'Équation horaire, graphique distance-temps par intervalles, rencontre de deux mobiles.',p:[
+{k:'Définition',t:'Mouvement uniforme et équation horaire',h:cadre('Définition',`Un mouvement est <b>uniforme</b> lorsque la vitesse est constante. La position $x$ du mobile est alors une <b>fonction affine</b> du temps : $x(t) = vt + x_0$, où $v$ est la vitesse et $x_0$ la position à l'instant $t = 0$.`.replace(/x_0/g,'x0'))
+ +ex(`<p>Un train passe au kilomètre 30 à $t = 0$ et roule à 120 km/h : $x(t) = 120t + 30$. Au bout de 1,5 h : $x = 120 * 1,5 + 30 = 210$ ; il est au kilomètre 210.</p>`),
+ g(){const v=pick([60,70,80,90,100,110,120]),x0=pick([10,20,25,40,50,75]),t1=pick([0.5,1.5,2,2.5,3]),t2=pick([0.25,0.75,1.25,1.75,2.25,3.5]),X=v*t2+x0;
+  return{q:`Sur une autoroute, un véhicule se trouve au kilomètre ${x0} à l'instant $t = 0$ et roule à la vitesse constante de ${v} km/h.<br>a) Écrivez sa position $x$ (en km) en fonction du temps $t$ (en h).<br>b) Où se trouve-t-il au bout de ${fx(t1)} h ?<br>c) À quel instant atteint-il le kilomètre ${fx(X)} ?`,s:`a) <span class="rep">$x(t) = ${v}t + ${x0}$</span><br>b) $x(${fx(t1)}) = ${v} * ${fx(t1)} + ${x0} = ${fx(v*t1+x0)}$ : il est au kilomètre ${fx(v*t1+x0)}.<br>c) $${v}t + ${x0} = ${fx(X)}$<br>On soustrait ${x0} aux deux membres : $${v}t = ${fx(X-x0)}$<br>On divise les deux membres par ${v} : $t = ${fx(t2)}$ h, soit <span class="rep">${hmin(t2*60)}</span>.`}}},
+{k:'Savoir-faire',t:'Lire un graphique distance-temps',h:cadre('À retenir',`Sur un graphique distance-temps, un mouvement uniforme par intervalles se traduit par une <b>ligne brisée</b>.<br>• Sur chaque segment, la vitesse est $${fr('distance parcourue','durée')}$ : plus le segment est <b>pentu</b>, plus la vitesse est grande.<br>• Un segment <b>horizontal</b> correspond à un arrêt.`),
+ g(){const t1=pick([1,2]),v1=pick([40,60,80]),p=pick([0.5,1]),t2=pick([1,1.5,2]),v2=pick([30,50,70,90].filter(v=>v!==v1)),d1=v1*t1,d2=d1+v2*t2,T=t1+p+t2,ym=Math.ceil(d2/50)*50,r=repere({x:[0,5,0.5],y:[0,ym,ym/10],xl:'temps (h)',yl:'distance (km)',xn:2,yn:2});
+  return{q:`Le graphique représente le trajet d'un automobiliste.<br>a) Quelle est sa vitesse pendant la première phase ?<br>b) Combien de temps dure l'arrêt ?<br>c) Quelle est sa vitesse pendant la dernière phase ?<br>d) Quelle est sa vitesse moyenne sur l'ensemble du trajet (arrondie à l'unité) ?`,fig:r.fin(r.poly([[0,0],[t1,d1],[t1+p,d1],[T,d2]])+[[0,0],[t1,d1],[t1+p,d1],[T,d2]].map(q=>r.pt(q[0],q[1])).join('')),
+   s:`a) Première phase : ${d1} km en ${fx(t1)} h, soit $${d1} : ${fx(t1)} = ${v1}$ km/h.<br>b) Le segment horizontal va de ${fx(t1)} h à ${fx(t1+p)} h : l'arrêt dure ${hmin(p*60)}.<br>c) Dernière phase : de ${d1} km à ${d2} km, soit ${d2-d1} km en ${fx(t2)} h : $${d2-d1} : ${fx(t2)} = ${v2}$ km/h.<br>d) Ensemble du trajet : ${d2} km en ${fx(T)} h, arrêt compris : $${d2} : ${fx(T)} ~= ${fx(d2/T,0)}$.<br><span class="rep">${v1} km/h ; arrêt de ${hmin(p*60)} ; ${v2} km/h ; vitesse moyenne d'environ ${fx(d2/T,0)} km/h.</span>`}}},
+{k:'Problème',t:'Rencontre de deux mobiles',h:cadre('Méthode',`1. On écrit l'équation horaire de chaque mobile <b>avec la même origine</b> des temps et des positions.<br>2. Ils se rencontrent quand leurs positions sont <b>égales</b> : on résout l'équation.<br>3. Sur le graphique, c'est le point d'intersection des deux droites.`)
+ +ex(`<p>A part du kilomètre 0 à 90 km/h ; B part au même instant du kilomètre 60, dans le même sens, à 70 km/h. $90t = 70t + 60$. On soustrait $70t$ aux deux membres : $20t = 60$. On divise les deux membres par 20 : $t = 3$ h. A rattrape B au kilomètre 270.</p>`),
+ g(){const sens=R(0,1);
+  if(sens){const v2=pick([50,60,70,80]),v1=v2+pick([10,20,30,40]),t=pick([1.5,2,2.5,3,4]),D=(v1-v2)*t,r=repere({x:[0,5,0.5],y:[0,Math.ceil(v1*5/100)*100,Math.ceil(v1*5/100)*10],xl:'temps (h)',yl:'position (km)',xn:2,yn:2});
+   return{q:`Une voiture A part d'une ville à la vitesse constante de ${v1} km/h. Au même instant, un camion B se trouve ${fx(D)} km plus loin sur la même route et roule dans le même sens à ${v2} km/h. Au bout de combien de temps la voiture rattrape-t-elle le camion, et à quelle distance de la ville ?`,s:`Positions en km, temps en h : $A(t) = ${v1}t$ et $B(t) = ${v2}t + ${fx(D)}$.<br>Rencontre : $${v1}t = ${v2}t + ${fx(D)}$<br>On soustrait $${v2}t$ aux deux membres : $${v1-v2}t = ${fx(D)}$<br>On divise les deux membres par ${v1-v2} : $t = ${fx(t)}$ h<br>Position : $${v1} * ${fx(t)} = ${fx(v1*t)}$ km.<br><span class="rep">La voiture rattrape le camion au bout de ${hmin(t*60)}, à ${fx(v1*t)} km de la ville.</span>`,figs:r.fin(r.dr(v1,0)+r.dr(v2,D,'cb r')+r.pt(t,v1*t))}}
+  const v1=pick([60,70,80,90]),v2=pick([40,50,60,110]),t=pick([1,1.5,2,2.5]),D=(v1+v2)*t,r=repere({x:[0,4,0.5],y:[0,Math.ceil(D/50)*50,Math.ceil(D/50)*5],xl:'temps (h)',yl:'position (km)',xn:2,yn:2});
+  return{q:`Deux villes P et Q sont distantes de ${fx(D)} km. Un véhicule A part de P vers Q à ${v1} km/h. Au même instant, un véhicule B part de Q vers P à ${v2} km/h. Au bout de combien de temps se croisent-ils, et à quelle distance de P ?`,s:`On repère les positions à partir de P : $A(t) = ${v1}t$ et $B(t) = ${fx(D)} - ${v2}t$ (B se rapproche de P).<br>Croisement : $${v1}t = ${fx(D)} - ${v2}t$<br>On ajoute $${v2}t$ aux deux membres : $${v1+v2}t = ${fx(D)}$<br>On divise les deux membres par ${v1+v2} : $t = ${fx(t)}$ h<br>Position : $${v1} * ${fx(t)} = ${fx(v1*t)}$ km.<br><span class="rep">Ils se croisent au bout de ${hmin(t*60)}, à ${fx(v1*t)} km de P.</span>`,figs:r.fin(r.dr(v1,0)+r.dr(-v2,D,'cb r')+r.pt(t,v1*t))}}}
+]});
+
+const sci=(m,n)=>fx(m,3)+' * 10^{'+n+'}';const dix=(m,n)=>Number(m+'e'+n);
+CH.push({id:'formules-sciences',th:'S',t:'Formules et calcul numérique en sciences',d:'Isoler une grandeur dans une formule, écriture scientifique, puissances de dix, conversions d\'unités.',p:[
+{k:'Méthode',t:'Isoler une grandeur dans une formule',h:REGLE+ex(`<p>Dans $U = R * I$, on cherche $I$. On divise les deux membres par $R$ : $${fr('U','R')} = I$, donc $I = ${fr('U','R')}$.<br>Dans $v = ${fr('d','t')}$, on cherche $d$. On multiplie les deux membres par $t$ : $d = v * t$.</p>`),
+ g(){const L=[['U = R * I','I','R','U','I = {U|R}',()=>{const R_=pick([10,22,47,100,220]),I=pick([0.05,0.1,0.2,0.5,1.5]);return[`$U = ${fx(R_*I)}$ V et $R = ${R_}$ Ω`,`$I = {${fx(R_*I)}|${R_}} = ${fx(I)}$ A`]},'d'],
+   ['P = U * I','U','I','P','U = {P|I}',()=>{const U=pick([6,12,24,230]),I=pick([0.5,2,4,8,10]);return[`$P = ${fx(U*I)}$ W et $I = ${fx(I)}$ A`,`$U = {${fx(U*I)}|${fx(I)}} = ${U}$ V`]},'d'],
+   ['E = P * t','t','P','E','t = {E|P}',()=>{const P_=pick([60,100,750,1500,2000]),t=pick([0.5,2,3,4.5,6]);return[`$E = ${fx(P_*t)}$ Wh et $P = ${fx(P_)}$ W`,`$t = {${fx(P_*t)}|${fx(P_)}} = ${fx(t)}$ h`]},'d'],
+   ['ρ = {m|V}','m','V','ρ','m = ρ * V',()=>{const ro=pick([0.8,1.2,2.7,7.8]),V=pick([50,120,200,500]);return[`$ρ = ${fx(ro)}$ g/cm³ et $V = ${V}$ cm³`,`$m = ${fx(ro)} * ${V} = ${fx(ro*V)}$ g`]},'m'],
+   ['v = {d|t}','d','t','v','d = v * t',()=>{const v=pick([4,12.5,25,30]),t=pick([8,20,45,120]);return[`$v = ${fx(v)}$ m/s et $t = ${t}$ s`,`$d = ${fx(v)} * ${t} = ${fx(v*t)}$ m`]},'m'],
+   ['P = m * g','m','g','P','m = {P|g}',()=>{const m=pick([2,5,12,60,75]);return[`$P = ${fx(m*9.8)}$ N et $g = 9,8$ N/kg`,`$m = {${fx(m*9.8)}|9,8} = ${m}$ kg`]},'d']],[fo,x,o,g1,res,num,ty]=pick(L),[don,cal]=num();
+  return{q:`Dans la formule $${fo}$, exprimez $${x}$ en fonction des autres grandeurs. Puis calculez $${x}$ pour ${don}.`,s:`${ty==='d'?`On divise les deux membres par $${o}$`:`On multiplie les deux membres par $${o}$`} : <span class="rep">$${res}$</span><br>Application numérique : ${cal}.`}}},
+{k:'Définition',t:'L\'écriture scientifique',h:cadre('Définition',`L'<b>écriture scientifique</b> d'un nombre positif est $a * 10^n$, où $a$ est un nombre décimal avec <b>un seul chiffre non nul avant la virgule</b> ($1 <= a < 10$) et $n$ un entier relatif.<br>$10^3 = 1 000$ ; $10^{-3} = 0,001$. Multiplier par $10^n$ décale la virgule de $n$ rangs vers la droite ; par $10^{-n}$, de $n$ rangs vers la gauche.`)
+ +ex(`<p>$45 300 = 4,53 * 10^4$ (la virgule a reculé de 4 rangs). &nbsp; $0,000 72 = 7,2 * 10^{-4}$ (la virgule a avancé de 4 rangs).</p>`),
+ g(){const m=pick([1.2,2.5,3.07,4.8,5.6,6.02,7.35,8.1,9.46]),n=pick([-6,-5,-4,-3,-2,3,4,5,6,7]),v=dix(m,n);
+  return R(0,1)?{q:`Donnez l'écriture scientifique de $${fx(v,9)}$.`,s:`On place la virgule après le premier chiffre non nul : ${fx(m,3)}. Pour retrouver le nombre de départ, il faut décaler la virgule de ${Math.abs(n)} rangs vers la ${n>0?'droite':'gauche'}.<br><span class="rep">$${fx(v,9)} = ${sci(m,n)}$</span>`}
+   :{q:`Donnez l'écriture décimale de $${sci(m,n)}$.`,s:`Multiplier par $10^{${n}}$, c'est décaler la virgule de ${Math.abs(n)} rangs vers la ${n>0?'droite':'gauche'}.<br><span class="rep">$${sci(m,n)} = ${fx(v,9)}$</span>`}}},
+{k:'Règles',t:'Calculer avec les puissances de dix',h:cadre('Règles',`$10^m * 10^n = 10^{m + n}$ &nbsp;&nbsp;&nbsp; $${fr('10^m','10^n')} = 10^{m - n}$ &nbsp;&nbsp;&nbsp; $(10^m)^n = 10^{m * n}$<br>Pour un produit ou un quotient de nombres en écriture scientifique, on regroupe les nombres décimaux d'un côté et les puissances de dix de l'autre.`)
+ +ex(`<p>$(3 * 10^5) * (2 * 10^{-2}) = (3 * 2) * 10^{5 + (-2)} = 6 * 10^3$.<br>$${fr('8 * 10^7','2 * 10^3')} = ${fr(8,2)} * 10^{7 - 3} = 4 * 10^4$.</p>`),
+ g(){const m=R(-6,8),n=nz(-5,6);
+  if(R(0,1)){const a=pick([1.5,2,2.5,3,4]),b=pick([2,3,4,5,6]),p=a*b,adj=p>=10;return{q:`Calculez et donnez le résultat en écriture scientifique : $(${fx(a)} * 10^{${m}}) * (${b} * 10^{${n}})$.`,s:`$(${fx(a)} * ${b}) * 10^{${m} + ${P(n)}} = ${fx(p)} * 10^{${m+n}}$.`+(adj?`<br>${fx(p)} n'est pas compris entre 1 et 10 : $${fx(p)} = ${fx(p/10)} * 10^1$, donc le résultat est $${fx(p/10)} * 10^{${m+n+1}}$.`:'')+`<br><span class="rep">$${fx(adj?p/10:p)} * 10^{${m+n+(adj?1:0)}}$</span>`}}
+  const b=pick([2,4,5,8]),q=pick([1.5,2,2.5,3,4.5,6]),a=b*q;return{q:`Calculez et donnez le résultat en écriture scientifique : $${fr(fx(a)+' * 10^{'+m+'}',b+' * 10^{'+n+'}')}$.`,s:`$${fr(fx(a),b)} * 10^{${m} - ${P(n)}} = ${fx(q)} * 10^{${m-n}}$.<br><span class="rep">$${fx(q)} * 10^{${m-n}}$</span>`}}},
+{k:'Savoir-faire',t:'Convertir des unités',h:tab([['Préfixe','giga (G)','méga (M)','kilo (k)','milli (m)','micro (µ)','nano (n)'],['Facteur','$10^9$','$10^6$','$10^3$','$10^{-3}$','$10^{-6}$','$10^{-9}$']],'h1')
+ +cadre('Volumes et capacités',`1 L $=$ 1 dm³ ; 1 mL $=$ 1 cm³ ; 1 m³ $=$ 1 000 L.<br>Pour les aires, chaque rang du tableau de conversion compte <b>deux</b> chiffres ; pour les volumes, <b>trois</b> chiffres : 1 m² $=$ 10 000 cm² ; 1 m³ $=$ 1 000 000 cm³.`)
+ +ex(`<p>2,5 kΩ $= 2,5 * 10^3$ Ω $= 2 500$ Ω. &nbsp; 350 mA $= 350 * 10^{-3}$ A $= 0,35$ A. &nbsp; 0,75 m³ $= 750$ L.</p>`),
+ g(){const[x,u1,k,u2]=pick([[R(12,950),'mA',-3,'A'],[R(2,95)/10,'kΩ',3,'Ω'],[R(15,800),'µF',-6,'F'],[R(2,90)/10,'MW',6,'W'],[R(12,99)*10,'nm',-9,'m'],[R(15,95)/10,'kV',3,'V'],[R(2,60)*50,'g',-3,'kg'],[R(12,95)*10,'mL',-3,'L']]),v=dix(x,k);
+  if(R(0,2)===0){const V=R(2,95)/10,m=R(0,1);return m?{q:`Convertissez ${fx(V)} m³ en litres.`,s:`1 m³ $= 1 000$ L, donc $${fx(V)} * 1 000 = ${fx(V*1000)}$.<br><span class="rep">${fx(V)} m³ $=$ ${fx(V*1000)} L</span>`}:{q:`Convertissez ${fx(V*100)} cm³ en litres.`,s:`1 cm³ $= 1$ mL et 1 L $= 1 000$ mL, donc $${fx(V*100)} : 1 000 = ${fx(V/10,3)}$.<br><span class="rep">${fx(V*100)} cm³ $=$ ${fx(V/10,3)} L</span>`}}
+  return{q:`Convertissez ${fx(x)} ${u1} en ${u2}. Donnez aussi l'écriture scientifique du résultat.`,s:`Le préfixe correspond au facteur $10^{${k}}$ : ${fx(x)} ${u1} $= ${fx(x)} * 10^{${k}}$ ${u2} $= ${fx(v,9)}$ ${u2}.<br>Écriture scientifique : <span class="rep">$${(()=>{const e=Math.floor(Math.log10(v)+1e-9);return sci(rnd(v/Math.pow(10,e),3),e)})()}$ ${u2}</span>`}}},
+{k:'Problème',t:'Appliquer une formule avec un carré',h:cadre('Méthode',`1. On convertit les données dans les <b>unités de la formule</b>.<br>2. On remplace les lettres par les valeurs.<br>3. On calcule : le carré est prioritaire sur les multiplications.<br>4. On donne le résultat avec son unité et on contrôle l'ordre de grandeur.`)
+ +ex(`<p>Énergie cinétique : $E = ${fr(1,2)} * m * v^2$ avec $m$ en kg et $v$ en m/s. Pour $m = 1 200$ kg et $v = 20$ m/s : $E = 0,5 * 1 200 * 20^2 = 0,5 * 1 200 * 400 = 240 000$ J, soit $2,4 * 10^5$ J.</p>`),
+ g(){const m=pick([800,1000,1200,1500,2000,70,80]),kh=pick([18,36,54,72,90,108,126]),v=kh/3.6,E=0.5*m*v*v;
+  return{q:`L'énergie cinétique d'un mobile est $E = {1|2} * m * v^2$, avec $m$ en kg, $v$ en m/s et $E$ en joules. Calculez l'énergie cinétique d'un mobile de ${fx(m)} kg qui se déplace à ${kh} km/h.`,s:`On convertit la vitesse : $${kh} : 3,6 = ${fx(v)}$ m/s.`+calc('E',[`0,5 * ${fx(m)} * ${fx(v)}^2`,`0,5 * ${fx(m)} * ${fx(v*v)}`,`${fx(E)}`])+`<span class="rep">$E = ${fx(E)}$ J${E>=10000?`, soit ${fx(E/1000)} kJ`:''}</span>`}}}
+]});
+
+/* ---------- application ---------- */
+const TH=[['C','Tronc commun','pour tous'],['S','Techniques mathématiques des sciences','option']];
+let prog={};try{prog=JSON.parse(localStorage.getItem('daeu8')||'{}')||{}}catch(e){prog={}}
+const sauve=()=>{try{localStorage.setItem('daeu8',JSON.stringify(prog))}catch(e){}};
+const main=document.getElementById('main'),fil=document.getElementById('fil');
+const nbVu=c=>c.p.filter((p,i)=>prog[c.id+'.'+i]).length;
+function accueil(){fil.textContent='';
+  let h='<h1>Mathématiques — DAEU niveau 8</h1><div class="intro"><b>Comment travailler ?</b><ol><li>Choisissez un thème : il est découpé en courtes séquences.</li><li>Chaque séquence commence par une <b>pastille</b> (une définition ou un savoir-faire, avec un exemple traité), suivie d\'un exercice. Faites-le au brouillon, puis cliquez sur <b>Correction</b>.</li><li><b>Recommencer</b> redonne le même exercice avec d\'autres valeurs, autant de fois que vous le souhaitez. Quand vous êtes à l\'aise, passez à la <b>séquence suivante</b>.</li></ol>Prévoyez un brouillon et une calculatrice. Le site fonctionne sans connexion et retient les séquences déjà travaillées sur cet appareil.</div>';
+  for(const[k,t,s]of TH){const l=CH.filter(c=>c.th===k);if(!l.length)continue;h+='<h2 class="'+k+'">'+t+' <small>· '+s+'</small></h2><div class="grille">';
+    for(const c of l){const n=c.p.length,o=nbVu(c);h+='<a class="vig" style="--k:var(--'+k.toLowerCase()+')" href="#'+c.id+'"><span class="num">Thème '+(CH.indexOf(c)+1)+'</span><span class="ti">'+c.t+'</span><span class="de">'+c.d+'</span><span class="pr">'+n+' séquences'+(o?' · '+o+' travaillée'+(o>1?'s':''):'')+'</span><span class="ba"><i style="width:'+Math.round(100*o/n)+'%"></i></span></a>'}
+    h+='</div>'}
+  main.innerHTML=h+'<p class="pied">Révisions et approfondissement : arithmétique, tableau, graphique, formule. Les valeurs des exercices changent à chaque clic.</p>';window.scrollTo(0,0)}
+function theme(c,n){const k=CH.indexOf(c),p=c.p[n],cle=c.id+'.'+n,der=n===c.p.length-1;fil.textContent='› '+c.t;
+  let h='<h1>'+c.t+'</h1><div class="pas">';
+  c.p.forEach((q,i)=>{h+='<a href="#'+c.id+'/'+(i+1)+'" class="'+(i===n?'cur':prog[c.id+'.'+i]?'vu':'')+'" title="'+q.t.replace(/\$/g,'').replace(/"/g,'')+'">'+(i+1)+'</a>'});
+  h+='</div><section class="past"><span class="et">'+p.k+'</span><span class="sq">Séquence '+(n+1)+' sur '+c.p.length+'</span><h3>'+T(p.t)+'</h3>'+T(p.h)+'</section>'
+   +'<div class="exo"><div class="eh"><span>À vous</span><span id="cpt"></span></div><div class="ec" id="zone"></div></div>'
+   +'<div class="nav">'+(n>0?'<a class="btn" href="#'+c.id+'/'+n+'">← Séquence précédente</a>':'<span></span>')+'<a class="btn" href="#">⌂ Retour au menu principal</a>'
+   +(der?(k<CH.length-1?'<a class="btn" href="#'+CH[k+1].id+'">Thème suivant : '+CH[k+1].t+' →</a>':'<span></span>'):'<a class="btn" href="#'+c.id+'/'+(n+2)+'">Séquence suivante →</a>')+'</div>';
+  main.innerHTML=h;window.scrollTo(0,0);let nb=0;
+  const zone=document.getElementById('zone'),cpt=document.getElementById('cpt');
+  const suite=der?(k<CH.length-1?'<a class="btn sv" href="#'+CH[k+1].id+'">Thème suivant →</a>':'<a class="btn sv" href="#">⌂ Retour au menu principal</a>'):'<a class="btn sv" href="#'+c.id+'/'+(n+2)+'">Séquence suivante →</a>';
+  function exo(){let d;try{d=p.g()}catch(e){zone.innerHTML='<p>Exercice indisponible.</p>';return}
+    nb++;cpt.textContent=nb>1?'essai n° '+nb:'';
+    zone.innerHTML='<div class="q">'+T(d.q)+'</div>'+(d.fig||'')+'<p id="b1"><button class="btn go" id="bc">Correction</button><button class="btn" id="br">↻ Recommencer avec d\'autres valeurs</button></p>'
+      +'<div id="zs" hidden><div class="sol"><h4>Correction</h4>'+T(d.s)+(d.figs||'')+'</div><p><button class="btn go" id="br2">↻ Recommencer avec d\'autres valeurs</button>'+suite+'</p></div>';
+    document.getElementById('br').onclick=exo;document.getElementById('br2').onclick=()=>{exo();document.querySelector('.exo').scrollIntoView({behavior:'smooth',block:'start'})};
+    document.getElementById('bc').onclick=()=>{document.getElementById('zs').hidden=false;document.getElementById('b1').hidden=true;prog[cle]=(prog[cle]||0)+1;sauve();const a=main.querySelector('.pas a.cur');if(a)a.classList.add('fait')}}
+  exo()}
+let courant=null;
+function va(h){h=(h||'').replace(/^#/,'');if(h===courant)return;courant=h;const[id,n]=decodeURIComponent(h).split('/'),c=CH.find(c=>c.id===id);if(!c)accueil();else theme(c,Math.min(Math.max((+n||1)-1,0),c.p.length-1))}
+/* navigation interne : fonctionne même si l'adresse de la page ne peut pas être modifiée (aperçu intégré, fichier joint) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);va(h);try{history.pushState(null,'','#'+h)}catch(x){try{location.hash=h}catch(y){}}});
+window.addEventListener('popstate',()=>va(location.hash));window.addEventListener('hashchange',()=>va(location.hash));
+let h0='';try{h0=location.hash}catch(e){}va(h0);if(courant===null)accueil();
+</script>
+</body>
+</html>
