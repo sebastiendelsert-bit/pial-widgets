@@ -38,16 +38,28 @@ CH.push({id:'calcul',th:'C',t:'Expressions numériques et priorités',d:'Priorit
 
 /* tableau à quatre cases des pourcentages : ligne « la part » (portion de pizza), ligne « le tout » (pizza entière),
    colonne de l'exercice, colonne % ; le poisson entoure les deux nombres à multiplier. Une des valeurs p, N, t vaut null : c'est l'inconnue. */
-function t4(v,h){const c=x=>x===null?'<tspan fill="#c0392b" font-weight="700">?</tspan>':fx(x),[[p,t],[N,q]]=v,anti=p===null||q===null,a=anti?-24.8:24.8,hd=(x,s)=>s==='%'?'<text x="'+x+'" y="34" class="lb" font-weight="700">%</text>':'<text x="'+x+'" y="33" class="s">'+s+'</text>';
-  return '<svg class="fig" viewBox="0 0 400 180" width="400" height="180" role="img" aria-label="Tableau à quatre cases : la part et le tout">'
+function t4(v,h){const c=x=>x===null?'<tspan fill="#c0392b" font-weight="700">?</tspan>':fx(x),hd=(x,s)=>s==='%'?'<text x="'+x+'" y="34" class="lb" font-weight="700">%</text>':'<text x="'+x+'" y="33" class="s">'+s+'</text>';
+  /* le poisson (symbole alpha) : part d'un nombre, traverse le centre (×), fait une boucle jusqu'au diviseur (les yeux : ÷), retraverse le centre, flèche vers la case cherchée */
+  const ur=v[0][0]===null||v[0][1]===null?0:1,uc=v[ur][0]===null?0:1,bas=ur===0,ct=(r,k)=>[175+130*k,74+60*r],O=[240,104],
+   vers=(p,d)=>{const n=Math.hypot(O[0]-p[0],O[1]-p[1]);return[p[0]+(O[0]-p[0])*d/n,p[1]+(O[1]-p[1])*d/n]},
+   A1=ct(0,bas?1-uc:uc),A2=ct(1,bas?uc:1-uc),D=ct(1-ur,1-uc),U=ct(ur,uc),S=vers(A1,20),Q2=vers(A2,12),Q3=vers(D,12),F=vers(U,22),
+   s=Math.sign(A2[0]-240),e=(p,k)=>vers(p,-k),f=p=>p.map(x=>Math.round(x*10)/10).join(' '),G='#1e6e5c';
+  const boucle=bas?'C'+f(e(Q2,70))+' '+f([240+s*60,202])+' 240 202C'+f([240-s*60,202])+' '+f(e(Q3,70))+' '+f(Q3)
+                  :'C'+f(e(Q2,62))+' '+f([240+s*172,146])+' '+f([240+s*172,104])+'C'+f([240+s*172,62])+' '+f(e(Q3,62))+' '+f(Q3);
+  const yeux=bas?'<path d="M240 172V192" stroke="'+G+'" stroke-width="2.4"/><circle cx="230" cy="182" r="2.6" fill="'+G+'"/><circle cx="250" cy="182" r="2.6" fill="'+G+'"/>'
+                :'<path d="M'+(240+s*140)+' 104H'+(240+s*160)+'" stroke="'+G+'" stroke-width="2.4"/><circle cx="'+(240+s*150)+'" cy="94" r="2.6" fill="'+G+'"/><circle cx="'+(240+s*150)+'" cy="114" r="2.6" fill="'+G+'"/>';
+  const W=bas?400:430,H=bas?212:180,tx=(p,x)=>'<text x="'+p[0]+'" y="'+(p[1]+6)+'" class="lb" paint-order="stroke" stroke="#fff" stroke-width="5">'+c(x)+'</text>';
+  return '<svg class="fig" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Tableau à quatre cases : la part et le tout, avec le poisson qui donne le calcul">'
+  +'<defs><marker id="flp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="'+G+'"/></marker></defs>'
   +'<rect x="110" y="12" width="260" height="32" fill="#e8f0fa" stroke="#8b96a1"/><rect x="110" y="44" width="260" height="120" fill="#fff" stroke="#8b96a1"/><path d="M240 12V164M110 104H370" stroke="#8b96a1" fill="none"/>'
   +hd(175,h[0])+hd(305,h[1])
   +'<circle cx="30" cy="74" r="19" fill="#fff" stroke="#1c2126" stroke-width="1.5"/><path d="M30 74L30 55A19 19 0 0 1 48.4 78.9Z" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="79" class="s d">la part</text>'
   +'<circle cx="30" cy="134" r="19" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="139" class="s d">le tout</text>'
-  +'<text x="175" y="80" class="lb">'+c(p)+'</text><text x="305" y="80" class="lb">'+c(t)+'</text><text x="175" y="140" class="lb">'+c(N)+'</text><text x="305" y="140" class="lb">'+c(q)+'</text>'
-  +'<g transform="translate(240,104) rotate('+a+')" fill="none" stroke="#1e6e5c" stroke-width="2.2" stroke-linejoin="round"><ellipse rx="104" ry="25"/><path d="M104 0L124 -13L124 13Z"/><circle cx="-94" cy="-5" r="2.2" fill="#1e6e5c"/></g></svg>'}
+  +'<path d="M'+f(S)+'L'+f(Q2)+boucle+'L'+f(F)+'" fill="none" stroke="'+G+'" stroke-width="2.2" stroke-linecap="round" marker-end="url(#flp)"/>'
+  +'<circle cx="240" cy="104" r="11" fill="#fff" stroke="'+G+'" stroke-width="2"/><path d="M235 99L245 109M245 99L235 109" stroke="'+G+'" stroke-width="2.2" stroke-linecap="round"/>'+yeux
+  +tx(ct(0,0),v[0][0])+tx(ct(0,1),v[0][1])+tx(ct(1,0),v[1][0])+tx(ct(1,1),v[1][1])+'</svg>'}
 const tpc=(p,N,t)=>t4([[p,t],[N,100]],['Dans l\'exercice','%']);
-const POISSON=`<br>Le <b>poisson</b> entoure les deux nombres à <b>multiplier</b> ; on <b>divise</b> ensuite par le troisième.`;
+const POISSON=`<br>Le <b>poisson</b> donne le calcul. Il part d'un nombre, traverse le centre du tableau et rejoint le nombre en diagonale : on les <b>multiplie</b> (signe × au centre). Il fait ensuite une boucle jusqu'au troisième nombre : ses deux yeux et le petit trait forment le signe ÷, on <b>divise</b> par ce nombre. Il retraverse le centre et sa flèche arrive sur la case cherchée.`;
 /* égalité de fractions a/b = c/d rangée en tableau, avec les deux flèches des produits en croix */
 function tcx(a,b,c,d){const fl=(k,col)=>'<marker id="fl'+k+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="'+col+'"/></marker>';
   return '<svg class="fig" viewBox="0 0 400 124" width="400" height="124" role="img" aria-label="Tableau des produits en croix">'
@@ -108,10 +120,10 @@ CH.push({id:'proportionnalite',th:'C',t:'Proportionnalité et règle de trois',d
 CH.push({id:'pourcentages',th:'C',t:'Pourcentages',d:'Appliquer et calculer un pourcentage, augmentations et réductions, coefficient multiplicateur.',p:[
 {k:'Savoir-faire',t:'Appliquer un pourcentage',h:cadre('À retenir',`Prendre $t$ % d'une quantité, c'est la multiplier par $${fr('t',100)}$.`)
  +cadre('Tableau à quatre cases',`Un pourcentage est une situation de proportionnalité. On la range dans un tableau : une ligne pour <b>la part</b>, une ligne pour <b>le tout</b> ; une colonne pour les nombres de l'exercice, une colonne pour les pourcentages, où le tout vaut toujours 100.`+POISSON)
- +ex(`<p>35 % de 240 € : $${fr(35,100)} * 240 = 0,35 * 240 = 84$ €.</p>`+tpc(null,240,35)+`<p>Avec le tableau : $${fr('240 * 35',100)} = 84$ €.</p><p>Calcul mental : 10 % se trouve en divisant par 10 ; 50 % est la moitié ; 25 % est le quart.</p>`),
+ +ex(`<p>35 % de 240 € : $${fr(35,100)} * 240 = 0,35 * 240 = 84$ €.</p>`+tpc(null,240,35)+`<p>Avec le tableau : $${fr('35 * 240',100)} = 84$ €.</p><p>Calcul mental : 10 % se trouve en divisant par 10 ; 50 % est la moitié ; 25 % est le quart.</p>`),
  g(){const t=pick([5,8,12,15,20,24,30,35,40,45,60,65,70,75,85]),N=pick([40,60,80,120,150,200,250,360,480,500,640,900,1200,1500]),[ph,u]=pick([['Dans une entreprise de %N salariés, %t % travaillent à temps partiel. Combien de salariés cela représente-t-il ?','salariés'],['Un article coûte %N €. On verse un acompte de %t %. Quel est le montant de l\'acompte ?','€'],['Sur %N personnes interrogées, %t % sont satisfaites. Combien de personnes sont satisfaites ?','personnes']]),r=N*t/100;
   if(u!=='€'&&!Number.isInteger(r))return this.g();
-  return{q:ph.replace('%N',fx(N)).replace('%t',t),s:`$${fr(t,100)} * ${fx(N)} = ${fx(t/100)} * ${fx(N)} = ${fx(r)}$.<br><span class="rep">${u==='€'?eu(r):fx(r)} ${u}</span><br>Avec le tableau à quatre cases : $${fr(fx(N)+' * '+t,100)} = ${fx(r)}$.`,figs:tpc(null,N,t)}}},
+  return{q:ph.replace('%N',fx(N)).replace('%t',t),s:`$${fr(t,100)} * ${fx(N)} = ${fx(t/100)} * ${fx(N)} = ${fx(r)}$.<br><span class="rep">${u==='€'?eu(r):fx(r)} ${u}</span><br>Avec le tableau à quatre cases : $${fr(t+' * '+fx(N),100)} = ${fx(r)}$.`,figs:tpc(null,N,t)}}},
 {k:'Savoir-faire',t:'Calculer un pourcentage',h:cadre('À retenir',`Le pourcentage que représente une partie dans un tout est : $${fr('partie','tout')} * 100$.`)
  +cadre('Tableau à quatre cases',`On range la partie sur la ligne de <b>la part</b>, le tout sur la ligne du <b>tout</b>, en face de 100. Le pourcentage cherché est la case vide.`+POISSON)
  +ex(`<p>18 candidats reçus sur 24 : $${fr(18,24)} * 100 = 0,75 * 100 = 75$. Le taux de réussite est 75 %.</p>`+tpc(18,24,null)+`<p>Avec le tableau : $${fr('18 * 100',24)} = 75$.</p>`),
