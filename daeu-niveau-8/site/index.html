@@ -703,6 +703,7 @@ function axeD(a,u,n,k,pts,d){const X=i=>30+i*(440/n);let g=ln(18,40,482,40,'ax')
 const hms=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+' h ':'')+m+' min '+r+' s'};
 const hm=(h,m)=>h+' h '+(m<10?'0':'')+m+' min';
 const dec=(x,d)=>rnd(x,d==null?3:d);
+const MOTF={2:['demi','demis'],3:['tiers','tiers'],4:['quart','quarts'],5:['cinquième','cinquièmes'],7:['septième','septièmes'],10:['dixième','dixièmes']},enMots=(q,r,b)=>`« ${q} entier${q>1?'s':''} plus ${r} ${MOTF[b][r>1?1:0]} »`;
 
 CH.push({id:'p-operations',th:'P',t:'Les quatre opérations',d:'Additionner, soustraire, multiplier des nombres entiers et décimaux ; division euclidienne et division décimale.',p:[
 {k:'Savoir-faire',t:'Additionner et soustraire des nombres décimaux',h:cadre('Méthode',`On écrit les nombres avec le <b>même nombre de chiffres après la virgule</b> (on complète avec des zéros), puis on calcule en alignant les virgules : unités sous unités, dixièmes sous dixièmes.`)
@@ -766,9 +767,9 @@ CH.push({id:'p-fractions',th:'P',t:'Premiers calculs avec les fractions',d:'Ajou
  g(){const b=pick([2,3,4,5,7,9]),n=R(2,9);let a;do a=R(1,b+3);while(gcd(a,b)>1||a===b);const o=R(0,1);
   return{q:`Écrivez sous la forme d'une seule fraction, simplifiée si possible : $${o?n+' * '+fr(a,b):fr(a,b)+' * '+n}$`,s:`On multiplie le numérateur par ${n} : $${fr(n+' * '+a,b)} = ${fr(n*a,b)}$${gcd(n*a,b)>1?` ; on simplifie par ${gcd(n*a,b)}`:''}.<br><span class="rep">$${frs(n*a,b)}$</span>`}}},
 {k:'Savoir-faire',t:'Décomposer une fraction : un entier et une fraction plus petite que 1',h:cadre('Méthode',`On cherche combien de fois le dénominateur est contenu dans le numérateur (division euclidienne) : le <b>quotient</b> donne le nombre entier, le <b>reste</b> donne le numérateur de la fraction.`)
- +ex(`<p>$${fr(23,10)} = ${fr(20,10)} + ${fr(3,10)} = 2 + ${fr(3,10)} = 2,3$ &nbsp;&nbsp; $${fr(9,4)} = 2 + ${fr(1,4)} = 2 + 0,25 = 2,25$</p>`),
+ +ex(`<p>$${fr(5,3)} = ${fr(3,3)} + ${fr(2,3)} = 1 + ${fr(2,3)}$ : on lit ${enMots(1,2,3)}.<br>$${fr(17,7)} = ${fr(14,7)} + ${fr(3,7)} = 2 + ${fr(3,7)}$ : ${enMots(2,3,7)}.<br>$${fr(23,10)} = ${fr(20,10)} + ${fr(3,10)} = 2 + ${fr(3,10)} = 2,3$ : ${enMots(2,3,10)}.</p><p>On garde toujours le signe $+$ entre le nombre entier et la fraction.</p>`),
  g(){const b=pick([2,4,5,10]),q=R(1,4);let r;do r=R(1,b-1);while(b===4&&r===2);const a=q*b+r;
-  return{q:`Écrivez $${fr(a,b)}$ comme la somme d'un nombre entier et d'une fraction inférieure à 1, puis donnez son écriture décimale.`,s:`$${a} = ${b} * ${q} + ${r}$, donc $${fr(a,b)} = ${fr(b*q,b)} + ${fr(r,b)} = ${q} + ${fr(r,b)}$.<br>$${fr(r,b)} = ${fx(r/b)}$.<br><span class="rep">$${fr(a,b)} = ${q} + ${fr(r,b)} = ${fx(a/b)}$</span>`}}}
+  return{q:`Écrivez $${fr(a,b)}$ comme la somme d'un nombre entier et d'une fraction inférieure à 1, puis donnez son écriture décimale.`,s:`$${a} = ${b} * ${q} + ${r}$, donc $${fr(a,b)} = ${fr(b*q,b)} + ${fr(r,b)} = ${q} + ${fr(r,b)}$.<br>$${fr(r,b)} = ${fx(r/b)}$.<br><span class="rep">$${fr(a,b)} = ${q} + ${fr(r,b)} = ${fx(a/b)}$</span><br>On lit : ${enMots(q,r,b)}.`}}}
 ]});
 
 CH.push({id:'p-axe',th:'P',t:'Repérer un nombre sur un axe gradué',d:'Lire l\'abscisse d\'un point sur un axe gradué, avec des nombres entiers ou décimaux.',p:[
@@ -785,10 +786,10 @@ CH.push({id:'p-ecritures',th:'P',t:'Nombre décimal, fraction, pourcentage',d:'P
  g(){const D=pick([10,100,100,1000]),n=R(1,D===10?99:D===100?250:999)*(R(0,5)?1:-1),x=n/D,f=R(1,3),E=x=>fx(x,3),F=`${n<0?'-':''}${fr(Math.abs(n),D)}`,Pc=`${E(dec(x*100))}$ %`;
   const dn=f===1?`l'écriture décimale $${E(x)}$`:f===2?`la fraction $${F}$`:`le pourcentage $${Pc}`;
   return{q:`On donne ${dn}. Écrivez ce nombre sous les deux autres formes (écriture décimale, fraction décimale, pourcentage).`,s:`${f===2?`Diviser par ${fx(D)}, c'est reculer chaque chiffre de ${String(D).length-1} rang${D>10?'s':''}.`:f===1?`On compte les chiffres après la virgule : le dénominateur est ${fx(D)}.`:`« Pour cent » : on divise par 100 pour revenir à l'écriture décimale.`}<br>Pourcentage $=$ écriture décimale $* 100$.<br><span class="rep">$${E(x)} = ${F} = ${Pc}</span>`}}},
-{k:'Savoir-faire',t:'Calculer avec des fractions décimales',h:cadre('Méthode',`On écrit le nombre entier avec le même dénominateur que les fractions, on calcule, puis on donne les trois écritures du résultat.`)
- +ex(`<p>$3 - ${fr(5,10)} - ${fr(2,10)} = ${fr(30,10)} - ${fr(5,10)} - ${fr(2,10)} = ${fr(23,10)} = 2,3 = 230$ %.</p>`),
- g(){const D=pick([10,100,1000]),n=R(2,6),a=R(2,D===10?9:49),b=R(1,D===10?8:9),s1=-1,s2=pick([-1,1]),N=n*D+s1*a+s2*b,x=N/D;
-  return{q:`Calculez $${n} - ${fr(a,D)} ${s2<0?'-':'+'} ${fr(b,D)}$. Donnez le résultat sous la forme d'une fraction décimale, d'une écriture décimale et d'un pourcentage.`,s:`${n} unités, c'est $${fr(fx(n*D),fx(D))}$.<br>$${fr(fx(n*D),fx(D))} - ${fr(a,fx(D))} ${s2<0?'-':'+'} ${fr(b,fx(D))} = ${fr(fx(n*D)+' - '+a+(s2<0?' - ':' + ')+b,fx(D))} = ${fr(fx(N),fx(D))}$<br><span class="rep">$${fr(fx(N),fx(D))} = ${fx(x,3)} = ${fx(dec(x*100))}$ %</span>`}}}
+{k:'Savoir-faire',t:'Calculer avec des fractions décimales',h:cadre('Méthode',`On écrit <b>tout</b> avec le même dénominateur, le plus grand (le nombre entier, et les fractions qui n'ont pas ce dénominateur), on calcule, puis on donne les trois écritures du résultat.<br>Rappel : $${fr(1,10)} = ${fr(10,100)} = ${fr(100,'1 000')}$.`)
+ +duo(`<p>$3 - ${fr(5,10)} - ${fr(2,10)} = ${fr(30,10)} - ${fr(5,10)} - ${fr(2,10)}$<br>$= ${fr(23,10)} = 2,3 = 230$ %</p>`,`<p>$4 - ${fr(3,10)} - ${fr(6,100)} = ${fr(400,100)} - ${fr(30,100)} - ${fr(6,100)}$<br>$= ${fr(364,100)} = 3,64 = 364$ %</p>`,'Même dénominateur','Dixièmes puis centièmes'),
+ g(){const mix=R(0,1),D=mix?pick([100,1000]):pick([10,100,1000]),D1=mix?D/10:D,n=R(2,6),a=R(2,mix||D===10?9:49),b=R(1,D===10?8:9),s2=pick([-1,1]),k=D/D1,N=n*D-a*k+s2*b,x=N/D,o=s2<0?'-':'+';
+  return{q:`Calculez $${n} - ${fr(a,fx(D1))} ${o} ${fr(b,fx(D))}$. Donnez le résultat sous la forme d'une fraction décimale, d'une écriture décimale et d'un pourcentage.`,s:`${mix?`Le plus grand dénominateur est ${fx(D)} : $${fr(a,fx(D1))} = ${fr(a*k,fx(D))}$. `:''}${n} unités, c'est $${fr(fx(n*D),fx(D))}$.<br>$${fr(fx(n*D),fx(D))} - ${fr(a*k,fx(D))} ${o} ${fr(b,fx(D))} = ${fr(fx(n*D)+' - '+a*k+' '+o+' '+b,fx(D))} = ${fr(fx(N),fx(D))}$<br><span class="rep">$${fr(fx(N),fx(D))} = ${fx(x,3)} = ${fx(dec(x*100))}$ %</span>`}}}
 ]});
 
 CH.push({id:'p-problemes',th:'P',t:'Résoudre un problème',d:'Choisir la bonne opération, convertir les unités, rédiger une phrase réponse.',p:[

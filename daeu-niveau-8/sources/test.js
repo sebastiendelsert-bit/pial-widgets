@@ -2,7 +2,7 @@ const fs=require('fs');const files=fs.readdirSync('.').filter(f=>/^th[1-8]\.js$/
 const src=fs.readFileSync('lib.js','utf8')+'\nconst CH=[];\n'+files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\nmodule.exports={CH,T};';
 const m={exports:{}};new Function('module',src)(m);const{CH,T}=m.exports;
 const N=+process.argv[2]||300;let bad=0,nb=0;const seen={};
-const BAN=/passer (de l'autre|dans|à droite|à gauche)|de l'autre côté|change de membre|sixième|cinquième|classe de|collège|lycée|brevet/i,NIV=/\b(6e|5e|4e|3e|2de)\b/;
+const BAN=/passer (de l'autre|dans|à droite|à gauche)|de l'autre côté|change de membre|(en|de|la|une) (sixième|cinquième)|classe de|collège|lycée|brevet/i,NIV=/\b(6e|5e|4e|3e|2de)\b/;
 function rep(w,msg){const k=w+msg.split('::')[0];if(seen[k])return;seen[k]=1;bad++;console.log('!!',w,'=>',msg)}
 function chk(raw,where){if(typeof raw!=='string'){rep(where,'non-string '+raw);return}
   const h=T(raw.replace(/<svg[\s\S]*?<\/svg>/g,''));const txt=h.replace(/<[^>]+>/g,' ');
