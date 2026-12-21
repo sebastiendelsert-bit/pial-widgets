@@ -470,6 +470,7 @@ const REGLE=cadre('Règle',`On ne modifie pas une égalité :<br>• en <b>ajout
 /* double distributivité : le match, tableau à double entrée avec les signes */
 const sgt=(k,v)=>'$'+(k<0?'- ':'+ ')+(v?tx(Math.abs(k),v):fx(Math.abs(k)))+'$';
 const match=(a,b,c,d)=>tab([['$*$',sgt(c,'x'),sgt(d)],[sgt(a,'x'),sgt(a*c,'x^2'),sgt(a*d,'x')],[sgt(b),sgt(b*c,'x'),sgt(b*d)]],'h1');
+const match1=(k,a,b)=>tab([['$*$',sgt(a,'x'),sgt(b)],[sgt(k),sgt(k*a,'x'),sgt(k*b)]],'h1');
 CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, factoriser une expression ; identités remarquables.',p:[
 {k:'Savoir-faire',t:'Réduire une expression',h:cadre('À retenir',`Réduire une expression, c'est regrouper les termes <b>de même nature</b> : les termes en $x$ ensemble, les nombres ensemble, les termes en $x^2$ ensemble. On ne peut pas ajouter $3x$ et 5.`)
  +cadre('Des choux et des fleurs',`Des choux plus des fleurs, ça ne fait pas des choux-fleurs : 3 choux $+$ 5 fleurs restent 3 choux et 5 fleurs. De même, $3x + 5$ ne se réduit pas.<br>En revanche, 3 choux $+$ 2 choux font 5 choux : $3x + 2x = 5x$.`)
@@ -477,9 +478,13 @@ CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, fac
  g(){const a=nz(-9,9),b=nz(-12,12),c=nz(-9,9),d=nz(-12,12);
   return{q:`Réduisez : $A = ${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}$.`,s:calc('A',[`${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}`,`${tx(a)} ${stx(c)} ${sg(b)} ${sg(d)}`,aff(a+c,b+d)])+`<span class="rep">$A = ${aff(a+c,b+d)}$</span>`}}},
 {k:'Savoir-faire',t:'Développer avec la distributivité simple',h:cadre('Propriété',`$k(a + b) = ka + kb$ et $k(a - b) = ka - kb$.<br>Développer, c'est transformer un <b>produit</b> en <b>somme</b>.`)
+ +cadre('Le match',`La première équipe n'a qu'<b>un seul joueur</b>, $k$. Dans la deuxième équipe, on a $a$ et $b$. Le joueur $k$ joue contre $a$, puis contre $b$ : 2 matchs, donc 2 produits.`
+  +tab([['$*$','$a$','$b$'],['$k$','$k * a$','$k * b$']],'h1')
+  +`Ensuite, chaque joueur entre sur le terrain <b>avec son signe</b>. À chaque intersection, on écrit le produit en appliquant la règle des signes. Pour $-3(2x - 5)$ :`
+  +match1(-3,2,-5)+`On additionne les deux cases : $-6x + 15$.`)
  +ex(calc('B',['-3(2x - 5)','-3 * 2x - 3 * (-5)','-6x + 15'])),
  g(){const k=pick([-9,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8]),a=nz(-9,9),b=nz(-9,9);
-  return{q:`Développez : $B = ${fx(k)}(${aff(a,b)})$.`,s:calc('B',[`${fx(k)}(${aff(a,b)})`,`${fx(k)} * ${a<0?'('+tx(a)+')':tx(a)} ${k<0?'-':'+'} ${Math.abs(k)} * ${P(b)}`,aff(k*a,k*b)])+`<span class="rep">$B = ${aff(k*a,k*b)}$</span>`}}},
+  return{q:`Développez : $B = ${fx(k)}(${aff(a,b)})$.`,s:calc('B',[`${fx(k)}(${aff(a,b)})`,`${fx(k)} * ${a<0?'('+tx(a)+')':tx(a)} ${k<0?'-':'+'} ${Math.abs(k)} * ${P(b)}`,aff(k*a,k*b)])+`<span class="rep">$B = ${aff(k*a,k*b)}$</span><br>Le match, avec les signes :`+match1(k,a,b)}}},
 {k:'Savoir-faire',t:'Développer avec la double distributivité',h:cadre('Propriété',`$(a + b)(c + d) = ac + ad + bc + bd$.<br>Chaque terme de la première parenthèse multiplie chaque terme de la seconde : 4 produits, puis on réduit.`)
  +cadre('Le match',`Chaque parenthèse est une équipe. Dans la première équipe, on a $a$ et $b$ ; dans la deuxième, $c$ et $d$. Chaque joueur de la première équipe rencontre chaque joueur de la deuxième : $a$ joue contre $c$, $a$ joue contre $d$, $b$ joue contre $c$, $b$ joue contre $d$. Cela fait 4 matchs, donc 4 produits.`
   +tab([['$*$','$c$','$d$'],['$a$','$a * c$','$a * d$'],['$b$','$b * c$','$b * d$']],'h1')
