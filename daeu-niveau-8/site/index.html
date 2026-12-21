@@ -266,16 +266,29 @@ CH.push({id:'proportionnalite',th:'C',t:'Proportionnalité et règle de trois',d
   const d=R(2,24)/2,r=d*e;return{q:`Une distance réelle de ${big?fx(r/100000,3)+' km':fx(r/100)+' m'} est représentée sur un plan à l'échelle $${ech}$. Quelle longueur mesure-t-on sur le plan, en cm ?`,s:`On convertit la distance réelle en cm : ${big?fx(r/100000,3)+' km':fx(r/100)+' m'} $= ${fx(r)}$ cm.<br>Sur le plan : $${fx(r)} : ${fx(e)} = ${fx(d)}$.<br><span class="rep">${fx(d)} cm</span>`}}}
 ]});
 
+/* tableau à quatre cases des pourcentages : ligne « la part » (portion de pizza), ligne « le tout » (pizza entière),
+   colonne de l'exercice, colonne % ; le poisson entoure les deux nombres à multiplier. Une des valeurs p, N, t vaut null : c'est l'inconnue. */
+function tpc(p,N,t){const c=v=>v===null?'<tspan fill="#c0392b" font-weight="700">?</tspan>':fx(v),anti=p===null,a=anti?-24.8:24.8;
+  return '<svg class="fig" viewBox="0 0 400 180" width="400" height="180" role="img" aria-label="Tableau à quatre cases : la part et le tout, dans l\'exercice et en pourcentage">'
+  +'<rect x="110" y="12" width="260" height="32" fill="#e8f0fa" stroke="#8b96a1"/><rect x="110" y="44" width="260" height="120" fill="#fff" stroke="#8b96a1"/><path d="M240 12V164M110 104H370" stroke="#8b96a1" fill="none"/>'
+  +'<text x="175" y="33" class="s">Dans l\'exercice</text><text x="305" y="34" class="lb" font-weight="700">%</text>'
+  +'<circle cx="30" cy="74" r="19" fill="#fff" stroke="#1c2126" stroke-width="1.5"/><path d="M30 74L30 55A19 19 0 0 1 48.4 78.9Z" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="79" class="s d">la part</text>'
+  +'<circle cx="30" cy="134" r="19" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="139" class="s d">le tout</text>'
+  +'<text x="175" y="80" class="lb">'+c(p)+'</text><text x="305" y="80" class="lb">'+c(t)+'</text><text x="175" y="140" class="lb">'+c(N)+'</text><text x="305" y="140" class="lb">100</text>'
+  +'<g transform="translate(240,104) rotate('+a+')" fill="none" stroke="#1e6e5c" stroke-width="2.2" stroke-linejoin="round"><ellipse rx="98" ry="25"/><path d="M98 0L118 -13L118 13Z"/><circle cx="-84" cy="-6" r="2.2" fill="#1e6e5c"/></g></svg>'}
+const POISSON=`<br>Le <b>poisson</b> entoure les deux nombres à <b>multiplier</b> ; on <b>divise</b> ensuite par le troisième.`;
 CH.push({id:'pourcentages',th:'C',t:'Pourcentages',d:'Appliquer et calculer un pourcentage, augmentations et réductions, coefficient multiplicateur.',p:[
 {k:'Savoir-faire',t:'Appliquer un pourcentage',h:cadre('À retenir',`Prendre $t$ % d'une quantité, c'est la multiplier par $${fr('t',100)}$.`)
- +ex(`<p>35 % de 240 € : $${fr(35,100)} * 240 = 0,35 * 240 = 84$ €.</p><p>Calcul mental : 10 % se trouve en divisant par 10 ; 50 % est la moitié ; 25 % est le quart.</p>`),
+ +cadre('Tableau à quatre cases',`Un pourcentage est une situation de proportionnalité. On la range dans un tableau : une ligne pour <b>la part</b>, une ligne pour <b>le tout</b> ; une colonne pour les nombres de l'exercice, une colonne pour les pourcentages, où le tout vaut toujours 100.`+POISSON)
+ +ex(`<p>35 % de 240 € : $${fr(35,100)} * 240 = 0,35 * 240 = 84$ €.</p>`+tpc(null,240,35)+`<p>Avec le tableau : $${fr('240 * 35',100)} = 84$ €.</p><p>Calcul mental : 10 % se trouve en divisant par 10 ; 50 % est la moitié ; 25 % est le quart.</p>`),
  g(){const t=pick([5,8,12,15,20,24,30,35,40,45,60,65,70,75,85]),N=pick([40,60,80,120,150,200,250,360,480,500,640,900,1200,1500]),[ph,u]=pick([['Dans une entreprise de %N salariés, %t % travaillent à temps partiel. Combien de salariés cela représente-t-il ?','salariés'],['Un article coûte %N €. On verse un acompte de %t %. Quel est le montant de l\'acompte ?','€'],['Sur %N personnes interrogées, %t % sont satisfaites. Combien de personnes sont satisfaites ?','personnes']]),r=N*t/100;
   if(u!=='€'&&!Number.isInteger(r))return this.g();
-  return{q:ph.replace('%N',fx(N)).replace('%t',t),s:`$${fr(t,100)} * ${fx(N)} = ${fx(t/100)} * ${fx(N)} = ${fx(r)}$.<br><span class="rep">${u==='€'?eu(r):fx(r)} ${u}</span>`}}},
+  return{q:ph.replace('%N',fx(N)).replace('%t',t),s:`$${fr(t,100)} * ${fx(N)} = ${fx(t/100)} * ${fx(N)} = ${fx(r)}$.<br><span class="rep">${u==='€'?eu(r):fx(r)} ${u}</span><br>Avec le tableau à quatre cases : $${fr(fx(N)+' * '+t,100)} = ${fx(r)}$.`,figs:tpc(null,N,t)}}},
 {k:'Savoir-faire',t:'Calculer un pourcentage',h:cadre('À retenir',`Le pourcentage que représente une partie dans un tout est : $${fr('partie','tout')} * 100$.`)
- +ex(`<p>18 candidats reçus sur 24 : $${fr(18,24)} * 100 = 0,75 * 100 = 75$. Le taux de réussite est 75 %.</p>`),
+ +cadre('Tableau à quatre cases',`On range la partie sur la ligne de <b>la part</b>, le tout sur la ligne du <b>tout</b>, en face de 100. Le pourcentage cherché est la case vide.`+POISSON)
+ +ex(`<p>18 candidats reçus sur 24 : $${fr(18,24)} * 100 = 0,75 * 100 = 75$. Le taux de réussite est 75 %.</p>`+tpc(18,24,null)+`<p>Avec le tableau : $${fr('18 * 100',24)} = 75$.</p>`),
  g(){const N=pick([25,40,50,60,80,120,125,160,200,250,400,650]);let p;do p=R(Math.ceil(N*.1),Math.floor(N*.9));while(!Number.isInteger(p/N*1000));const[ph,ph2]=pick([['Dans un groupe de %N stagiaires, %p ont validé leur module.','de stagiaires ont validé leur module'],['Sur %N pièces fabriquées, %p sont conformes.','des pièces sont conformes'],['Sur %N électeurs inscrits, %p ont voté.','des inscrits ont voté']]);
-  return{q:ph.replace('%N',N).replace('%p',p)+' Quel pourcentage cela représente-t-il ?',s:`$${fr(p,N)} * 100 = ${fx(p/N,3)} * 100 = ${fx(p/N*100,1)}$.<br><span class="rep">${fx(p/N*100,1)} % ${ph2}.</span>`}}},
+  return{q:ph.replace('%N',N).replace('%p',p)+' Quel pourcentage cela représente-t-il ?',s:`$${fr(p,N)} * 100 = ${fx(p/N,3)} * 100 = ${fx(p/N*100,1)}$.<br><span class="rep">${fx(p/N*100,1)} % ${ph2}.</span><br>Avec le tableau à quatre cases : $${fr(p+' * 100',N)} = ${fx(p/N*100,1)}$.`,figs:tpc(p,N,null)}}},
 {k:'Propriété',t:'Augmenter ou diminuer d\'un pourcentage',h:cadre('Coefficient multiplicateur',`• Augmenter une valeur de $t$ %, c'est la multiplier par $1 + ${fr('t',100)}$.<br>• Diminuer une valeur de $t$ %, c'est la multiplier par $1 - ${fr('t',100)}$.`)
  +ex(`<p>Un loyer de 520 € augmente de 3 % : $520 * 1,03 = 535,60$ €.<br>Un article à 80 € est soldé à −30 % : $80 * 0,70 = 56$ €.</p>`),
  g(){const h=R(0,1),t=h?pick([2,3,4,5,8,10,12,15,20,25]):pick([5,10,15,20,25,30,40,50,60]),N=pick([45,60,80,120,150,240,320,450,600,850,1200]),cm=rnd(h?1+t/100:1-t/100,4);
