@@ -6,6 +6,9 @@ const opx=(c,v='x')=>c>0?`On soustrait $${tx(c,v)}$ aux deux membres`:`On ajoute
 /* fin de résolution de kx = r */
 const finx=(k,r,v='x')=>k===1?'':(k===-1?`On multiplie les deux membres par $-1$ : `:`On divise les deux membres par $${fx(k)}$ : `)+`$${v} = ${frs(r,k)}$<br>`;
 const REGLE=cadre('Règle',`On ne modifie pas une égalité :<br>• en <b>ajoutant ou en soustrayant un même nombre</b> à ses deux membres ;<br>• en <b>multipliant ou en divisant ses deux membres par un même nombre non nul</b>.`);
+/* double distributivité : le match, tableau à double entrée avec les signes */
+const sgt=(k,v)=>'$'+(k<0?'- ':'+ ')+(v?tx(Math.abs(k),v):fx(Math.abs(k)))+'$';
+const match=(a,b,c,d)=>tab([['$*$',sgt(c,'x'),sgt(d)],[sgt(a,'x'),sgt(a*c,'x^2'),sgt(a*d,'x')],[sgt(b),sgt(b*c,'x'),sgt(b*d)]],'h1');
 CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, factoriser une expression ; identités remarquables.',p:[
 {k:'Savoir-faire',t:'Réduire une expression',h:cadre('À retenir',`Réduire une expression, c'est regrouper les termes <b>de même nature</b> : les termes en $x$ ensemble, les nombres ensemble, les termes en $x^2$ ensemble. On ne peut pas ajouter $3x$ et 5.`)
  +cadre('Des choux et des fleurs',`Des choux plus des fleurs, ça ne fait pas des choux-fleurs : 3 choux $+$ 5 fleurs restent 3 choux et 5 fleurs. De même, $3x + 5$ ne se réduit pas.<br>En revanche, 3 choux $+$ 2 choux font 5 choux : $3x + 2x = 5x$.`)
@@ -17,9 +20,13 @@ CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, fac
  g(){const k=pick([-9,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8]),a=nz(-9,9),b=nz(-9,9);
   return{q:`Développez : $B = ${fx(k)}(${aff(a,b)})$.`,s:calc('B',[`${fx(k)}(${aff(a,b)})`,`${fx(k)} * ${a<0?'('+tx(a)+')':tx(a)} ${k<0?'-':'+'} ${Math.abs(k)} * ${P(b)}`,aff(k*a,k*b)])+`<span class="rep">$B = ${aff(k*a,k*b)}$</span>`}}},
 {k:'Savoir-faire',t:'Développer avec la double distributivité',h:cadre('Propriété',`$(a + b)(c + d) = ac + ad + bc + bd$.<br>Chaque terme de la première parenthèse multiplie chaque terme de la seconde : 4 produits, puis on réduit.`)
+ +cadre('Le match',`Chaque parenthèse est une équipe. Dans la première équipe, on a $a$ et $b$ ; dans la deuxième, $c$ et $d$. Chaque joueur de la première équipe rencontre chaque joueur de la deuxième : $a$ joue contre $c$, $a$ joue contre $d$, $b$ joue contre $c$, $b$ joue contre $d$. Cela fait 4 matchs, donc 4 produits.`
+  +tab([['$*$','$c$','$d$'],['$a$','$a * c$','$a * d$'],['$b$','$b * c$','$b * d$']],'h1')
+  +`Ensuite, chaque joueur entre sur le terrain <b>avec son signe</b>. À chaque intersection d'une ligne et d'une colonne, on écrit le produit en appliquant la règle des signes. Pour $(2x + 3)(x - 4)$ :`
+  +match(2,3,1,-4)+`On additionne les quatre cases : $2x^2 - 8x + 3x - 12 = 2x^2 - 5x - 12$.`)
  +ex(calc('C',['(2x + 3)(x - 4)','2x * x + 2x * (-4) + 3 * x + 3 * (-4)','2x^2 - 8x + 3x - 12','2x^2 - 5x - 12'])),
  g(){const a=R(1,5),b=nz(-9,9),c=R(1,4),d=nz(-9,9);
-  return{q:`Développez et réduisez : $C = (${aff(a,b)})(${aff(c,d)})$.`,s:calc('C',[`(${aff(a,b)})(${aff(c,d)})`,`${tx(a)} * ${tx(c)} + ${tx(a)} * ${P(d)} ${sg(b)} * ${tx(c)} ${sg(b)} * ${P(d)}`,`${tx(a*c,'x^2')} ${stx(a*d)} ${stx(b*c)} ${sg(b*d)}`,tri(a*c,a*d+b*c,b*d)])+`<span class="rep">$C = ${tri(a*c,a*d+b*c,b*d)}$</span>`}}},
+  return{q:`Développez et réduisez : $C = (${aff(a,b)})(${aff(c,d)})$.`,s:calc('C',[`(${aff(a,b)})(${aff(c,d)})`,`${tx(a)} * ${tx(c)} + ${tx(a)} * ${P(d)} ${sg(b)} * ${tx(c)} ${sg(b)} * ${P(d)}`,`${tx(a*c,'x^2')} ${stx(a*d)} ${stx(b*c)} ${sg(b*d)}`,tri(a*c,a*d+b*c,b*d)])+`<span class="rep">$C = ${tri(a*c,a*d+b*c,b*d)}$</span><br>Le match, avec les signes :`+match(a,b,c,d)}}},
 {k:'Savoir-faire',t:'Factoriser avec un facteur commun',h:cadre('Propriété',`$ka + kb = k(a + b)$.<br>Factoriser, c'est transformer une <b>somme</b> en <b>produit</b>. On repère le facteur commun à tous les termes. On contrôle en redéveloppant.`)
  +cadre('Méthode',`1. Dans chaque terme, on écrit le facteur commun suivi du signe $*$ et on l'<b>entoure</b>.<br>2. Le facteur entouré s'écrit une seule fois, devant des parenthèses.<br>3. Dans les parenthèses, on recopie ce qui n'était pas entouré.`)
  +ex(calc('A',['12x + 18','⦅6 *⦆ ⟪2x⟫ + ⦅6 *⦆ ⟪3⟫','⦅6 *⦆ ⟮⟪2x + 3⟫⟯'])+calc('B',['5x^2 - 3x','⦅x *⦆ ⟪5x⟫ - ⦅x *⦆ ⟪3⟫','⦅x *⦆ ⟮⟪5x - 3⟫⟯'])+`On écrit ensuite $A = 6(2x + 3)$ et $B = x(5x - 3)$.`),
