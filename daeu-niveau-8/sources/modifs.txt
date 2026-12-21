@@ -1,4 +1,11 @@
 # séquences modifiées en dernier (thème/numéro), la plus récente en premier : la version de relecture s'ouvre dessus
+p-nombres/3
+p-nombres/2
+p-operations/3
+litteral/5
+thales/4
+thales/5
+thales/3
 fractions/3
 fractions/1
 p-fractions/4
@@ -11,5 +18,3 @@ puissances10/1
 donnees/2
 thales/1
 fractions/4
-litteral/5
-resolution/1

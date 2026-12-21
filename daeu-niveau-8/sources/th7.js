@@ -23,10 +23,10 @@ CH.find(c=>c.id==='proportionnalite').p.push(
 /* --- Calcul littéral : facteur commun x ou parenthèse --- */
 apres('litteral','Factoriser avec un facteur commun',
 {k:'Savoir-faire',t:'Factoriser : le facteur commun est $x$ ou une parenthèse',h:cadre('À retenir',`Le facteur commun n'est pas toujours un nombre : ce peut être une lettre, ou une <b>parenthèse entière</b>. On l'entoure dans chaque terme, puis on l'écrit devant une parenthèse qui contient ce qui reste.`)
- +duo(`<p>$3x^2 + 12x = ⦅3x⦆ * x + ⦅3x⦆ * 4$<br>$= ⦅3x⦆ ⟮⟪x + 4⟫⟯$</p>`,`<p>$⦅(x + 2)⦆ * (3x - 1) + 5 * ⦅(x + 2)⦆$<br>$= ⦅(x + 2)⦆ ⟮⟪3x - 1 + 5⟫⟯$<br>$= (x + 2)(3x + 4)$</p>`,'Le facteur commun contient $x$','Le facteur commun est une parenthèse'),
+ +duo(`<p>$3x^2 + 12x = ⦅3x⦆ * x + ⦅3x⦆ * 4$<br>$= ⦅3x⦆ ⟮⟪x + 4⟫⟯$</p>`,`<p>$⦅(x + 2)⦆ * (3x - 1) + 5 * ⦅(x + 2)⦆$<br>$= ⦅(x + 2)⦆ ⟮⟪(3x - 1) + 5⟫⟯$<br>$= (x + 2)(3x - 1 + 5)$<br>$= (x + 2)(3x + 4)$</p>`,'Le facteur commun contient $x$','Le facteur commun est une parenthèse'),
  g(){const k=R(2,7),b=R(2,9),a=nz(-7,7),m=R(2,5);let c,j;do{c=nz(-6,6);j=R(2,7)}while(c+j===0);const pa='('+aff(1,a)+')';
   return{q:`Factorisez :<br>a) $${k}x^2 + ${k*b}x$<br>b) $${pa}(${aff(m,c)}) + ${j}${pa}$`,
-   s:duo(`$${k}x^2 + ${k*b}x = ⦅${k}x⦆ * x + ⦅${k}x⦆ * ${b}$<br><span class="rep">$${k}x(x + ${b})$</span>`,`$⦅${pa}⦆ * (${aff(m,c)}) + ${j} * ⦅${pa}⦆ = ⦅${pa}⦆ ⟮⟪${aff(m,c)} + ${j}⟫⟯$<br><span class="rep">$${pa}(${aff(m,c+j)})$</span>`,'a) Le facteur commun contient $x$','b) Le facteur commun est une parenthèse')}}});
+   s:duo(`$${k}x^2 + ${k*b}x$<br>$= ⦅${k}x⦆ * x + ⦅${k}x⦆ * ${b}$<br>$= ⦅${k}x⦆ ⟮⟪x + ${b}⟫⟯$<br><span class="rep">$${k}x(x + ${b})$</span>`,`$⦅${pa}⦆ * (${aff(m,c)}) + ${j} * ⦅${pa}⦆$<br>$= ⦅${pa}⦆ ⟮⟪(${aff(m,c)}) + ${j}⟫⟯$<br>$= ${pa}(${aff(m,c)} + ${j})$<br><span class="rep">$${pa}(${aff(m,c+j)})$</span>`,'a) Le facteur commun contient $x$','b) Le facteur commun est une parenthèse')}}});
 
 /* --- Tableaux et graphiques : coordonnées d'un point --- */
 apres('donnees','Compléter un tableau à double entrée',
