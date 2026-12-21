@@ -536,9 +536,9 @@ CH.push({id:'equations',th:'C',t:'Mettre un problème en équation',d:'Traduire 
  +duo(ex(`<p>$3x + 7 = 19$ et $x = 4$.</p><p>Membre de gauche : $3 * 4 + 7 = 19$.<br>Membre de droite : 19.</p><p>Les deux membres sont égaux : 4 est solution.</p>`),
   ex(`<p>$3x + 7 = 19$ et $x = 5$.</p><p>Membre de gauche : $3 * 5 + 7 = 22$.<br>Membre de droite : 19.</p><p>$22 != 19$ : 5 n'est pas solution.</p>`),'Le nombre convient','Le nombre ne convient pas'),
  g(){let a,b,c,d,x0;do{a=R(2,9);c=R(1,8);x0=nz(-6,9);b=nz(-12,12);d=(a-c)*x0+b}while(a===c||d===0||Math.abs(d)>40);let x1;do x1=x0+pick([-3,-2,-1,1,2,3]);while(x1===0);
-  const un=v=>{const g=a*v+b,dr=c*v+d;return`Membre de gauche : $${a} * ${P(v)} ${sg(b)} = ${fx(g)}$.<br>Membre de droite : $${c} * ${P(v)} ${sg(d)} = ${fx(dr)}$.<br><span class="rep">${g===dr?`Les deux membres sont égaux : ${fx(v)} est solution.`:`$${fx(g)} != ${fx(dr)}$ : ${fx(v)} n'est pas solution.`}</span>`};
+  const un=v=>{const g=a*v+b,dr=c*v+d;return`Membre de gauche : $${a} * ${P(v)} ${sg(b)} = ${fx(g)}$.<br>Membre de droite : $${c} * ${P(v)} ${sg(d)} = ${fx(dr)}$.<br><span class="rep">${g===dr?`Les deux membres sont égaux : $${fx(v)}$ est solution.`:`$${fx(g)} != ${fx(dr)}$ : $${fx(v)}$ n'est pas solution.`}</span>`};
   const inv=R(0,1),v1=inv?x1:x0,v2=inv?x0:x1;
-  return{q:`On considère l'équation $${aff(a,b)} = ${aff(c,d)}$. Les nombres ${fx(v1)} et ${fx(v2)} sont-ils solutions de cette équation ?`,s:duo(un(v1),un(v2),'Pour $x = '+fx(v1)+'$','Pour $x = '+fx(v2)+'$')}}}
+  return{q:`On considère l'équation $${aff(a,b)} = ${aff(c,d)}$. Les nombres $${fx(v1)}$ et $${fx(v2)}$ sont-ils solutions de cette équation ?`,s:duo(un(v1),un(v2),'Pour $x = '+fx(v1)+'$','Pour $x = '+fx(v2)+'$')}}}
 ]});
 
 
