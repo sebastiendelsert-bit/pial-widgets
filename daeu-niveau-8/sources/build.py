@@ -9,3 +9,6 @@ mods=[l.strip() for l in open('modifs.txt',encoding='utf-8') if l.strip() and no
 r=t.replace('const RELECTURE=false;','const RELECTURE=true;').replace('/*MODIFS*/[]',json.dumps(mods)).replace('<title>Mathématiques DAEU — niveau 8</title>','<title>Relecture — Mathématiques DAEU niveau 8</title>')
 assert r!=t
 open('../maths-daeu-niveau-8_relecture.html','w',encoding='utf-8').write(r)
+a=t.replace('const RELECTURE=false;const AVIS=false;','const RELECTURE=true;const AVIS=true;').replace('<title>Mathématiques DAEU — niveau 8</title>','<title>Relecture — Mathématiques DAEU niveau 8</title><meta name="robots" content="noindex,nofollow">')
+assert a!=t and 'noindex' in a
+open('../maths-daeu-niveau-8_avis.html','w',encoding='utf-8').write(a)

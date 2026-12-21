@@ -107,6 +107,11 @@ table.bil textarea{font:inherit;font-size:.92rem;width:100%;min-width:9rem;min-h
 .e2w.on .e2h:nth-of-type(3),.e2w.on .e2b:nth-of-type(4){border-left:2px solid var(--txt,#222)}
 .e2btn{margin-top:.5rem;font-size:.9em}.e2r,.e2w.on .e2a{display:none}.e2w.on .e2r{display:inline}
 @media print{header,.nav,.pas,.btn,.noimp,.rl-nav{display:none}body{background:#fff;font-size:12pt}.smb{opacity:.18}.smb.on{opacity:1}table.bil textarea{border:0;resize:none}.rl-th{break-after:avoid}.past,.exo{break-inside:avoid}}
+.av{border:1px dashed #7a8aa5;border-radius:8px;background:#f3f6fb;padding:.5rem .7rem;margin:.4rem 0 1.4rem}.av.th{margin:.2rem 0 .8rem}.av .avl{font-size:.85rem;color:var(--gris);display:block;margin-bottom:.3rem}
+.av .avb{display:flex;flex-wrap:wrap;gap:.35rem}.av .avb button{font:inherit;font-size:.9rem;border:1.5px solid #9aa7bd;background:#fff;border-radius:999px;padding:.2rem .7rem;cursor:pointer}
+.av .avb button.on{color:#fff;border-color:var(--k);background:var(--k)}.av textarea{width:100%;box-sizing:border-box;min-height:2.6rem;margin-top:.4rem;font:inherit;font-size:.95rem;border:1px solid #b8c2d3;border-radius:6px;padding:.35rem .5rem}
+.av.fait{border-style:solid;border-color:#1f4e8c;background:#eaf1fb}#avetat{position:fixed;right:.6rem;bottom:.6rem;background:#1f4e8c;color:#fff;border-radius:8px;padding:.35rem .7rem;font-size:.85rem;box-shadow:0 2px 6px #0003;z-index:5;max-width:80vw}
+#avetat.ko{background:#b3261e}
 </style>
 </head>
 <body>
@@ -1065,7 +1070,7 @@ const TH=[['P','Prérequis du niveau 8','à maîtriser avant de commencer le niv
 let prog={};try{prog=JSON.parse(localStorage.getItem('daeu8')||'{}')||{}}catch(e){prog={}}
 const sauve=()=>{try{localStorage.setItem('daeu8',JSON.stringify(prog))}catch(e){}};
 const main=document.getElementById('main'),fil=document.getElementById('fil');
-const RELECTURE=false;const MODIFS=/*MODIFS*/[];
+const RELECTURE=false;const AVIS=false;const MODIFS=/*MODIFS*/[];
 /* ---------- bilan enregistré : identifiant (prénom + code), enregistrement, réponses du professeur ---------- */
 const API=!RELECTURE&&/^https?:$/.test(location.protocol);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -1136,16 +1141,34 @@ function bilan(){fil.textContent='› Mon bilan';const nv=nouv();
   if(nv.length){nv.forEach(k=>lu[k]=rep[k].d);gardeRep()}window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sm]');if(!b)return;const[id,v]=b.dataset.sm.split(':');if(prog['@'+id]===v)delete prog['@'+id];else prog['@'+id]=v;sauve();bientot();
   b.parentNode.querySelectorAll('[data-sm]').forEach(x=>{const on=prog['@'+id]===x.dataset.sm.split(':')[1];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})});
+/* relecture par un collègue : un avis et une remarque par thème et par séquence, enregistrés sur le site */
+const AVC=[['ok','D\'accord','#1e8449'],['m9','À faire en math 9','#7d3c98'],['ret','À retirer','#b3261e'],['comp','À compléter','#b9770e'],['mod','À modifier','#1f4e8c']];
+let notes={},avN=0;const avTi={};
+function avis(k,l,ti){avTi[k]=[ti,avN++];return '<div class="av noimp'+(k.endsWith('/0')?' th':'')+'" data-av="'+k+'"><span class="avl">'+l+'</span><div class="avb">'+AVC.map(c=>'<button type="button" data-c="'+c[0]+'" style="--k:'+c[2]+'" aria-pressed="false">'+c[1]+'</button>').join('')+'</div><textarea aria-label="Remarque" placeholder="Remarque (facultative)"></textarea></div>'}
+function avisPret(){const jeton=(new URLSearchParams(location.search).get('k')||'').trim(),et=document.createElement('div');et.id='avetat';et.setAttribute('role','status');document.body.appendChild(et);
+  const dit=(m,ko)=>{et.textContent=m;et.classList.toggle('ko',!!ko)},post=o=>fetch('/api/avis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({jeton},o))}).then(r=>r.json());
+  const peint=()=>main.querySelectorAll('[data-av]').forEach(d=>{const n=notes[d.dataset.av]||{};d.classList.toggle('fait',!!(n.c||n.t));d.querySelectorAll('button').forEach(b=>{const on=n.c===b.dataset.c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const a=d.querySelector('textarea');if(document.activeElement!==a)a.value=n.t||''});
+  let tm=null,ok=false;const nb=()=>Object.keys(notes).length;
+  const envoie=()=>{if(!ok)return;dit('Enregistrement…');const o={};for(const[k,n]of Object.entries(notes))o[k]={c:n.c||'',t:n.t||'',ti:(avTi[k]||[''])[0],o:(avTi[k]||[0,0])[1]};
+    post({action:'enregistrer',notes:o}).then(r=>{if(r.ok)dit(nb()+' avis enregistré'+(nb()>1?'s':'')+' à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));else dit('Avis non enregistrés ('+(r.erreur||'erreur')+')',1)}).catch(()=>dit('Pas de connexion : avis non enregistrés pour le moment',1))};
+  const change=(k,f)=>{const n=notes[k]||{};f(n);if(n.c||n.t)notes[k]=n;else delete notes[k];peint();clearTimeout(tm);tm=setTimeout(envoie,1500);if(!ok)dit('Lien de relecture non reconnu : les avis ne sont pas enregistrés',1)};
+  main.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.av button');if(!b)return;const k=b.closest('[data-av]').dataset.av;change(k,n=>{n.c=n.c===b.dataset.c?'':b.dataset.c})});
+  main.addEventListener('input',e=>{const a=e.target;if(!a.matches||!a.matches('.av textarea'))return;change(a.closest('[data-av]').dataset.av,n=>{n.t=a.value})});
+  window.addEventListener('pagehide',()=>{if(tm&&ok){clearTimeout(tm);try{const o={};for(const[k,n]of Object.entries(notes))o[k]={c:n.c||'',t:n.t||'',ti:(avTi[k]||[''])[0],o:(avTi[k]||[0,0])[1]};navigator.sendBeacon('/api/avis',new Blob([JSON.stringify({jeton,action:'enregistrer',notes:o})],{type:'application/json'}))}catch(e){}}});
+  if(!jeton){dit('Lien de relecture incomplet : les avis ne seront pas enregistrés',1);return}
+  dit('Chargement de vos avis…');post({action:'charger'}).then(r=>{if(!r.ok){dit('Lien de relecture non reconnu : les avis ne sont pas enregistrés',1);return}ok=true;notes={};for(const[k,n]of Object.entries(r.notes||{}))notes[k]={c:n.c,t:n.t};peint();
+    if(r.nom)document.getElementById('avnom').textContent='Bonjour '+r.nom+'. ';dit(nb()?nb()+' avis déjà enregistré'+(nb()>1?'s':''):'Vos avis s\'enregistrent automatiquement')}).catch(()=>dit('Pas de connexion : avis non enregistrés pour le moment',1))}
 function tout(){fil.textContent='› version de relecture';
   let h='<h1>Mathématiques — DAEU niveau 8 : tout le contenu à la suite</h1><div class="intro">Version de relecture : les '+CH.length+' thèmes et leurs '+CH.reduce((a,c)=>a+c.p.length,0)+' séquences, dans l\'ordre du site. Pour chaque séquence : la pastille, un exercice tiré au hasard et sa correction. Recharger la page tire d\'autres valeurs.</div>';
   const nomM=k=>{const[id,n]=k.split('/'),c=CH.find(c=>c.id===id);return c?lab(c)+', séquence '+n+' · '+c.p[n-1].t.replace(/\$/g,''):k};
   if(MODIFS.length)h='<div class="rl-nav"><b>Modifié :</b>'+MODIFS.map((k,i)=>'<button type="button" data-go="'+k+'"'+(i?'':' class="cur"')+'>'+nomM(k)+'</button>').join('')+'</div>'+h;
+  if(AVIS)h='<h1>Mathématiques — DAEU niveau 8 : relecture</h1><div class="intro"><b id="avnom"></b>Voici tout le contenu du site, à la suite : '+CH.length+' thèmes, '+CH.reduce((a,c)=>a+c.p.length,0)+' séquences. Sous chaque thème et sous chaque séquence, un cadre en pointillés permet de donner un avis (d\'accord, à faire en math 9, à retirer, à compléter, à modifier) et d\'écrire une remarque. Rien n\'est modifié dans le site : les avis sont enregistrés automatiquement et transmis à M. Delsert. Les exercices sont tirés au hasard : leurs valeurs changent à chaque ouverture de la page.</div>';
   for(const[k,t,s]of TH){const l=CH.filter(c=>c.th===k);if(!l.length)continue;h+='<h2 class="'+k+'">'+t+' <small>· '+s+'</small></h2>';
-    for(const c of l){h+='<div class="rl-th">'+lab(c)+' · '+c.t+'</div><p class="rl-d">'+c.d+'</p>';
+    for(const c of l){h+='<div class="rl-th">'+lab(c)+' · '+c.t+'</div><p class="rl-d">'+c.d+'</p>'+(AVIS?avis(c.id+'/0','Avis sur le thème entier',lab(c)+' · '+c.t+' (thème entier)'):'');
       c.p.forEach((p,n)=>{let d;try{d=p.g()}catch(e){d={q:'Exercice indisponible.',s:''}}
         const md=MODIFS.includes(c.id+'/'+(n+1));h+='<section class="past rl-s'+(md?' modif':'')+'" id="rl-'+c.id+'-'+(n+1)+'"><span class="et">'+p.k+(md?' · modifié':'')+'</span><span class="sq">'+lab(c)+' · séquence '+(n+1)+' sur '+c.p.length+'</span><h3>'+T(p.t)+'</h3>'+T(p.h)+'</section>'
-         +'<div class="exo"><div class="eh"><span>À vous</span><span>exemple d\'exercice</span></div><div class="ec"><div class="q">'+T(d.q)+'</div>'+(d.fig||'')+'<div class="sol"><h4>Correction</h4>'+T(d.s)+(d.figs||'')+'</div></div></div>'})}}
-  main.innerHTML=h;
+         +'<div class="exo"><div class="eh"><span>À vous</span><span>exemple d\'exercice</span></div><div class="ec"><div class="q">'+T(d.q)+'</div>'+(d.fig||'')+'<div class="sol"><h4>Correction</h4>'+T(d.s)+(d.figs||'')+'</div></div></div>'+(AVIS?avis(c.id+'/'+(n+1),'Avis sur cette séquence',lab(c)+', séquence '+(n+1)+' · '+p.t.replace(/\$/g,'')):'')})}}
+  main.innerHTML=h;if(AVIS)avisPret();
   const aller=k=>{const e=document.getElementById('rl-'+k.replace('/','-'));if(e)e.scrollIntoView({block:'start'});main.querySelectorAll('.rl-nav button').forEach(b=>b.classList.toggle('cur',b.dataset.go===k))};
   main.querySelectorAll('.rl-nav button').forEach(b=>b.onclick=()=>aller(b.dataset.go));
   if(MODIFS.length){const go=()=>aller(MODIFS[0]);go();setTimeout(go,60);window.addEventListener('load',go)}}

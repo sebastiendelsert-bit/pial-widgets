@@ -41,6 +41,24 @@ async function api(req, env, chemin) {
     return json({ ok: true, maj: fiche.maj, rep: fiche.rep });
   }
 
+  // relecture par un collègue : le jeton du lien (créé depuis la page du professeur) donne accès à ses seuls avis
+  if (chemin === '/api/avis') {
+    const k = 'r:' + String(b.jeton || ''); if (!/^r:[a-f0-9]{32}$/.test(k)) return json({ erreur: 'lien' }, 403);
+    const f = await env.BILANS.get(k, 'json'); if (!f) return json({ erreur: 'lien' }, 403);
+    if (b.action === 'charger') return json({ ok: true, nom: f.nom || '', notes: f.notes || {} });
+    if (b.action === 'enregistrer') {
+      const o = {}; let n = 0;
+      for (const [c, v] of Object.entries(b.notes || {})) {
+        if (++n > 300 || !/^[a-z0-9-]{1,40}\/\d{1,2}$/.test(c) || !v) continue;
+        const x = { c: /^(ok|m9|ret|comp|mod)$/.test(v.c) ? v.c : '', t: String(v.t || '').slice(0, 1500), ti: String(v.ti || '').slice(0, 160), o: Number.isFinite(v.o) ? Math.round(v.o) : 0 };
+        if (x.c || x.t.trim()) o[c] = x;
+      }
+      f.notes = o; f.maj = new Date().toISOString(); await env.BILANS.put(k, JSON.stringify(f));
+      return json({ ok: true, maj: f.maj });
+    }
+    return json({ erreur: 'action' }, 400);
+  }
+
   if (chemin === '/api/prof') {
     if (!env.CLE_PROF || typeof b.cle !== 'string' || !egal(b.cle, env.CLE_PROF)) return json({ erreur: 'clé refusée' }, 403);
     if (b.action === 'liste') {
@@ -59,6 +77,22 @@ async function api(req, env, chemin) {
     }
     if (b.action === 'supprimer') {
       const k = 'u:' + String(b.id || ''); if (!/^u:[a-z0-9-]{1,30}-\d{4}$/.test(k)) return json({ erreur: 'fiche introuvable' }, 404);
+      await env.BILANS.delete(k); return json({ ok: true });
+    }
+    if (b.action === 'relecteurs') {
+      const l = await env.BILANS.list({ prefix: 'r:' }), rel = [];
+      for (const x of l.keys) { const f = await env.BILANS.get(x.name, 'json'); if (f) rel.push({ jeton: x.name.slice(2), ...f }); }
+      rel.sort((a, c) => (a.cree || '').localeCompare(c.cree || ''));
+      return json({ rel });
+    }
+    if (b.action === 'creer-relecteur') {
+      const nom = String(b.nom || '').trim().slice(0, 40); if (!nom) return json({ erreur: 'nom' }, 400);
+      const jeton = crypto.randomUUID().replace(/-/g, '');
+      await env.BILANS.put('r:' + jeton, JSON.stringify({ nom, notes: {}, cree: new Date().toISOString(), maj: null }));
+      return json({ ok: true, jeton });
+    }
+    if (b.action === 'supprimer-relecteur') {
+      const k = 'r:' + String(b.jeton || ''); if (!/^r:[a-f0-9]{32}$/.test(k)) return json({ erreur: 'lien' }, 404);
       await env.BILANS.delete(k); return json({ ok: true });
     }
     return json({ erreur: 'action' }, 400);

@@ -31,6 +31,7 @@ textarea{width:100%;min-height:3.4rem;resize:vertical}
 <main>
 <div id="porte"><p>Clé du professeur : <input id="cle" type="password" autocomplete="off" size="34"> <button class="btn go" id="entrer">Ouvrir</button><span id="msg" role="status"></span></p></div>
 <div id="liste"></div>
+<div id="rel"></div>
 </main>
 <script>
 const SM={r:['Je n\'y arrive pas','#d64541'],f:['C\'est difficile','#e67e22'],o:['J\'hésite encore','#f8c471'],c:['Ça commence à venir','#9bd8a6'],v:['Je maîtrise','#27ae60']};
@@ -40,7 +41,7 @@ let cle='';try{cle=sessionStorage.getItem('daeu8prof')||''}catch(e){}
 const appel=o=>fetch('/api/prof',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({cle},o))}).then(r=>r.json());
 const msg=document.getElementById('msg'),liste=document.getElementById('liste');
 function ouvre(){msg.textContent='Chargement…';appel({action:'liste'}).then(r=>{if(r.erreur){msg.textContent=r.erreur==='clé refusée'?'Clé refusée.':'Erreur : '+r.erreur;return}
-  try{sessionStorage.setItem('daeu8prof',cle)}catch(e){}msg.textContent='';document.getElementById('porte').hidden=true;affiche(r.fiches)}).catch(()=>{msg.textContent='Connexion impossible.'})}
+  try{sessionStorage.setItem('daeu8prof',cle)}catch(e){}msg.textContent='';document.getElementById('porte').hidden=true;affiche(r.fiches);relit()}).catch(()=>{msg.textContent='Connexion impossible.'})}
 function affiche(fiches){
   let h='<p><button class="btn" id="maj">↻ Actualiser</button> <span class="leg">'+fiches.length+' étudiant'+(fiches.length>1?'s':'')+'. Légende : '+Object.values(SM).map(s=>'<span style="white-space:nowrap"><span class="pt" style="display:inline-block;vertical-align:-2px;background:'+s[1]+'"></span> '+s[0]+'</span>').join(' · ')+'</span></p>';
   if(!fiches.length)h+='<p>Aucun bilan enregistré pour le moment.</p>';
@@ -58,6 +59,21 @@ liste.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
     appel({action:'repondre',id,theme:q.dataset.th,texte:q.querySelector('textarea').value}).then(r=>{ok.textContent=r.ok?(r.rep[q.dataset.th]?'répondu le '+quand(r.rep[q.dataset.th].d):'réponse retirée'):'échec : '+(r.erreur||'')}).catch(()=>{ok.textContent='échec : pas de connexion'})}
   if(b.classList.contains('sup')){if(b.dataset.sur!=='1'){b.dataset.sur='1';b.textContent='Cliquer encore pour supprimer définitivement';return}
     appel({action:'supprimer',id}).then(r=>{if(r.ok)fi.remove()})}});
+/* relectures de collègues : un lien par personne, ses avis par thème et par séquence */
+const AVC={ok:['D\'accord','#1e8449'],m9:['À faire en math 9','#7d3c98'],ret:['À retirer','#b3261e'],comp:['À compléter','#b9770e'],mod:['À modifier','#1f4e8c']};
+const rel=document.getElementById('rel');
+function relit(){appel({action:'relecteurs'}).then(r=>{if(!r.rel)return;
+  let h='<h2 style="margin-top:2rem">Relectures de collègues</h2><p class="leg">Chaque lien ouvre tout le contenu du site à la suite, avec un avis et une remarque possibles par thème et par séquence. Le lien ne donne accès ni aux bilans des étudiants ni à cette page.</p><p><input id="rnom" type="text" maxlength="40" placeholder="Prénom de la personne" autocomplete="off"> <button class="btn go" id="rcree">Créer un lien de relecture</button> <span id="rmsg" class="leg" role="status"></span></p>';
+  for(const f of r.rel){const lien=location.origin+'/avis?k='+f.jeton,ns=Object.entries(f.notes||{}).sort((a,b)=>a[1].o-b[1].o);
+    h+='<section class="fiche" data-jeton="'+esc(f.jeton)+'"><h2>'+esc(f.nom)+' <small>'+ns.length+' avis'+(f.maj?' · dernier enregistrement le '+quand(f.maj):' · lien pas encore utilisé')+'</small></h2><p style="margin:.2rem 0 .6rem"><input type="text" readonly value="'+esc(lien)+'" style="width:100%;box-sizing:border-box;font-size:.85rem" aria-label="Lien de relecture" onfocus="this.select()"></p><p style="margin:0 0 .6rem"><button class="btn copie">Copier le lien</button> <span class="ok"></span></p>';
+    for(const[k,n]of ns)h+='<div class="q"><span class="l">'+esc(n.ti||k)+'</span>'+(n.c&&AVC[n.c]?' <span class="at" style="background:'+AVC[n.c][1]+'">'+AVC[n.c][0]+'</span>':'')+(n.t?'<div class="qt">'+esc(n.t).replace(/\n/g,'<br>')+'</div>':'')+'</div>';
+    h+='<p style="margin:.5rem 0 0;text-align:right"><button class="btn dg rsup">Supprimer ce lien et ses avis</button></p></section>'}
+  rel.innerHTML=h}).catch(()=>{})}
+rel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='rcree'){const nom=document.getElementById('rnom').value.trim(),m=document.getElementById('rmsg');if(!nom){m.textContent='Écrivez un prénom.';return}appel({action:'creer-relecteur',nom}).then(r=>{if(r.ok)relit();else m.textContent='Échec : '+(r.erreur||'')});return}
+  const fi=b.closest('.fiche');if(!fi)return;
+  if(b.classList.contains('copie')){const i=fi.querySelector('input'),ok=fi.querySelector('.ok');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>{ok.textContent='lien copié'}).catch(()=>{try{document.execCommand('copy');ok.textContent='lien copié'}catch(e){ok.textContent='sélectionné : Ctrl + C pour copier'}})}
+  if(b.classList.contains('rsup')){if(b.dataset.sur!=='1'){b.dataset.sur='1';b.textContent='Cliquer encore pour supprimer définitivement';return}appel({action:'supprimer-relecteur',jeton:fi.dataset.jeton}).then(r=>{if(r.ok)fi.remove()})}});
 document.getElementById('entrer').onclick=()=>{cle=document.getElementById('cle').value.trim();ouvre()};
 document.getElementById('cle').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('entrer').click()});
 if(cle)ouvre();
