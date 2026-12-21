@@ -1,6 +1,7 @@
 # séquences modifiées en dernier (thème/numéro), la plus récente en premier : la version de relecture s'ouvre dessus
-equations/1
-equations/2
-equations/3
-litteral/2
-litteral/3
+trigonometrie/1
+trigonometrie/4
+geometrie/2
+donnees/3
+donnees/4
+mouvements/1
