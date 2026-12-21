@@ -36,6 +36,18 @@ CH.push({id:'calcul',th:'C',t:'Expressions numériques et priorités',d:'Priorit
    s:`On tape : <b>( ${a} + ${b} ) ÷ ( ${c} − ${d} )</b>.<br>Contrôle à la main : $H = {${a+b}|${c-d}}$.<br><span class="rep">$H ${Number.isInteger(v*100)?'=':'~='} ${fx(v,2)}$</span><br>Sans les parenthèses, la calculatrice afficherait environ ${fx(w,2)}, ce qui est faux.`}}}
 ]});
 
+/* tableau à quatre cases des pourcentages : ligne « la part » (portion de pizza), ligne « le tout » (pizza entière),
+   colonne de l'exercice, colonne % ; le poisson entoure les deux nombres à multiplier. Une des valeurs p, N, t vaut null : c'est l'inconnue. */
+function t4(v,h){const c=x=>x===null?'<tspan fill="#c0392b" font-weight="700">?</tspan>':fx(x),[[p,t],[N,q]]=v,anti=p===null||q===null,a=anti?-24.8:24.8,hd=(x,s)=>s==='%'?'<text x="'+x+'" y="34" class="lb" font-weight="700">%</text>':'<text x="'+x+'" y="33" class="s">'+s+'</text>';
+  return '<svg class="fig" viewBox="0 0 400 180" width="400" height="180" role="img" aria-label="Tableau à quatre cases : la part et le tout">'
+  +'<rect x="110" y="12" width="260" height="32" fill="#e8f0fa" stroke="#8b96a1"/><rect x="110" y="44" width="260" height="120" fill="#fff" stroke="#8b96a1"/><path d="M240 12V164M110 104H370" stroke="#8b96a1" fill="none"/>'
+  +hd(175,h[0])+hd(305,h[1])
+  +'<circle cx="30" cy="74" r="19" fill="#fff" stroke="#1c2126" stroke-width="1.5"/><path d="M30 74L30 55A19 19 0 0 1 48.4 78.9Z" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="79" class="s d">la part</text>'
+  +'<circle cx="30" cy="134" r="19" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="139" class="s d">le tout</text>'
+  +'<text x="175" y="80" class="lb">'+c(p)+'</text><text x="305" y="80" class="lb">'+c(t)+'</text><text x="175" y="140" class="lb">'+c(N)+'</text><text x="305" y="140" class="lb">'+c(q)+'</text>'
+  +'<g transform="translate(240,104) rotate('+a+')" fill="none" stroke="#1e6e5c" stroke-width="2.2" stroke-linejoin="round"><ellipse rx="104" ry="25"/><path d="M104 0L124 -13L124 13Z"/><circle cx="-94" cy="-5" r="2.2" fill="#1e6e5c"/></g></svg>'}
+const tpc=(p,N,t)=>t4([[p,t],[N,100]],['Dans l\'exercice','%']);
+const POISSON=`<br>Le <b>poisson</b> entoure les deux nombres à <b>multiplier</b> ; on <b>divise</b> ensuite par le troisième.`;
 /* égalité de fractions a/b = c/d rangée en tableau, avec les deux flèches des produits en croix */
 function tcx(a,b,c,d){const fl=(k,col)=>'<marker id="fl'+k+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="'+col+'"/></marker>';
   return '<svg class="fig" viewBox="0 0 400 124" width="400" height="124" role="img" aria-label="Tableau des produits en croix">'
@@ -61,9 +73,10 @@ CH.push({id:'fractions',th:'C',t:'Fractions',d:'Simplifier, additionner, multipl
   if(dv)return{q:`Calculez et donnez le résultat sous forme irréductible : $B = ${fr(a,b)} : ${fr(c,d)}$.`,s:`Diviser par $${fr(c,d)}$, c'est multiplier par son inverse $${fr(d,c)}$.`+calc('B',[`${fr(a,b)} : ${fr(c,d)}`,`${fr(a,b)} * ${fr(d,c)}`,fr(a+' * '+d,b+' * '+c),fr(a*d,b*c)].concat(gcd(a*d,b*c)>1?[frs(a*d,b*c)]:[]))+`<span class="rep">$B = ${frs(a*d,b*c)}$</span>`};
   return{q:`Calculez et donnez le résultat sous forme irréductible : $B = ${fr(a,b)} * ${fr(c,d)}$.`,s:calc('B',[`${fr(a,b)} * ${fr(c,d)}`,fr(a+' * '+c,b+' * '+d),fr(a*c,b*d)].concat(gcd(a*c,b*d)>1?[frs(a*c,b*d)]:[]))+`<span class="rep">$B = ${frs(a*c,b*d)}$</span>`}}},
 {k:'Savoir-faire',t:'Prendre une fraction d\'une quantité',h:cadre('À retenir',`Prendre $${fr('a','b')}$ d'une quantité, c'est la <b>multiplier</b> par $${fr('a','b')}$ : on divise par $b$, puis on multiplie par $a$ (ou l'inverse).`)
- +ex(`<p>Les $${fr(3,5)}$ de 240 € : $${fr(3,5)} * 240 = 240 : 5 * 3 = 48 * 3 = 144$ €.</p>`),
+ +cadre('Tableau à quatre cases',`Dans la fraction, le numérateur est <b>la part</b> et le dénominateur est <b>le tout</b>. On écrit la quantité totale sur la ligne du tout : la case cherchée est au-dessus.`+POISSON)
+ +ex(`<p>Les $${fr(3,5)}$ de 240 € : $${fr(3,5)} * 240 = 240 : 5 * 3 = 48 * 3 = 144$ €.</p>`+t4([[3,null],[5,240]],['La fraction','Dans l\'exercice'])+`<p>Avec le tableau : $${fr('3 * 240',5)} = 144$ €.</p>`),
  g(){let a,b;do{b=pick([3,4,5,6,7,8,10,12]);a=R(1,b-1)}while(gcd(a,b)>1);const q=R(4,45),N=b*q*pick([1,5,10]),[su,un]=pick([['Une association compte %N adhérents. Les %F d\'entre eux ont moins de 30 ans. Combien d\'adhérents ont moins de 30 ans ?','adhérents'],['Un réservoir contient %N litres. On en utilise les %F. Quel volume a-t-on utilisé ?','litres'],['Un trajet mesure %N km. On a parcouru les %F du trajet. Quelle distance a-t-on parcourue ?','km'],['Un salaire net est de %N €. Le loyer en représente les %F. Quel est le montant du loyer ?','€']]);
-  return{q:su.replace('%N',fx(N)).replace('%F','$'+fr(a,b)+'$'),s:`$${fr(a,b)} * ${fx(N)} = ${fx(N)} : ${b} * ${a} = ${fx(N/b)} * ${a} = ${fx(N/b*a)}$.<br><span class="rep">${fx(N/b*a)} ${un}</span>`}}},
+  return{q:su.replace('%N',fx(N)).replace('%F','$'+fr(a,b)+'$'),s:`$${fr(a,b)} * ${fx(N)} = ${fx(N)} : ${b} * ${a} = ${fx(N/b)} * ${a} = ${fx(N/b*a)}$.<br><span class="rep">${fx(N/b*a)} ${un}</span><br>Avec le tableau à quatre cases : $${fr(a+' * '+fx(N),b)} = ${fx(N/b*a)}$.`,figs:t4([[a,null],[b,N]],['La fraction','Dans l\'exercice'])}}},
 {k:'Problème',t:'Un problème avec des fractions',h:cadre('Méthode',`1. On additionne les fractions déjà utilisées (même dénominateur).<br>2. Le tout correspond à $1 = ${fr('n','n')}$ : la fraction restante est 1 moins cette somme.<br>3. On applique la fraction restante à la quantité totale. On vérifie que les parts additionnées redonnent le total.`)
  +ex(`<p>On dépense $${fr(1,3)}$ puis $${fr(1,4)}$ d'une somme de 600 €. Fraction dépensée : $${fr(4,12)} + ${fr(3,12)} = ${fr(7,12)}$. Fraction restante : $1 - ${fr(7,12)} = ${fr(5,12)}$. Il reste $${fr(5,12)} * 600 = 250$ €.</p>`),
  g(){const[b,d]=pick([[3,4],[4,5],[3,5],[5,6],[4,6],[3,8],[5,8],[4,10]]),a=1,c=pick([1,1,2].filter(v=>gcd(v,d)===1&&v/d+1/b<1)),m=lcm(b,d),u=a*m/b+c*m/d,N=m*pick([50,100,150,20,30]);
@@ -92,17 +105,6 @@ CH.push({id:'proportionnalite',th:'C',t:'Proportionnalité et règle de trois',d
   const d=R(2,24)/2,r=d*e;return{q:`Une distance réelle de ${big?fx(r/100000,3)+' km':fx(r/100)+' m'} est représentée sur un plan à l'échelle $${ech}$. Quelle longueur mesure-t-on sur le plan, en cm ?`,s:`On convertit la distance réelle en cm : ${big?fx(r/100000,3)+' km':fx(r/100)+' m'} $= ${fx(r)}$ cm.<br>Sur le plan : $${fx(r)} : ${fx(e)} = ${fx(d)}$.<br><span class="rep">${fx(d)} cm</span>`}}}
 ]});
 
-/* tableau à quatre cases des pourcentages : ligne « la part » (portion de pizza), ligne « le tout » (pizza entière),
-   colonne de l'exercice, colonne % ; le poisson entoure les deux nombres à multiplier. Une des valeurs p, N, t vaut null : c'est l'inconnue. */
-function tpc(p,N,t){const c=v=>v===null?'<tspan fill="#c0392b" font-weight="700">?</tspan>':fx(v),anti=p===null,a=anti?-24.8:24.8;
-  return '<svg class="fig" viewBox="0 0 400 180" width="400" height="180" role="img" aria-label="Tableau à quatre cases : la part et le tout, dans l\'exercice et en pourcentage">'
-  +'<rect x="110" y="12" width="260" height="32" fill="#e8f0fa" stroke="#8b96a1"/><rect x="110" y="44" width="260" height="120" fill="#fff" stroke="#8b96a1"/><path d="M240 12V164M110 104H370" stroke="#8b96a1" fill="none"/>'
-  +'<text x="175" y="33" class="s">Dans l\'exercice</text><text x="305" y="34" class="lb" font-weight="700">%</text>'
-  +'<circle cx="30" cy="74" r="19" fill="#fff" stroke="#1c2126" stroke-width="1.5"/><path d="M30 74L30 55A19 19 0 0 1 48.4 78.9Z" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="79" class="s d">la part</text>'
-  +'<circle cx="30" cy="134" r="19" fill="#e08a00" stroke="#1c2126" stroke-width="1.5"/><text x="58" y="139" class="s d">le tout</text>'
-  +'<text x="175" y="80" class="lb">'+c(p)+'</text><text x="305" y="80" class="lb">'+c(t)+'</text><text x="175" y="140" class="lb">'+c(N)+'</text><text x="305" y="140" class="lb">100</text>'
-  +'<g transform="translate(240,104) rotate('+a+')" fill="none" stroke="#1e6e5c" stroke-width="2.2" stroke-linejoin="round"><ellipse rx="104" ry="25"/><path d="M104 0L124 -13L124 13Z"/><circle cx="-94" cy="-5" r="2.2" fill="#1e6e5c"/></g></svg>'}
-const POISSON=`<br>Le <b>poisson</b> entoure les deux nombres à <b>multiplier</b> ; on <b>divise</b> ensuite par le troisième.`;
 CH.push({id:'pourcentages',th:'C',t:'Pourcentages',d:'Appliquer et calculer un pourcentage, augmentations et réductions, coefficient multiplicateur.',p:[
 {k:'Savoir-faire',t:'Appliquer un pourcentage',h:cadre('À retenir',`Prendre $t$ % d'une quantité, c'est la multiplier par $${fr('t',100)}$.`)
  +cadre('Tableau à quatre cases',`Un pourcentage est une situation de proportionnalité. On la range dans un tableau : une ligne pour <b>la part</b>, une ligne pour <b>le tout</b> ; une colonne pour les nombres de l'exercice, une colonne pour les pourcentages, où le tout vaut toujours 100.`+POISSON)
