@@ -1,4 +1,4 @@
-const fs=require('fs');const files=fs.readdirSync('.').filter(f=>/^th[1-5]\.js$/.test(f)).sort();
+const fs=require('fs');const files=fs.readdirSync('.').filter(f=>/^th[1-8]\.js$/.test(f)).sort();
 const src=fs.readFileSync('lib.js','utf8')+'\nconst CH=[];\n'+files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\nmodule.exports={CH,T};';
 const m={exports:{}};new Function('module',src)(m);const{CH,T}=m.exports;
 const N=+process.argv[2]||300;let bad=0,nb=0;const seen={};
