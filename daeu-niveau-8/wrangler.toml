@@ -1,0 +1,13 @@
+name = "maths-daeu-niveau-8"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+
+# Espace de stockage des bilans. L'identifiant est donné par :
+#   wrangler kv namespace create BILANS
+[[kv_namespaces]]
+binding = "BILANS"
+id = "A_REMPLACER_PAR_L_IDENTIFIANT_KV"

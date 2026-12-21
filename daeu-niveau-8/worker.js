@@ -1,0 +1,75 @@
+// Site de cours DAEU niveau 8 : enregistrement des bilans (visages, questions) et réponses du professeur.
+// Stockage : espace KV « BILANS ». Clé d'un étudiant : « u:<prénom normalisé>-<code à 4 chiffres> ».
+// Secret attendu : CLE_PROF (wrangler secret put CLE_PROF), jamais écrit dans le dépôt.
+const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+const norm = p => String(p || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
+const cle = (prenom, code) => { const n = norm(prenom), c = String(code || ''); return n && /^\d{4}$/.test(c) ? 'u:' + n + '-' + c : null; };
+const MAXI = 60000; // taille maximale d'un bilan, en caractères
+
+// seules les clés du bilan sont gardées : visages (@thème), questions (?thème), séquences travaillées (thème.n)
+function nettoie(prog) {
+  const o = {}; let n = 0;
+  for (const [k, v] of Object.entries(prog || {})) {
+    if (++n > 600) break;
+    if (!/^[@?]?[a-z0-9-]{1,40}(\.\d{1,2})?$/.test(k)) continue;
+    if (k[0] === '@') { if (/^[rfocv]$/.test(v)) o[k] = v; }
+    else if (k[0] === '?') { if (typeof v === 'string' && v.trim()) o[k] = v.slice(0, 1500); }
+    else if (Number.isFinite(v)) o[k] = Math.min(Math.max(Math.round(v), 0), 9999);
+  }
+  return o;
+}
+const egal = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+
+async function api(req, env, chemin) {
+  if (req.method !== 'POST') return json({ erreur: 'méthode' }, 405);
+  if (!env.BILANS) return json({ erreur: 'stockage absent' }, 503);
+  let b; try { const t = await req.text(); if (t.length > MAXI) return json({ erreur: 'trop long' }, 413); b = JSON.parse(t); } catch (e) { return json({ erreur: 'requête illisible' }, 400); }
+
+  if (chemin === '/api/charger' || chemin === '/api/enregistrer') {
+    const k = cle(b.prenom, b.code);
+    if (!k) return json({ erreur: 'identifiant' }, 400);
+    const anc = await env.BILANS.get(k, 'json');
+    if (chemin === '/api/charger') {
+      if (!anc) return json({ existe: false });
+      return json({ existe: true, prenom: anc.prenom || '', prog: anc.prog || {}, rep: anc.rep || {}, maj: anc.maj || null });
+    }
+    const fiche = { prenom: (anc && anc.prenom) || String(b.prenom).trim().slice(0, 30), prog: nettoie(b.prog), th: {}, rep: (anc && anc.rep) || {}, cree: (anc && anc.cree) || new Date().toISOString(), maj: new Date().toISOString() };
+    // titres des thèmes concernés, pour la page du professeur
+    for (const [id, t] of Object.entries(b.th || {})) if (/^[a-z0-9-]{1,40}$/.test(id) && (fiche.prog['@' + id] || fiche.prog['?' + id] || fiche.rep[id])) fiche.th[id] = String(t).slice(0, 90);
+    if (anc && anc.th) for (const id of Object.keys(fiche.rep)) if (!fiche.th[id] && anc.th[id]) fiche.th[id] = anc.th[id];
+    await env.BILANS.put(k, JSON.stringify(fiche));
+    return json({ ok: true, maj: fiche.maj, rep: fiche.rep });
+  }
+
+  if (chemin === '/api/prof') {
+    if (!env.CLE_PROF || typeof b.cle !== 'string' || !egal(b.cle, env.CLE_PROF)) return json({ erreur: 'clé refusée' }, 403);
+    if (b.action === 'liste') {
+      const fiches = []; let cursor;
+      do { const l = await env.BILANS.list({ prefix: 'u:', cursor }); for (const x of l.keys) { const f = await env.BILANS.get(x.name, 'json'); if (f) fiches.push({ id: x.name.slice(2), ...f }); } cursor = l.list_complete ? null : l.cursor; } while (cursor);
+      fiches.sort((a, c) => (c.maj || '').localeCompare(a.maj || ''));
+      return json({ fiches });
+    }
+    if (b.action === 'repondre') {
+      const k = 'u:' + String(b.id || ''), f = /^u:[a-z0-9-]{1,30}-\d{4}$/.test(k) ? await env.BILANS.get(k, 'json') : null;
+      if (!f || !/^[a-z0-9-]{1,40}$/.test(b.theme || '')) return json({ erreur: 'fiche introuvable' }, 404);
+      f.rep = f.rep || {}; const t = String(b.texte || '').trim().slice(0, 3000);
+      if (t) f.rep[b.theme] = { t, d: new Date().toISOString() }; else delete f.rep[b.theme];
+      await env.BILANS.put(k, JSON.stringify(f));
+      return json({ ok: true, rep: f.rep });
+    }
+    if (b.action === 'supprimer') {
+      const k = 'u:' + String(b.id || ''); if (!/^u:[a-z0-9-]{1,30}-\d{4}$/.test(k)) return json({ erreur: 'fiche introuvable' }, 404);
+      await env.BILANS.delete(k); return json({ ok: true });
+    }
+    return json({ erreur: 'action' }, 400);
+  }
+  return json({ erreur: 'inconnu' }, 404);
+}
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url);
+    if (u.pathname.startsWith('/api/')) { try { return await api(req, env, u.pathname); } catch (e) { return json({ erreur: 'panne' }, 500); } }
+    return env.ASSETS.fetch(req);
+  }
+};
