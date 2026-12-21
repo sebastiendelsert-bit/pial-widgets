@@ -36,11 +36,19 @@ CH.push({id:'calcul',th:'C',t:'Expressions numériques et priorités',d:'Priorit
    s:`On tape : <b>( ${a} + ${b} ) ÷ ( ${c} − ${d} )</b>.<br>Contrôle à la main : $H = {${a+b}|${c-d}}$.<br><span class="rep">$H ${Number.isInteger(v*100)?'=':'~='} ${fx(v,2)}$</span><br>Sans les parenthèses, la calculatrice afficherait environ ${fx(w,2)}, ce qui est faux.`}}}
 ]});
 
+/* égalité de fractions a/b = c/d rangée en tableau, avec les deux flèches des produits en croix */
+function tcx(a,b,c,d){const fl=(k,col)=>'<marker id="fl'+k+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="'+col+'"/></marker>';
+  return '<svg class="fig" viewBox="0 0 400 124" width="400" height="124" role="img" aria-label="Tableau des produits en croix">'
+  +'<defs>'+fl('b','#1f4e8c')+fl('r','#c0392b')+'</defs><rect x="30" y="12" width="170" height="100" fill="#fff" stroke="#8b96a1"/><path d="M115 12V112M30 62H200" stroke="#8b96a1" fill="none"/>'
+  +'<text x="72" y="43" class="lb">'+fx(a)+'</text><text x="158" y="43" class="lb">'+fx(c)+'</text><text x="72" y="93" class="lb">'+fx(b)+'</text><text x="158" y="93" class="lb">'+fx(d)+'</text>'
+  +'<path d="M92 49L138 76" stroke="#1f4e8c" stroke-width="2.2" fill="none" marker-start="url(#flb)" marker-end="url(#flb)"/><path d="M92 76L138 49" stroke="#c0392b" stroke-width="2.2" fill="none" marker-start="url(#flr)" marker-end="url(#flr)"/>'
+  +'<text x="222" y="47" class="b">'+fx(a)+' × '+fx(d)+' = '+fx(a*d)+'</text><text x="222" y="91" class="r">'+fx(b)+' × '+fx(c)+' = '+fx(b*c)+'</text></svg>'}
 CH.push({id:'fractions',th:'C',t:'Fractions',d:'Simplifier, additionner, multiplier, diviser ; prendre une fraction d\'une quantité.',p:[
 {k:'Savoir-faire',t:'Simplifier une fraction',h:cadre('Propriété',`On ne change pas la valeur d'une fraction en <b>multipliant ou en divisant</b> son numérateur et son dénominateur par un même nombre non nul.`)
- +ex(`<p>$${fr(36,48)} = ${fr('3 * 12','4 * 12')} = ${fr(3,4)}$. La fraction $${fr(3,4)}$ est <b>irréductible</b> : 3 et 4 n'ont pas d'autre diviseur commun que 1.</p>`),
+ +ex(`<p>$${fr(36,48)} = ${fr('3 * 12','4 * 12')} = ${fr(3,4)}$. La fraction $${fr(3,4)}$ est <b>irréductible</b> : 3 et 4 n'ont pas d'autre diviseur commun que 1.</p>`)
+ +cadre('Vérifier avec un tableau',`Une égalité de fractions se range dans un tableau : les numérateurs en haut, les dénominateurs en bas. Les deux flèches donnent les <b>produits en croix</b>. S'ils sont égaux, les fractions sont égales.`+tcx(36,48,3,4)+`Les deux produits valent 144, donc $${fr(36,48)} = ${fr(3,4)}$.`),
  g(){let a,b;do{a=R(2,12);b=R(2,12)}while(a===b||gcd(a,b)>1);const k=pick([2,3,4,5,6,7,8,9,10,12,15]);
-  return{q:`Écrivez $${fr(a*k,b*k)}$ sous forme de fraction irréductible.`,s:`${a*k} et ${b*k} sont tous les deux divisibles par ${k} :<br>$${fr(a*k,b*k)} = ${fr(a+' * '+k,b+' * '+k)} = ${fr(a,b)}$.<br><span class="rep">$${fr(a*k,b*k)} = ${fr(a,b)}$</span> (${a} et ${b} n'ont plus de diviseur commun autre que 1).`}}},
+  return{q:`Écrivez $${fr(a*k,b*k)}$ sous forme de fraction irréductible.`,s:`${a*k} et ${b*k} sont tous les deux divisibles par ${k} :<br>$${fr(a*k,b*k)} = ${fr(a+' * '+k,b+' * '+k)} = ${fr(a,b)}$.<br><span class="rep">$${fr(a*k,b*k)} = ${fr(a,b)}$</span> (${a} et ${b} n'ont plus de diviseur commun autre que 1).<br>Vérification avec le tableau : les produits en croix sont égaux.`,figs:tcx(a*k,b*k,a,b)}}},
 {k:'Savoir-faire',t:'Additionner et soustraire des fractions',h:cadre('Règle',`Pour additionner ou soustraire deux fractions, on les écrit avec le <b>même dénominateur</b>, puis on additionne ou soustrait les numérateurs. On garde le dénominateur commun.`)
  +ex(calc('A',[`${fr(5,6)} + ${fr(3,4)}`,`${fr('5 * 2','6 * 2')} + ${fr('3 * 3','4 * 3')}`,`${fr(10,12)} + ${fr(9,12)}`,fr(19,12)])+`12 est un multiple commun à 6 et à 4.`),
  g(){let a,b,c,d;do{b=R(2,12);d=R(2,12);a=R(1,b-1||1);c=R(1,d-1||1)}while(b===d||gcd(a,b)>1||gcd(c,d)>1);const o=pick(['+','-']),m=lcm(b,d),a2=a*m/b,c2=c*m/d,n=o==='+'?a2+c2:a2-c2,l=[`${fr(a,b)} ${o} ${fr(c,d)}`];
