@@ -1,0 +1,5 @@
+# séquences modifiées en dernier (thème/numéro), la plus récente en premier : la version de relecture s'ouvre dessus
+litteral/2
+litteral/3
+grandeurs/2
+grandeurs/1
