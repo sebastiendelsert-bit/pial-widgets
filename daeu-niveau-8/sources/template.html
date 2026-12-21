@@ -79,8 +79,18 @@ svg .ax{stroke:#1c2126;stroke-width:1.6}svg .cb{stroke:#1f4e8c;stroke-width:2.5;
 svg .dt{stroke:#1c2126;stroke-width:1.5;stroke-dasharray:5 4;fill:none}svg .pt{fill:#1f4e8c}svg .pt.r{fill:#c0392b}
 .pied{margin-top:2.5rem;font-size:.85rem;color:var(--gris);text-align:center}
 .nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1.2rem;flex-wrap:wrap}
-@media(max-width:560px){body{font-size:16px}main{padding:.6rem .6rem 3rem}header{padding:.5rem .7rem}.grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}table.tb th,table.tb td{padding:.25rem .35rem;font-size:.92em}}
-@media print{header,.nav,.pas,.btn{display:none}}
+.sms{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.5rem 0}.sms>span{font-size:.92rem;color:var(--gris);margin-right:.2rem}
+.smb{font:inherit;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;border:1.5px solid var(--bord);background:#fff;border-radius:1.2rem;padding:.2rem .65rem .2rem .25rem;color:#1c2126;opacity:.55}
+.smb:hover,.smb:focus{opacity:.9}.smb.on{opacity:1;border-color:var(--k);background:var(--kf);font-weight:600}
+.smb svg,.vig .num svg{flex:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.vig .num{display:flex;justify-content:space-between;align-items:center;min-height:1.3rem}
+table.bil{border-collapse:collapse;width:100%;background:#fff;margin:.8rem 0}table.bil th,table.bil td{border:1px solid #8b96a1;padding:.35rem .5rem;vertical-align:middle;text-align:left}
+table.bil th{background:var(--bleu2)}table.bil td.sm{white-space:nowrap}table.bil .smb{padding:.2rem .25rem;border-radius:50%}
+table.bil textarea{font:inherit;font-size:.92rem;width:100%;min-width:9rem;min-height:2.6rem;border:1px solid var(--bord);border-radius:6px;padding:.25rem .4rem;resize:vertical}
+.nom{font:inherit;border:0;border-bottom:1.5px solid #8b96a1;background:transparent;min-width:14rem;padding:.1rem .3rem}
+.rl-th{background:var(--bleu);color:#fff;border-radius:8px;padding:.45rem .9rem;margin:2.2rem 0 .3rem;font-size:1.25rem}.rl-d{color:var(--gris);font-size:.92rem;margin:.2rem 0 0}
+@media(max-width:560px){body{font-size:16px}main{padding:.6rem .6rem 3rem}header{padding:.5rem .7rem}.grille{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}table.tb th,table.tb td{padding:.25rem .35rem;font-size:.92em}table.bil,table.bil tbody,table.bil tr,table.bil td{display:block;border:0}table.bil tr:first-child{display:none}table.bil tr{border:1px solid #8b96a1;border-radius:8px;margin:.5rem 0;padding:.2rem}}
+@media print{header,.nav,.pas,.btn,.noimp{display:none}body{background:#fff;font-size:12pt}.smb{opacity:.18}.smb.on{opacity:1}table.bil textarea{border:0;resize:none}.rl-th{break-after:avoid}.past,.exo{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -96,17 +106,21 @@ const TH=[['C','Tronc commun','pour tous'],['S','Techniques mathématiques des s
 let prog={};try{prog=JSON.parse(localStorage.getItem('daeu8')||'{}')||{}}catch(e){prog={}}
 const sauve=()=>{try{localStorage.setItem('daeu8',JSON.stringify(prog))}catch(e){}};
 const main=document.getElementById('main'),fil=document.getElementById('fil');
+const RELECTURE=false;
+const SM=[['v','Je maîtrise','#1e8449','#eaf6ee','M7.5 14.2 Q12 18.6 16.5 14.2'],['o','À revoir','#d98200','#fdf3e0','M8 15.6 H16'],['r','Je n\'y arrive pas encore','#c0392b','#fbeceb','M7.5 16.8 Q12 12.6 16.5 16.8']];
+const face=(s,z)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="'+s[2]+'"/><circle cx="8.6" cy="9.6" r="1.5" fill="#fff"/><circle cx="15.4" cy="9.6" r="1.5" fill="#fff"/><path d="'+s[4]+'" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>';
+const smileys=(id,court)=>SM.map(s=>'<button type="button" class="smb'+(prog['@'+id]===s[0]?' on':'')+'" style="--k:'+s[2]+';--kf:'+s[3]+'" data-sm="'+id+':'+s[0]+'" title="'+s[1]+'" aria-label="'+s[1]+'" aria-pressed="'+(prog['@'+id]===s[0])+'">'+face(s,court?26:24)+(court?'':'<span>'+s[1]+'</span>')+'</button>').join('');
 const nbVu=c=>c.p.filter((p,i)=>prog[c.id+'.'+i]).length;
 function accueil(){fil.textContent='';
-  let h='<h1>Mathématiques — DAEU niveau 8</h1><div class="intro"><b>Comment travailler ?</b><ol><li>Choisissez un thème : il est découpé en courtes séquences.</li><li>Chaque séquence commence par une <b>pastille</b> (une définition ou un savoir-faire, avec un exemple traité), suivie d\'un exercice. Faites-le au brouillon, puis cliquez sur <b>Correction</b>.</li><li><b>Recommencer</b> redonne le même exercice avec d\'autres valeurs, autant de fois que vous le souhaitez. Quand vous êtes à l\'aise, passez à la <b>séquence suivante</b>.</li></ol>Prévoyez un brouillon et une calculatrice. Le site fonctionne sans connexion et retient les séquences déjà travaillées sur cet appareil.</div>';
+  let h='<h1>Mathématiques — DAEU niveau 8</h1><div class="intro"><b>Comment travailler ?</b><ol><li>Choisissez un thème : il est découpé en courtes séquences.</li><li>Chaque séquence commence par une <b>pastille</b> (une définition ou un savoir-faire, avec un exemple traité), suivie d\'un exercice. Faites-le au brouillon, puis cliquez sur <b>Correction</b>.</li><li><b>Recommencer</b> redonne le même exercice avec d\'autres valeurs, autant de fois que vous le souhaitez. Quand vous êtes à l\'aise, passez à la <b>séquence suivante</b>.</li><li>Dans chaque thème, indiquez où vous en êtes avec l\'un des trois visages (vert, orange, rouge). <b>Mon bilan</b> les rassemble, avec vos questions, sur une page à imprimer et à apporter à la rentrée.</li></ol><p><a class="btn go" href="#bilan">Mon bilan et mes questions</a></p>Prévoyez un brouillon et une calculatrice. Le site fonctionne sans connexion. Les séquences déjà travaillées, vos visages et vos questions sont gardés sur cet appareil seulement, dans ce navigateur.</div>';
   for(const[k,t,s]of TH){const l=CH.filter(c=>c.th===k);if(!l.length)continue;h+='<h2 class="'+k+'">'+t+' <small>· '+s+'</small></h2><div class="grille">';
-    for(const c of l){const n=c.p.length,o=nbVu(c);h+='<a class="vig" style="--k:var(--'+k.toLowerCase()+')" href="#'+c.id+'"><span class="num">Thème '+(CH.indexOf(c)+1)+'</span><span class="ti">'+c.t+'</span><span class="de">'+c.d+'</span><span class="pr">'+n+' séquences'+(o?' · '+o+' travaillée'+(o>1?'s':''):'')+'</span><span class="ba"><i style="width:'+Math.round(100*o/n)+'%"></i></span></a>'}
+    for(const c of l){const n=c.p.length,o=nbVu(c);h+='<a class="vig" style="--k:var(--'+k.toLowerCase()+')" href="#'+c.id+'"><span class="num">Thème '+(CH.indexOf(c)+1)+(SM.find(s=>s[0]===prog['@'+c.id])?face(SM.find(s=>s[0]===prog['@'+c.id]),22):'')+'</span><span class="ti">'+c.t+'</span><span class="de">'+c.d+'</span><span class="pr">'+n+' séquences'+(o?' · '+o+' travaillée'+(o>1?'s':''):'')+'</span><span class="ba"><i style="width:'+Math.round(100*o/n)+'%"></i></span></a>'}
     h+='</div>'}
   main.innerHTML=h+'<p class="pied">Révisions et approfondissement : arithmétique, tableau, graphique, formule. Les valeurs des exercices changent à chaque clic.</p>';window.scrollTo(0,0)}
 function theme(c,n){const k=CH.indexOf(c),p=c.p[n],cle=c.id+'.'+n,der=n===c.p.length-1;fil.textContent='› '+c.t;
   let h='<h1>'+c.t+'</h1><div class="pas">';
   c.p.forEach((q,i)=>{h+='<a href="#'+c.id+'/'+(i+1)+'" class="'+(i===n?'cur':prog[c.id+'.'+i]?'vu':'')+'" title="'+q.t.replace(/\$/g,'').replace(/"/g,'')+'">'+(i+1)+'</a>'});
-  h+='</div><section class="past"><span class="et">'+p.k+'</span><span class="sq">Séquence '+(n+1)+' sur '+c.p.length+'</span><h3>'+T(p.t)+'</h3>'+T(p.h)+'</section>'
+  h+='</div><div class="sms"><span>Où en êtes-vous sur ce thème ?</span>'+smileys(c.id)+'</div><section class="past"><span class="et">'+p.k+'</span><span class="sq">Séquence '+(n+1)+' sur '+c.p.length+'</span><h3>'+T(p.t)+'</h3>'+T(p.h)+'</section>'
    +'<div class="exo"><div class="eh"><span>À vous</span><span id="cpt"></span></div><div class="ec" id="zone"></div></div>'
    +'<div class="nav">'+(n>0?'<a class="btn" href="#'+c.id+'/'+n+'">← Séquence précédente</a>':'<span></span>')+'<a class="btn" href="#">⌂ Retour au menu principal</a>'
    +(der?(k<CH.length-1?'<a class="btn" href="#'+CH[k+1].id+'">Thème suivant : '+CH[k+1].t+' →</a>':'<span></span>'):'<a class="btn" href="#'+c.id+'/'+(n+2)+'">Séquence suivante →</a>')+'</div>';
@@ -120,8 +134,25 @@ function theme(c,n){const k=CH.indexOf(c),p=c.p[n],cle=c.id+'.'+n,der=n===c.p.le
     document.getElementById('br').onclick=exo;document.getElementById('br2').onclick=()=>{exo();document.querySelector('.exo').scrollIntoView({behavior:'smooth',block:'start'})};
     document.getElementById('bc').onclick=()=>{document.getElementById('zs').hidden=false;document.getElementById('b1').hidden=true;prog[cle]=(prog[cle]||0)+1;sauve();const a=main.querySelector('.pas a.cur');if(a)a.classList.add('fait')}}
   exo()}
+function bilan(){fil.textContent='› Mon bilan';
+  let h='<h1>Mon bilan</h1><div class="intro noimp">Pour chaque thème, choisissez le visage qui correspond à votre niveau et notez les questions que vous voulez poser à la rentrée. Tout est gardé sur cet appareil seulement : imprimez cette page (ou enregistrez-la en PDF) pour l\'apporter.</div><p>Nom : <input class="nom" type="text" autocomplete="off" aria-label="Nom"></p>'
+   +'<table class="bil"><tr><th>Thème</th><th>Où j\'en suis</th><th>Mes questions</th></tr>';
+  CH.forEach((c,i)=>{h+='<tr><td><b>'+(i+1)+'.</b> '+c.t+'</td><td class="sm">'+smileys(c.id,1)+'</td><td><textarea data-q="'+c.id+'" aria-label="Questions sur le thème '+(i+1)+'"></textarea></td></tr>'});
+  h+='</table><p>'+SM.map(s=>'<span style="display:inline-flex;align-items:center;gap:.3rem;margin-right:1rem">'+face(s,20)+s[1]+'</span>').join('')+'</p><p><button type="button" class="btn go" id="imp">Imprimer mon bilan</button><a class="btn" href="#">⌂ Retour au menu principal</a></p>';
+  main.innerHTML=h;main.querySelectorAll('textarea[data-q]').forEach(a=>{a.value=prog['?'+a.dataset.q]||'';a.oninput=()=>{if(a.value)prog['?'+a.dataset.q]=a.value;else delete prog['?'+a.dataset.q];sauve()}});
+  document.getElementById('imp').onclick=()=>window.print();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sm]');if(!b)return;const[id,v]=b.dataset.sm.split(':');if(prog['@'+id]===v)delete prog['@'+id];else prog['@'+id]=v;sauve();
+  b.parentNode.querySelectorAll('[data-sm]').forEach(x=>{const on=prog['@'+id]===x.dataset.sm.split(':')[1];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})});
+function tout(){fil.textContent='› version de relecture';
+  let h='<h1>Mathématiques — DAEU niveau 8 : tout le contenu à la suite</h1><div class="intro">Version de relecture : les '+CH.length+' thèmes et leurs '+CH.reduce((a,c)=>a+c.p.length,0)+' séquences, dans l\'ordre du site. Pour chaque séquence : la pastille, un exercice tiré au hasard et sa correction. Recharger la page tire d\'autres valeurs.</div>';
+  for(const[k,t,s]of TH){const l=CH.filter(c=>c.th===k);if(!l.length)continue;h+='<h2 class="'+k+'">'+t+' <small>· '+s+'</small></h2>';
+    for(const c of l){h+='<div class="rl-th">Thème '+(CH.indexOf(c)+1)+' · '+c.t+'</div><p class="rl-d">'+c.d+'</p>';
+      c.p.forEach((p,n)=>{let d;try{d=p.g()}catch(e){d={q:'Exercice indisponible.',s:''}}
+        h+='<section class="past"><span class="et">'+p.k+'</span><span class="sq">Thème '+(CH.indexOf(c)+1)+' · séquence '+(n+1)+' sur '+c.p.length+'</span><h3>'+T(p.t)+'</h3>'+T(p.h)+'</section>'
+         +'<div class="exo"><div class="eh"><span>À vous</span><span>exemple d\'exercice</span></div><div class="ec"><div class="q">'+T(d.q)+'</div>'+(d.fig||'')+'<div class="sol"><h4>Correction</h4>'+T(d.s)+(d.figs||'')+'</div></div></div>'})}}
+  main.innerHTML=h}
 let courant=null;
-function va(h){h=(h||'').replace(/^#/,'');if(h===courant)return;courant=h;const[id,n]=decodeURIComponent(h).split('/'),c=CH.find(c=>c.id===id);if(!c)accueil();else theme(c,Math.min(Math.max((+n||1)-1,0),c.p.length-1))}
+function va(h){h=(h||'').replace(/^#/,'');if(RELECTURE){if(courant===null){courant='';tout()}return}if(h===courant)return;courant=h;if(h==='bilan'){bilan();return}const[id,n]=decodeURIComponent(h).split('/'),c=CH.find(c=>c.id===id);if(!c)accueil();else theme(c,Math.min(Math.max((+n||1)-1,0),c.p.length-1))}
 /* navigation interne : fonctionne même si l'adresse de la page ne peut pas être modifiée (aperçu intégré, fichier joint) */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);va(h);try{history.pushState(null,'','#'+h)}catch(x){try{location.hash=h}catch(y){}}});
 window.addEventListener('popstate',()=>va(location.hash));window.addEventListener('hashchange',()=>va(location.hash));

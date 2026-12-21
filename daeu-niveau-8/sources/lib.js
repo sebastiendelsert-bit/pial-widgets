@@ -23,7 +23,7 @@ const E=(w,ok,txt,d)=>['J\'ai trouvé $'+(typeof w==='number'?fx(w,d):w)+'$',txt
 /* ---------- écriture mathématique ---------- */
 function M(s){
   s=s.replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=/g,'≠').replace(/~=/g,'≈').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-     .replace(/\*/g,'×').replace(/:/g,'÷').replace(/-/g,'−').replace(/\bpi\b/g,'π');
+     .replace(/\*/g,'×').replace(/::/g,'\u2236').replace(/:/g,'÷').replace(/\u2236/g,':').replace(/-/g,'−').replace(/\bpi\b/g,'π');
   s=s.replace(/(^|[^a-zA-Zéèàûç&])(?!(?:de|la|le|du|et|ou|un|en|cm|km|dm|mm|si|à)(?![a-z]))([a-z]{1,2})(?![a-zA-Zéèàûç;'’])/g,'$1<i>$2</i>');
   s=s.replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>').replace(/\^(−?\d+|<i>.<\/i>)/g,'<sup>$1</sup>');
   let p;do{p=s;
