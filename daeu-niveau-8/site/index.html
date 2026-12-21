@@ -47,7 +47,7 @@ p{margin:.45rem 0}
 .rc{white-space:nowrap}.rc>span{border-top:1.5px solid currentColor;padding:0 .12em}
 .ov{text-decoration:overline}
 .vec{display:inline-block;position:relative;padding-top:.42em;line-height:1.1}.vec::before{content:"";position:absolute;top:.2em;left:0;right:.05em;border-top:1.5px solid currentColor}.vec::after{content:"";position:absolute;top:.03em;right:0;width:.36em;height:.36em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
-b.v{color:var(--vert)}u.g{text-decoration:none;border-bottom:2.5px solid var(--vert);padding-bottom:1px}
+b.v{color:var(--vert)}.ent{display:inline-block;border:2px solid var(--rouge);border-radius:1em;padding:0 .35em;margin:0 .1em;color:var(--rouge);font-weight:700;line-height:1.35}.bl{color:#1f4e8c;font-weight:700}.rg{color:var(--rouge);font-weight:700;font-size:1.15em}u.g{text-decoration:none;border-bottom:2.5px solid var(--vert);padding-bottom:1px}
 sup{font-size:.72em;line-height:0}
 table.calc{border-collapse:collapse;margin:.4rem 0 .5rem .6rem}
 table.calc td{padding:.22rem .22rem;vertical-align:middle}
@@ -131,7 +131,7 @@ function M(s){
     s=s.replace(/√\{([^{}]*)\}/g,'<span class="rc">√<span>$1</span></span>');
     s=s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
   }while(s!==p);
-  return s.replace(/⟦/g,'<b class="v">').replace(/⟧/g,'</b>').replace(/\[\[(.+?)\]\]/g,'<u class="g">$1</u>');
+  return s.replace(/⦅/g,'<span class="ent">').replace(/⟪/g,'<span class="bl">').replace(/⦆|⟫/g,'</span>').replace(/⟮/g,'<span class="rg">(</span>').replace(/⟯/g,'<span class="rg">)</span>').replace(/⟦/g,'<b class="v">').replace(/⟧/g,'</b>').replace(/\[\[(.+?)\]\]/g,'<u class="g">$1</u>');
 }
 const T=s=>String(s).replace(/\$(.+?)\$/g,(m,a)=>'<span class="m">'+M(a)+'</span>');
 /* calcul en colonne : un seul = par ligne, dernier résultat en rouge */
@@ -184,8 +184,16 @@ const CH=[];
 /* ===== TRONC COMMUN 1 : calcul numérique, fractions, proportionnalité, pourcentages ===== */
 const lcm=(a,b)=>a*b/gcd(a,b);
 const ex=c=>'<div class="ext"><b>Exemple traité</b>'+c+'</div>';
+/* la maison des opérations : rez-de-chaussée + et −, premier étage × et ÷, deuxième étage puissances */
+const MAISON='<svg class="fig" viewBox="0 0 470 245" width="470" height="245" role="img" aria-label="La maison des opérations">'
+ +'<defs><marker id="mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e8449"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1f4e8c"/></marker></defs>'
+ +'<path d="M112 72L235 14L358 72Z" fill="#fbe9d9" stroke="#1c2126" stroke-width="2" stroke-linejoin="round"/><rect x="125" y="72" width="220" height="150" fill="#fff" stroke="#1c2126" stroke-width="2"/><path d="M125 122H345M125 172H345" stroke="#1c2126" stroke-width="2"/>'
+ +'<text x="235" y="93" class="s">2e étage</text><text x="235" y="113" class="lb" font-weight="700">puissances</text><text x="235" y="143" class="s">1er étage</text><text x="235" y="163" class="lb" font-weight="700">× et ÷</text><text x="235" y="193" class="s">rez-de-chaussée</text><text x="235" y="213" class="lb" font-weight="700">+ et −</text>'
+ +'<path d="M88 220V78" stroke="#1e8449" stroke-width="2.6" fill="none" marker-end="url(#mv)"/><text transform="translate(72,150) rotate(-90)" class="s" style="fill:#1e8449;font-weight:700;font-size:14px">amélioration</text>'
+ +'<path d="M382 74V216" stroke="#1f4e8c" stroke-width="2.6" fill="none" marker-end="url(#mb)"/><text transform="translate(404,147) rotate(90)" class="s" style="fill:#1f4e8c;font-weight:700;font-size:14px">priorité opératoire</text></svg>';
 CH.push({id:'calcul',th:'C',t:'Expressions numériques et priorités',d:'Priorités opératoires, parenthèses, nombres relatifs, puissances, usage de la calculatrice.',p:[
 {k:'Règle',t:'Les priorités opératoires',h:cadre('À retenir',`Dans un calcul sans parenthèses, on effectue <b>d'abord les multiplications et les divisions</b>, puis les additions et les soustractions, de gauche à droite.`)
+ +cadre('La maison des opérations',MAISON+`<b>En montant</b>, chaque étage est une amélioration de l'étage du dessous : la multiplication abrège une addition répétée ($4 + 4 + 4 = 3 * 4$), la puissance abrège une multiplication répétée ($4 * 4 * 4 = 4^3$).<br><b>En descendant</b>, on lit les priorités opératoires : d'abord les puissances, puis les multiplications et les divisions, enfin les additions et les soustractions. Les calculs entre parenthèses passent avant tout.`)
  +ex(calc('A',['7 + [[3 * 5]] - 4','[[7 + 15]] - 4','22 - 4','18'])+`On écrit une seule égalité par ligne et on recopie ce qui n'a pas encore été calculé.`),
  g(){const f=R(1,3),b=R(2,9),c=R(2,9);let n,l;
   if(f===1){const a=R(5,30),d=R(2,9);n=`${a} + ${b} * ${c} - ${d}`;l=[`${a} + [[${b} * ${c}]] - ${d}`,`[[${a} + ${b*c}]] - ${d}`,`${a+b*c} - ${d}`,`${a+b*c-d}`]}
@@ -459,6 +467,7 @@ const finx=(k,r,v='x')=>k===1?'':(k===-1?`On multiplie les deux membres par $-1$
 const REGLE=cadre('Règle',`On ne modifie pas une égalité :<br>• en <b>ajoutant ou en soustrayant un même nombre</b> à ses deux membres ;<br>• en <b>multipliant ou en divisant ses deux membres par un même nombre non nul</b>.`);
 CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, factoriser une expression ; identités remarquables.',p:[
 {k:'Savoir-faire',t:'Réduire une expression',h:cadre('À retenir',`Réduire une expression, c'est regrouper les termes <b>de même nature</b> : les termes en $x$ ensemble, les nombres ensemble, les termes en $x^2$ ensemble. On ne peut pas ajouter $3x$ et 5.`)
+ +cadre('Des choux et des fleurs',`Des choux plus des fleurs, ça ne fait pas des choux-fleurs : 3 choux $+$ 5 fleurs restent 3 choux et 5 fleurs. De même, $3x + 5$ ne se réduit pas.<br>En revanche, 3 choux $+$ 2 choux font 5 choux : $3x + 2x = 5x$.`)
  +ex(calc('A',['3x - 5 + 2x + 8','3x + 2x - 5 + 8','5x + 3'])),
  g(){const a=nz(-9,9),b=nz(-12,12),c=nz(-9,9),d=nz(-12,12);
   return{q:`Réduisez : $A = ${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}$.`,s:calc('A',[`${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}`,`${tx(a)} ${stx(c)} ${sg(b)} ${sg(d)}`,aff(a+c,b+d)])+`<span class="rep">$A = ${aff(a+c,b+d)}$</span>`}}},
@@ -471,9 +480,10 @@ CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, fac
  g(){const a=R(1,5),b=nz(-9,9),c=R(1,4),d=nz(-9,9);
   return{q:`Développez et réduisez : $C = (${aff(a,b)})(${aff(c,d)})$.`,s:calc('C',[`(${aff(a,b)})(${aff(c,d)})`,`${tx(a)} * ${tx(c)} + ${tx(a)} * ${P(d)} ${sg(b)} * ${tx(c)} ${sg(b)} * ${P(d)}`,`${tx(a*c,'x^2')} ${stx(a*d)} ${stx(b*c)} ${sg(b*d)}`,tri(a*c,a*d+b*c,b*d)])+`<span class="rep">$C = ${tri(a*c,a*d+b*c,b*d)}$</span>`}}},
 {k:'Savoir-faire',t:'Factoriser avec un facteur commun',h:cadre('Propriété',`$ka + kb = k(a + b)$.<br>Factoriser, c'est transformer une <b>somme</b> en <b>produit</b>. On repère le facteur commun à tous les termes. On contrôle en redéveloppant.`)
- +ex(`<p>$12x + 18 = 6 * 2x + 6 * 3 = 6(2x + 3)$ &nbsp; et &nbsp; $5x^2 - 3x = x * 5x - x * 3 = x(5x - 3)$.</p>`),
- g(){if(R(0,1)){let a,b;do{a=R(1,7);b=nz(-9,9)}while(gcd(a,b)>1);const k=R(2,9);return{q:`Factorisez : $D = ${aff(k*a,k*b)}$.`,s:calc('D',[aff(k*a,k*b),`${k} * ${tx(a)} ${b<0?'-':'+'} ${k} * ${Math.abs(b)}`,`${k}(${aff(a,b)})`])+`<span class="rep">$D = ${k}(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${aff(k*a,k*b)}$.`}}
-  const a=R(2,9),b=nz(-9,9);return{q:`Factorisez : $D = ${tx(a,'x^2')} ${stx(b)}$.`,s:calc('D',[`${tx(a,'x^2')} ${stx(b)}`,`x * ${tx(a)} ${b<0?'-':'+'} x * ${Math.abs(b)}`,`x(${aff(a,b)})`])+`<span class="rep">$D = x(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${tx(a,'x^2')} ${stx(b)}$.`}}},
+ +cadre('Méthode',`1. Dans chaque terme, on écrit le facteur commun suivi du signe $*$ et on l'<b>entoure</b>.<br>2. Le facteur entouré s'écrit une seule fois, devant des parenthèses.<br>3. Dans les parenthèses, on recopie ce qui n'était pas entouré.`)
+ +ex(calc('A',['12x + 18','⦅6 *⦆ ⟪2x⟫ + ⦅6 *⦆ ⟪3⟫','⦅6 *⦆ ⟮⟪2x + 3⟫⟯'])+calc('B',['5x^2 - 3x','⦅x *⦆ ⟪5x⟫ - ⦅x *⦆ ⟪3⟫','⦅x *⦆ ⟮⟪5x - 3⟫⟯'])+`On écrit ensuite $A = 6(2x + 3)$ et $B = x(5x - 3)$.`),
+ g(){if(R(0,1)){let a,b;do{a=R(1,7);b=nz(-9,9)}while(gcd(a,b)>1);const k=R(2,9);return{q:`Factorisez : $D = ${aff(k*a,k*b)}$.`,s:calc('D',[aff(k*a,k*b),`⦅${k} *⦆ ⟪${tx(a)}⟫ ${b<0?'-':'+'} ⦅${k} *⦆ ⟪${Math.abs(b)}⟫`,`⦅${k} *⦆ ⟮⟪${aff(a,b)}⟫⟯`])+`<span class="rep">$D = ${k}(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${aff(k*a,k*b)}$.`}}
+  const a=R(2,9),b=nz(-9,9);return{q:`Factorisez : $D = ${tx(a,'x^2')} ${stx(b)}$.`,s:calc('D',[`${tx(a,'x^2')} ${stx(b)}`,`⦅x *⦆ ⟪${tx(a)}⟫ ${b<0?'-':'+'} ⦅x *⦆ ⟪${Math.abs(b)}⟫`,`⦅x *⦆ ⟮⟪${aff(a,b)}⟫⟯`])+`<span class="rep">$D = x(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${tx(a,'x^2')} ${stx(b)}$.`}}},
 {k:'Formules',t:'Les identités remarquables',h:cadre('À connaître',`$(a + b)^2 = a^2 + 2ab + b^2$<br>$(a - b)^2 = a^2 - 2ab + b^2$<br>$(a + b)(a - b) = a^2 - b^2$`)
  +ex(calc('E',['(3x - 4)^2','(3x)^2 - 2 * 3x * 4 + 4^2','9x^2 - 24x + 16'])+`Le terme du milieu, le <b>double produit</b>, est celui qu'on oublie le plus souvent.`),
  g(){const a=R(1,6),b=R(1,9),f=R(1,3),A=a===1?'x':`(${a}x)`;

@@ -8,6 +8,7 @@ const finx=(k,r,v='x')=>k===1?'':(k===-1?`On multiplie les deux membres par $-1$
 const REGLE=cadre('Règle',`On ne modifie pas une égalité :<br>• en <b>ajoutant ou en soustrayant un même nombre</b> à ses deux membres ;<br>• en <b>multipliant ou en divisant ses deux membres par un même nombre non nul</b>.`);
 CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, factoriser une expression ; identités remarquables.',p:[
 {k:'Savoir-faire',t:'Réduire une expression',h:cadre('À retenir',`Réduire une expression, c'est regrouper les termes <b>de même nature</b> : les termes en $x$ ensemble, les nombres ensemble, les termes en $x^2$ ensemble. On ne peut pas ajouter $3x$ et 5.`)
+ +cadre('Des choux et des fleurs',`Des choux plus des fleurs, ça ne fait pas des choux-fleurs : 3 choux $+$ 5 fleurs restent 3 choux et 5 fleurs. De même, $3x + 5$ ne se réduit pas.<br>En revanche, 3 choux $+$ 2 choux font 5 choux : $3x + 2x = 5x$.`)
  +ex(calc('A',['3x - 5 + 2x + 8','3x + 2x - 5 + 8','5x + 3'])),
  g(){const a=nz(-9,9),b=nz(-12,12),c=nz(-9,9),d=nz(-12,12);
   return{q:`Réduisez : $A = ${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}$.`,s:calc('A',[`${tx(a)} ${sg(b)} ${stx(c)} ${sg(d)}`,`${tx(a)} ${stx(c)} ${sg(b)} ${sg(d)}`,aff(a+c,b+d)])+`<span class="rep">$A = ${aff(a+c,b+d)}$</span>`}}},
@@ -20,9 +21,10 @@ CH.push({id:'litteral',th:'C',t:'Calcul littéral',d:'Réduire, développer, fac
  g(){const a=R(1,5),b=nz(-9,9),c=R(1,4),d=nz(-9,9);
   return{q:`Développez et réduisez : $C = (${aff(a,b)})(${aff(c,d)})$.`,s:calc('C',[`(${aff(a,b)})(${aff(c,d)})`,`${tx(a)} * ${tx(c)} + ${tx(a)} * ${P(d)} ${sg(b)} * ${tx(c)} ${sg(b)} * ${P(d)}`,`${tx(a*c,'x^2')} ${stx(a*d)} ${stx(b*c)} ${sg(b*d)}`,tri(a*c,a*d+b*c,b*d)])+`<span class="rep">$C = ${tri(a*c,a*d+b*c,b*d)}$</span>`}}},
 {k:'Savoir-faire',t:'Factoriser avec un facteur commun',h:cadre('Propriété',`$ka + kb = k(a + b)$.<br>Factoriser, c'est transformer une <b>somme</b> en <b>produit</b>. On repère le facteur commun à tous les termes. On contrôle en redéveloppant.`)
- +ex(`<p>$12x + 18 = 6 * 2x + 6 * 3 = 6(2x + 3)$ &nbsp; et &nbsp; $5x^2 - 3x = x * 5x - x * 3 = x(5x - 3)$.</p>`),
- g(){if(R(0,1)){let a,b;do{a=R(1,7);b=nz(-9,9)}while(gcd(a,b)>1);const k=R(2,9);return{q:`Factorisez : $D = ${aff(k*a,k*b)}$.`,s:calc('D',[aff(k*a,k*b),`${k} * ${tx(a)} ${b<0?'-':'+'} ${k} * ${Math.abs(b)}`,`${k}(${aff(a,b)})`])+`<span class="rep">$D = ${k}(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${aff(k*a,k*b)}$.`}}
-  const a=R(2,9),b=nz(-9,9);return{q:`Factorisez : $D = ${tx(a,'x^2')} ${stx(b)}$.`,s:calc('D',[`${tx(a,'x^2')} ${stx(b)}`,`x * ${tx(a)} ${b<0?'-':'+'} x * ${Math.abs(b)}`,`x(${aff(a,b)})`])+`<span class="rep">$D = x(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${tx(a,'x^2')} ${stx(b)}$.`}}},
+ +cadre('Méthode',`1. Dans chaque terme, on écrit le facteur commun suivi du signe $*$ et on l'<b>entoure</b>.<br>2. Le facteur entouré s'écrit une seule fois, devant des parenthèses.<br>3. Dans les parenthèses, on recopie ce qui n'était pas entouré.`)
+ +ex(calc('A',['12x + 18','⦅6 *⦆ ⟪2x⟫ + ⦅6 *⦆ ⟪3⟫','⦅6 *⦆ ⟮⟪2x + 3⟫⟯'])+calc('B',['5x^2 - 3x','⦅x *⦆ ⟪5x⟫ - ⦅x *⦆ ⟪3⟫','⦅x *⦆ ⟮⟪5x - 3⟫⟯'])+`On écrit ensuite $A = 6(2x + 3)$ et $B = x(5x - 3)$.`),
+ g(){if(R(0,1)){let a,b;do{a=R(1,7);b=nz(-9,9)}while(gcd(a,b)>1);const k=R(2,9);return{q:`Factorisez : $D = ${aff(k*a,k*b)}$.`,s:calc('D',[aff(k*a,k*b),`⦅${k} *⦆ ⟪${tx(a)}⟫ ${b<0?'-':'+'} ⦅${k} *⦆ ⟪${Math.abs(b)}⟫`,`⦅${k} *⦆ ⟮⟪${aff(a,b)}⟫⟯`])+`<span class="rep">$D = ${k}(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${aff(k*a,k*b)}$.`}}
+  const a=R(2,9),b=nz(-9,9);return{q:`Factorisez : $D = ${tx(a,'x^2')} ${stx(b)}$.`,s:calc('D',[`${tx(a,'x^2')} ${stx(b)}`,`⦅x *⦆ ⟪${tx(a)}⟫ ${b<0?'-':'+'} ⦅x *⦆ ⟪${Math.abs(b)}⟫`,`⦅x *⦆ ⟮⟪${aff(a,b)}⟫⟯`])+`<span class="rep">$D = x(${aff(a,b)})$</span><br>Contrôle : en développant, on retrouve $${tx(a,'x^2')} ${stx(b)}$.`}}},
 {k:'Formules',t:'Les identités remarquables',h:cadre('À connaître',`$(a + b)^2 = a^2 + 2ab + b^2$<br>$(a - b)^2 = a^2 - 2ab + b^2$<br>$(a + b)(a - b) = a^2 - b^2$`)
  +ex(calc('E',['(3x - 4)^2','(3x)^2 - 2 * 3x * 4 + 4^2','9x^2 - 24x + 16'])+`Le terme du milieu, le <b>double produit</b>, est celui qu'on oublie le plus souvent.`),
  g(){const a=R(1,6),b=R(1,9),f=R(1,3),A=a===1?'x':`(${a}x)`;
