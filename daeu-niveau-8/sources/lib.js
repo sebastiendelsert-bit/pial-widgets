@@ -30,7 +30,7 @@ function M(s){
     s=s.replace(/√\{([^{}]*)\}/g,'<span class="rc">√<span>$1</span></span>');
     s=s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
   }while(s!==p);
-  return s.replace(/⦅/g,'<span class="ent">').replace(/⟪/g,'<span class="bl">').replace(/⦆|⟫/g,'</span>').replace(/⟮/g,'<span class="rg">(</span>').replace(/⟯/g,'<span class="rg">)</span>').replace(/⟦/g,'<b class="v">').replace(/⟧/g,'</b>').replace(/\[\[(.+?)\]\]/g,'<u class="g">$1</u>');
+  return s.replace(/⦅/g,'<span class="ent">').replace(/⦃/g,'<span class="ent eb">').replace(/⦇/g,'<span class="ent ev">').replace(/⟪/g,'<span class="bl">').replace(/⦆|⟫|⦄|⦈/g,'</span>').replace(/⟮/g,'<span class="rg">(</span>').replace(/⟯/g,'<span class="rg">)</span>').replace(/⟦/g,'<b class="v">').replace(/⟧/g,'</b>').replace(/\[\[(.+?)\]\]/g,'<u class="g">$1</u>');
 }
 const T=s=>String(s).replace(/\$(.+?)\$/g,(m,a)=>'<span class="m">'+M(a)+'</span>');
 /* calcul en colonne : un seul = par ligne, dernier résultat en rouge */

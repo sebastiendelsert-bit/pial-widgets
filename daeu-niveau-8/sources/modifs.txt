@@ -1,4 +1,6 @@
 # séquences modifiées en dernier (thème/numéro), la plus récente en premier : la version de relecture s'ouvre dessus
+fractions/3
+fractions/1
 p-fractions/4
 p-ecritures/2
 p-proportionnalite/1
