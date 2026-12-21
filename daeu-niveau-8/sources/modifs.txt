@@ -1,5 +1,6 @@
 # séquences modifiées en dernier (thème/numéro), la plus récente en premier : la version de relecture s'ouvre dessus
+equations/1
+equations/2
+equations/3
 litteral/2
 litteral/3
-grandeurs/2
-grandeurs/1
