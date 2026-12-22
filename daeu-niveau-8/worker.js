@@ -59,6 +59,17 @@ async function api(req, env, chemin) {
     return json({ erreur: 'action' }, 400);
   }
 
+  // veille : des nombres seulement (aucun prénom, aucun texte), pour une vérification automatique. Secret : CLE_VEILLE.
+  if (chemin === '/api/veille') {
+    if (!env.CLE_VEILLE || typeof b.cle !== 'string' || !egal(b.cle, env.CLE_VEILLE)) return json({ erreur: 'clé refusée' }, 403);
+    let bilans = 0, questions = 0, attente = 0, dernier = '', cursor;
+    do { const l = await env.BILANS.list({ prefix: 'u:', cursor }); for (const x of l.keys) { const f = await env.BILANS.get(x.name, 'json'); if (!f) continue; bilans++; if ((f.maj || '') > dernier) dernier = f.maj;
+      for (const [k, v] of Object.entries(f.prog || {})) if (k[0] === '?' && v) { questions++; if (!(f.rep || {})[k.slice(1)]) attente++; } } cursor = l.list_complete ? null : l.cursor; } while (cursor);
+    let avis = 0, dernierAvis = ''; const r = await env.BILANS.list({ prefix: 'r:' });
+    for (const x of r.keys) { const f = await env.BILANS.get(x.name, 'json'); if (!f) continue; avis += Object.keys(f.notes || {}).length; if ((f.maj || '') > dernierAvis) dernierAvis = f.maj; }
+    return json({ bilans, questions, questions_sans_reponse: attente, dernier_bilan: dernier || null, avis_collegues: avis, dernier_avis: dernierAvis || null });
+  }
+
   if (chemin === '/api/prof') {
     if (!env.CLE_PROF || typeof b.cle !== 'string' || !egal(b.cle, env.CLE_PROF)) return json({ erreur: 'clé refusée' }, 403);
     if (b.action === 'liste') {
