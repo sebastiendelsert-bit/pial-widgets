@@ -23,6 +23,12 @@ textarea{width:100%;min-height:3.4rem;resize:vertical}
 .pt{width:.95rem;height:.95rem;border-radius:50%;border:1px solid #1c2126;flex:none}
 .q{border-top:1px solid var(--bord);padding:.5rem 0}.q .qt{background:#f3f8fd;border-left:4px solid var(--bleu);padding:.3rem .6rem;border-radius:0 8px 8px 0;white-space:pre-wrap;margin:.25rem 0}
 .q .l{font-weight:700}.ok{color:#1e8449;font-size:.88rem;margin-left:.5rem}
+.act{border-top:1px solid var(--bord);margin-top:.5rem;padding-top:.5rem}.act h3{font-size:.95rem;margin:0 0 .3rem}
+.syn{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:.2rem 0 .5rem}.syn span,.sq span{border:1px solid var(--bord);border-radius:1rem;padding:.05rem .6rem;font-size:.86rem;background:#f6f7f9;white-space:nowrap}
+.syn b{font-size:1rem}.tx{color:#fff;border-color:transparent!important;font-weight:700}
+.lt{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:center;padding:.35rem 0;border-top:1px dotted var(--bord);font-size:.9rem}.lt .n{flex:1 1 15rem;font-weight:600;display:inline-flex;gap:.35rem;align-items:center}
+.lt .c{white-space:nowrap;color:var(--gris)}.lt .c b{color:#1c2126}.sq{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.25rem .35rem}.sq span{font-size:.8rem;padding:0 .45rem}
+.jau{display:inline-block;width:5rem;height:.6rem;border-radius:.3rem;background:#e3e7ec;vertical-align:middle;overflow:hidden}.jau i{display:block;height:100%}
 #msg{color:#c0392b;margin-left:.5rem}.leg{font-size:.88rem;color:var(--gris)}
 </style>
 </head>
@@ -36,6 +42,18 @@ textarea{width:100%;min-height:3.4rem;resize:vertical}
 <script>
 const SM={r:['Je n\'y arrive pas','#d64541'],f:['C\'est difficile','#e67e22'],o:['J\'hésite encore','#f8c471'],c:['Ça commence à venir','#9bd8a6'],v:['Je maîtrise','#27ae60']};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const coul=p=>p>=80?'#1e8449':p>=50?'#b9770e':'#c0392b';
+const taux=(j,f)=>{const n=j+f;if(!n)return '<span class="c">pas d\'auto-évaluation</span>';const p=Math.round(100*j/n);return '<span class="jau" aria-hidden="true"><i style="width:'+p+'%;background:'+coul(p)+'"></i></span> <span class="tx" style="background:'+coul(p)+';border-radius:1rem;padding:.05rem .55rem;font-size:.86rem">'+p+' % de réussite</span>'+(n<3?' <span class="c">(peu de réponses)</span>':'')};
+const stats=(pr,id)=>{const o={e:0,j:0,f:0,seq:{}};for(const[k,v]of Object.entries(pr)){const m=k.match(/^([+-]?)(.+)\.(\d+)$/);if(!m||m[2]!==id||!(v>0))continue;const s=o.seq[m[3]]=o.seq[m[3]]||{e:0,j:0,f:0},c=m[1]==='+'?'j':m[1]==='-'?'f':'e';o[c]+=v;s[c]+=v}return o};
+const pl=(n,m)=>n+' '+m+(n>1?'s':'');
+function activite(f){const th=f.th||{},pr=f.prog||{},ns=f.ns||{},L=Object.keys(th).map(id=>[id,stats(pr,id)]).filter(x=>x[1].e||x[1].j||x[1].f);
+  if(!L.length)return '<div class="act"><h3>Exercices</h3><span class="leg">Aucun exercice corrigé enregistré pour le moment.</span></div>';
+  const T=L.reduce((a,[,s])=>({e:a.e+s.e,j:a.j+s.j,f:a.f+s.f,q:a.q+Object.keys(s.seq).length}),{e:0,j:0,f:0,q:0});
+  let h='<div class="act"><h3>Exercices</h3><div class="syn"><span><b>'+T.e+'</b> '+(T.e>1?'exercices corrigés':'exercice corrigé')+'</span><span><b>'+T.q+'</b> '+(T.q>1?'séquences travaillées':'séquence travaillée')+' dans '+pl(L.length,'thème')+'</span><span><b>'+T.j+'</b> '+(T.j>1?'réponses justes':'réponse juste')+'</span><span><b>'+T.f+'</b> à revoir</span>'+taux(T.j,T.f)+'</div>';
+  for(const[id,s]of L){const v=pr['@'+id],nq=Object.keys(s.seq).length;
+    h+='<div class="lt"><span class="n">'+(v&&SM[v]?'<span class="pt" style="background:'+SM[v][1]+'" title="'+esc(SM[v][0])+'"></span>':'')+esc(th[id])+'</span><span class="c"><b>'+nq+'</b>'+(ns[id]?' sur '+ns[id]:'')+' séq.</span><span class="c"><b>'+s.e+'</b> '+(s.e>1?'essais':'essai')+'</span><span class="c"><b>'+s.j+'</b> '+(s.j>1?'justes':'juste')+', <b>'+s.f+'</b> à revoir</span>'+taux(s.j,s.f)
+     +'<span class="sq">'+Object.keys(s.seq).map(Number).sort((a,b)=>a-b).map(n=>{const q=s.seq[n],r=q.j+q.f;return '<span'+(r?' class="tx" style="background:'+coul(100*q.j/r)+'"':'')+' title="Séquence '+(n+1)+' : '+pl(q.e,'essai')+', '+q.j+' juste'+(q.j>1?'s':'')+', '+q.f+' à revoir">séq. '+(n+1)+' : '+(r?q.j+' sur '+r:pl(q.e,'essai'))+'</span>'}).join('')+'</span></div>'}
+  return h+'<p class="leg" style="margin:.4rem 0 0">Un essai = une correction affichée. Juste ou à revoir : c\'est l\'étudiant qui le déclare après avoir lu la correction. Pastille de séquence : réponses justes sur réponses déclarées.</p></div>'}
 const quand=d=>d?new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 let cle='';try{cle=sessionStorage.getItem('daeu8prof')||''}catch(e){}
 const appel=o=>fetch('/api/prof',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({cle},o))}).then(r=>r.json());
@@ -46,13 +64,13 @@ function affiche(fiches){
   let h='<p><button class="btn" id="maj">↻ Actualiser</button> <span class="leg">'+fiches.length+' étudiant'+(fiches.length>1?'s':'')+'. Légende : '+Object.values(SM).map(s=>'<span style="white-space:nowrap"><span class="pt" style="display:inline-block;vertical-align:-2px;background:'+s[1]+'"></span> '+s[0]+'</span>').join(' · ')+'</span></p>';
   if(!fiches.length)h+='<p>Aucun bilan enregistré pour le moment.</p>';
   for(const f of fiches){const th=f.th||{},pr=f.prog||{},rp=f.rep||{};
-    const ids=Object.keys(th),qs=ids.filter(id=>pr['?'+id]||rp[id]),att=qs.filter(id=>pr['?'+id]&&!rp[id]).length;
+    const ids=Object.keys(th),qs=ids.filter(id=>pr['?'+id]||rp[id]||false),att=qs.filter(id=>pr['?'+id]&&!rp[id]).length;
     h+='<section class="fiche" data-id="'+esc(f.id)+'"><h2>'+esc(f.prenom||f.id)+' <small>identifiant '+esc(f.id)+' · mis à jour le '+quand(f.maj)+'</small>'+(att?'<span class="at">'+att+' question'+(att>1?'s':'')+' sans réponse</span>':'')+'</h2>';
     const vs=ids.filter(id=>pr['@'+id]);
     h+='<div class="vis">'+(vs.length?vs.map(id=>'<span title="'+esc(SM[pr['@'+id]][0])+'"><span class="pt" style="background:'+SM[pr['@'+id]][1]+'"></span>'+esc(th[id])+'</span>').join(''):'<span class="leg">Aucun visage choisi.</span>')+'</div>';
     for(const id of qs){h+='<div class="q" data-th="'+esc(id)+'"><span class="l">'+esc(th[id]||id)+'</span>'+(pr['?'+id]?'<div class="qt">'+esc(pr['?'+id])+'</div>':'<div class="leg">(question effacée par l\'étudiant)</div>')
       +'<textarea aria-label="Réponse" placeholder="Votre réponse, visible par l\'étudiant dans « Mon bilan »">'+esc(rp[id]?rp[id].t:'')+'</textarea><p style="margin:.3rem 0 0"><button class="btn go rep">'+(rp[id]?'Modifier la réponse':'Répondre')+'</button><span class="ok">'+(rp[id]?'répondu le '+quand(rp[id].d):'')+'</span></p></div>'}
-    h+='<p style="margin:.5rem 0 0;text-align:right"><button class="btn dg sup">Supprimer ce bilan</button></p></section>'}
+    h+=activite(f)+'<p style="margin:.5rem 0 0;text-align:right"><button class="btn dg sup">Supprimer ce bilan</button></p></section>'}
   liste.innerHTML=h;document.getElementById('maj').onclick=ouvre}
 liste.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const fi=b.closest('.fiche');if(!fi)return;const id=fi.dataset.id;
   if(b.classList.contains('rep')){const q=b.closest('.q'),ok=q.querySelector('.ok');ok.textContent='envoi…';

@@ -6,12 +6,13 @@ const norm = p => String(p || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const cle = (prenom, code) => { const n = norm(prenom), c = String(code || ''); return n && /^\d{4}$/.test(c) ? 'u:' + n + '-' + c : null; };
 const MAXI = 60000; // taille maximale d'un bilan, en caractères
 
-// seules les clés du bilan sont gardées : visages (@thème), questions (?thème), séquences travaillées (thème.n)
+// seules les clés du bilan sont gardées : visages (@thème), questions (?thème), corrections vues (thème.n),
+// réponses que l'étudiant déclare justes (+thème.n) ou fausses (-thème.n)
 function nettoie(prog) {
   const o = {}; let n = 0;
   for (const [k, v] of Object.entries(prog || {})) {
-    if (++n > 600) break;
-    if (!/^[@?]?[a-z0-9-]{1,40}(\.\d{1,2})?$/.test(k)) continue;
+    if (++n > 1500) break;
+    if (!/^[@?+-]?[a-z][a-z0-9-]{0,39}(\.\d{1,2})?$/.test(k)) continue;
     if (k[0] === '@') { if (/^[rfocv]$/.test(v)) o[k] = v; }
     else if (k[0] === '?') { if (typeof v === 'string' && v.trim()) o[k] = v.slice(0, 1500); }
     else if (Number.isFinite(v)) o[k] = Math.min(Math.max(Math.round(v), 0), 9999);
@@ -33,9 +34,9 @@ async function api(req, env, chemin) {
       if (!anc) return json({ existe: false });
       return json({ existe: true, prenom: anc.prenom || '', prog: anc.prog || {}, rep: anc.rep || {}, maj: anc.maj || null });
     }
-    const fiche = { prenom: (anc && anc.prenom) || String(b.prenom).trim().slice(0, 30), prog: nettoie(b.prog), th: {}, rep: (anc && anc.rep) || {}, cree: (anc && anc.cree) || new Date().toISOString(), maj: new Date().toISOString() };
+    const fiche = { prenom: (anc && anc.prenom) || String(b.prenom).trim().slice(0, 30), prog: nettoie(b.prog), th: {}, ns: {}, rep: (anc && anc.rep) || {}, cree: (anc && anc.cree) || new Date().toISOString(), maj: new Date().toISOString() };
     // titres des thèmes concernés, pour la page du professeur
-    for (const [id, t] of Object.entries(b.th || {})) if (/^[a-z0-9-]{1,40}$/.test(id) && (fiche.prog['@' + id] || fiche.prog['?' + id] || fiche.rep[id])) fiche.th[id] = String(t).slice(0, 90);
+    for (const [id, t] of Object.entries(b.th || {})) if (/^[a-z0-9-]{1,40}$/.test(id) && Object.keys(fiche.th).length < 60) { fiche.th[id] = String(t).slice(0, 90); const s = (b.ns || {})[id]; if (Number.isFinite(s)) fiche.ns[id] = Math.min(Math.max(Math.round(s), 0), 99); }
     if (anc && anc.th) for (const id of Object.keys(fiche.rep)) if (!fiche.th[id] && anc.th[id]) fiche.th[id] = anc.th[id];
     await env.BILANS.put(k, JSON.stringify(fiche));
     return json({ ok: true, maj: fiche.maj, rep: fiche.rep });
